@@ -306,6 +306,11 @@ html,body{
   display:flex;align-items:center;gap:12px;margin-bottom:14px;scroll-margin-top:100px;
 }
 .gallery .eyebrow::after{content:'';flex:1;height:1px;background:var(--border-soft)}
+.gallery-tabs{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap}
+.g-tab{font-family:'Cinzel',serif;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold-dim);background:none;border:1px solid var(--border-soft);padding:10px 18px;cursor:pointer;transition:color .25s,border-color .25s}
+.g-tab:hover,.g-tab:focus-visible{color:var(--gold-bright);border-color:rgba(201,161,51,0.6);outline:none}
+.g-tab.on{color:var(--gold-bright);border-color:rgba(201,161,51,0.6)}
+.gallery.archive-only .art-card:not([data-archive]){display:none}
 .gallery-intro{font-size:16px;line-height:1.75;color:var(--ink-dim);max-width:62ch;margin-bottom:34px}
 .art-grid{columns:3;column-gap:28px}
 .art-card{break-inside:avoid;margin:0 0 34px}
@@ -491,7 +496,7 @@ html,body{
     <!-- ── CATEGORY STRIP ── -->
     <div class="cats">
 
-      <a class="cat" href="#paintings" data-modal="paintings">
+      <a class="cat" href="#gallery" data-gallery="all">
         <div class="c-line"></div>
         <svg class="c-star" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0L5.7 4.3L10 5L5.7 5.7L5 10L4.3 5.7L0 5L4.3 4.3Z"/></svg>
         <div class="c-box">
@@ -562,7 +567,7 @@ html,body{
         <span class="c-label">JEWELRY</span>
       </a>
 
-      <a class="cat" href="#archive" data-modal="archive">
+      <a class="cat" href="#gallery" data-gallery="archive">
         <div class="c-line"></div>
         <svg class="c-star" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0L5.7 4.3L10 5L5.7 5.7L5 10L4.3 5.7L0 5L4.3 4.3Z"/></svg>
         <div class="c-box">
@@ -666,9 +671,13 @@ html,body{
   <div class="below-wrap">
     <div class="eyebrow" id="gallery">Paintings · Selected Works</div>
     <h2 id="gallery-heading" class="sr-only">Paintings: selected works</h2>
-    <p class="gallery-intro">Finished paintings by Karl S. Crismond, 2008 to 2026. These works are held in the artist's collection or in private hands and are not for sale; they are shown here for the record.</p>
+    <div class="gallery-tabs" role="group" aria-label="Show">
+      <button type="button" class="g-tab on" data-gallery="all" aria-pressed="true">Paintings</button>
+      <button type="button" class="g-tab" data-gallery="archive" aria-pressed="false">Archive</button>
+    </div>
+    <p class="gallery-intro" id="gallery-intro" data-all="Finished paintings by Karl S. Crismond, 2008 to 2026." data-archive="The archive: works not for sale, held in the artist's collection or in private collections, shown here for the record.">Finished paintings by Karl S. Crismond, 2008 to 2026. Works not for sale or held in private collections also appear under Archive.</p>
     <div class="art-grid">
-      <figure class="art-card">
+      <figure class="art-card" data-archive>
         <a class="art-link" href="assets/images/paintings/cv-0001-red-tree.jpg" data-art data-title="Untitled (Red Tree)" data-meta="Oil on wood panel · A3 · 2008" data-status="Artist's collection · Not for sale">
           <img src="assets/images/paintings/cv-0001-red-tree-thumb.jpg" alt="A wind-swept red tree against a blue and white sky over green fields" width="720" height="513" loading="lazy" />
         </a>
@@ -679,7 +688,7 @@ html,body{
           <span class="art-id">CV-0001</span>
         </figcaption>
       </figure>
-      <figure class="art-card">
+      <figure class="art-card" data-archive>
         <a class="art-link" href="assets/images/paintings/cv-0003-sycamore-tree.jpg" data-art data-title="Untitled Sycamore Tree" data-meta="Oil and acrylic on wood panel · A4" data-status="Artist's collection · Not for sale">
           <img src="assets/images/paintings/cv-0003-sycamore-tree-thumb.jpg" alt="A brown sycamore with swirling bark and branches against bright green" width="451" height="720" loading="lazy" />
         </a>
@@ -690,7 +699,7 @@ html,body{
           <span class="art-id">CV-0003</span>
         </figcaption>
       </figure>
-      <figure class="art-card">
+      <figure class="art-card" data-archive>
         <a class="art-link" href="assets/images/paintings/cv-0004-oairath-anan-ziggurat-of-zenor.jpg" data-art data-title="Oairath Anan in the Ziggurat of Zenor" data-meta="Oil and acrylic on canvas · 12 × 24 in · 2024" data-status="Artist's collection · Not for sale">
           <img src="assets/images/paintings/cv-0004-oairath-anan-ziggurat-of-zenor-thumb.jpg" alt="A small robed figure seated before a tall waterfall between violet and blue trees under a gold sky" width="363" height="720" loading="lazy" />
         </a>
@@ -701,7 +710,7 @@ html,body{
           <span class="art-id">CV-0004</span>
         </figcaption>
       </figure>
-      <figure class="art-card">
+      <figure class="art-card" data-archive>
         <a class="art-link" href="assets/images/paintings/cv-0018-lovers-growing-apart.jpg" data-art data-title="Lovers Growing Apart" data-meta="Watercolor · 16 × 20 in" data-status="Artist's collection · Not for sale">
           <img src="assets/images/paintings/cv-0018-lovers-growing-apart-thumb.jpg" alt="Two blue trees leaning away from each other against orange and yellow flames" width="720" height="574" loading="lazy" />
         </a>
@@ -712,7 +721,7 @@ html,body{
           <span class="art-id">CV-0018</span>
         </figcaption>
       </figure>
-      <figure class="art-card">
+      <figure class="art-card" data-archive>
         <a class="art-link" href="assets/images/paintings/cv-0021-the-lorax-pride.jpg" data-art data-title="The Lorax (Pride)" data-meta="Oil on wood · approx. 28 × 36 in" data-status="Artist's collection · Not for sale">
           <img src="assets/images/paintings/cv-0021-the-lorax-pride-thumb.jpg" alt="Tufted trees in rainbow colours on striped trunks against a swirling blue ground, in a gilt frame" width="590" height="720" loading="lazy" />
         </a>
@@ -723,7 +732,7 @@ html,body{
           <span class="art-id">CV-0021</span>
         </figcaption>
       </figure>
-      <figure class="art-card">
+      <figure class="art-card" data-archive>
         <a class="art-link" href="assets/images/paintings/cv-0047-tetrising.jpg" data-art data-title="Tetrising" data-meta="Oil and acrylic on canvas · 6 × 18 in · 2012" data-status="Artist's collection · Not for sale">
           <img src="assets/images/paintings/cv-0047-tetrising-thumb.jpg" alt="A tall narrow grid of white squares filling from the bottom with green blocks, with a few yellow and violet squares" width="255" height="720" loading="lazy" />
         </a>
@@ -734,7 +743,7 @@ html,body{
           <span class="art-id">CV-0047</span>
         </figcaption>
       </figure>
-      <figure class="art-card">
+      <figure class="art-card" data-archive>
         <a class="art-link" href="assets/images/paintings/cv-0049-tarzan.jpg" data-art data-title="Tarzan" data-meta="Acrylic and ink on Japanese wood panel · B4 · 2025" data-status="Artist's collection · Not for sale">
           <img src="assets/images/paintings/cv-0049-tarzan-thumb.jpg" alt="A bearded nude man crouching on a mossy branch before a bright jungle landscape" width="540" height="720" loading="lazy" />
         </a>
@@ -745,7 +754,7 @@ html,body{
           <span class="art-id">CV-0049</span>
         </figcaption>
       </figure>
-      <figure class="art-card">
+      <figure class="art-card" data-archive>
         <a class="art-link" href="assets/images/paintings/cv-0071-texas-lilacs.jpg" data-art data-title="Texas Lilacs" data-meta="Oil and acrylic on canvas · 16 × 20 in · 2024" data-status="Private collection · Not for sale">
           <img src="assets/images/paintings/cv-0071-texas-lilacs-thumb.jpg" alt="Purple lilacs in a square glass vase on a pink table against black" width="579" height="720" loading="lazy" />
         </a>
@@ -756,7 +765,7 @@ html,body{
           <span class="art-id">CV-0071</span>
         </figcaption>
       </figure>
-      <figure class="art-card">
+      <figure class="art-card" data-archive>
         <a class="art-link" href="assets/images/paintings/cv-0103-lazy-autumn.jpg" data-art data-title="Lazy Autumn" data-meta="Oil and acrylic on canvas · 12 × 16 in · 2025" data-status="Artist's collection · Not for sale">
           <img src="assets/images/paintings/cv-0103-lazy-autumn-thumb.jpg" alt="A tiger asleep on a branch beside a boy in a pale tree under a canopy of yellow leaves, with orange grass below" width="539" height="720" loading="lazy" />
         </a>
@@ -767,7 +776,7 @@ html,body{
           <span class="art-id">CV-0103</span>
         </figcaption>
       </figure>
-      <figure class="art-card">
+      <figure class="art-card" data-archive>
         <a class="art-link" href="assets/images/paintings/cv-0107-gold-birch-forest.jpg" data-art data-title="Gold Birch Forest" data-meta="Gold leaf and acrylic on wood panel · F4 · 2026" data-status="Artist's collection · Not for sale">
           <img src="assets/images/paintings/cv-0107-gold-birch-forest-thumb.jpg" alt="White birch trunks receding into a gold-leaf forest" width="720" height="529" loading="lazy" />
         </a>
@@ -778,7 +787,7 @@ html,body{
           <span class="art-id">CV-0107</span>
         </figcaption>
       </figure>
-      <figure class="art-card">
+      <figure class="art-card" data-archive>
         <a class="art-link" href="assets/images/paintings/cv-0163-batman-and-robin-kissing.jpg" data-art data-title="Batman and Robin Kissing" data-meta="Oil on canvas · 12 × 12 in · 2012" data-status="Artist's collection · Not for sale">
           <img src="assets/images/paintings/cv-0163-batman-and-robin-kissing-thumb.jpg" alt="Two masked comic-book heroes kissing against flat city blocks of colour" width="720" height="701" loading="lazy" />
         </a>
@@ -787,6 +796,17 @@ html,body{
           <span class="art-meta">Oil on canvas · 12 × 12 in · 2012</span>
           <span class="art-status">Artist's collection · Not for sale</span>
           <span class="art-id">CV-0163</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card" data-archive>
+        <a class="art-link" href="assets/images/paintings/cv-0169-piglet.jpg" data-art data-title="Piglet" data-meta="Painting on canvas · 2012" data-status="Private collection · Sold">
+          <img src="assets/images/paintings/cv-0169-piglet-thumb.jpg" alt="A small pink pig in a striped shirt walking a hill path with a stick and knapsack, trees against a yellow sun, and a hand-lettered quotation in the blue sky" width="575" height="720" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Piglet</span>
+          <span class="art-meta">Painting on canvas · 2012</span>
+          <span class="art-status">Private collection · Sold</span>
+          <span class="art-id">CV-0169</span>
         </figcaption>
       </figure>
     </div>
@@ -976,6 +996,20 @@ function openArt(a){
   modalBg.classList.add('open');
   closeBtn.focus();
 }
+/* Gallery views: Paintings shows every piece; Archive shows the not-for-sale and private-collection pieces */
+const galleryEl=document.querySelector('.gallery');
+const galleryIntro=document.getElementById('gallery-intro');
+function setGallery(v){
+  galleryEl.classList.toggle('archive-only',v==='archive');
+  galleryIntro.textContent=galleryIntro.dataset[v==='archive'?'archive':'all'];
+  document.querySelectorAll('.g-tab').forEach(b=>{const on=b.dataset.gallery===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
+}
+document.querySelectorAll('[data-gallery]').forEach(el=>{
+  el.addEventListener('click',e=>{
+    setGallery(el.dataset.gallery);
+    if(el.tagName==='A'){e.preventDefault();document.getElementById('gallery').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
+  });
+});
 document.querySelectorAll('[data-art]').forEach(a=>{
   a.addEventListener('click',e=>{e.preventDefault();openArt(a);});
 });
