@@ -311,6 +311,8 @@ html,body{
 .g-tab:hover,.g-tab:focus-visible{color:var(--gold-bright);border-color:rgba(201,161,51,0.6);outline:none}
 .g-tab.on{color:var(--gold-bright);border-color:rgba(201,161,51,0.6)}
 .gallery.archive-only .art-card:not([data-archive]){display:none}
+.jewel-panel[hidden]{display:none}
+.jewel-gallery{padding-top:clamp(10px,2vw,24px)}
 .gallery-intro{font-size:16px;line-height:1.75;color:var(--ink-dim);max-width:62ch;margin-bottom:34px}
 .art-grid{columns:3;column-gap:28px}
 .art-card{break-inside:avoid;margin:0 0 34px}
@@ -549,7 +551,7 @@ html,body{
         <span class="c-label">CURIOSITIES</span>
       </a>
 
-      <a class="cat" href="#jewelry" data-modal="jewelry">
+      <a class="cat" href="#jewelry-gallery" data-jewel="designs">
         <div class="c-line"></div>
         <svg class="c-star" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0L5.7 4.3L10 5L5.7 5.7L5 10L4.3 5.7L0 5L4.3 4.3Z"/></svg>
         <div class="c-box">
@@ -653,7 +655,7 @@ html,body{
       </div>
       <div id="jewelry">
         <h3>Jewelry</h3>
-        <p>Jewels chosen not merely for their gemstones but for the mastery of their making. Historic pieces, signed work, and objects of vertu — assembled with an eye for craft that transcends mere ornament.</p>
+        <p>Pendants, keys and a brooch designed by Karl S. Crismond, shown beside the loose cut gemstones from his collection.</p>
       </div>
       <div id="archive">
         <h3>Archive</h3>
@@ -787,6 +789,17 @@ html,body{
           <span class="art-id">CV-0107</span>
         </figcaption>
       </figure>
+      <figure class="art-card">
+        <a class="art-link" href="assets/images/paintings/cv-0117-hindu-blue.jpg" data-art data-title="Hindu Blue" data-meta="Oil, acrylic and gold ink on canvas · 16 × 6½ in · 2011" data-status="Inquire if interested">
+          <img src="assets/images/paintings/cv-0117-hindu-blue-thumb.jpg" alt="A close view of two eyes with gold irises under heavy black brows, in a face painted entirely in blues" width="720" height="259" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Hindu Blue</span>
+          <span class="art-meta">Oil, acrylic and gold ink on canvas · 16 × 6½ in · 2011</span>
+          <span class="art-status art-inq">Inquire if interested</span>
+          <span class="art-id">CV-0117</span>
+        </figcaption>
+      </figure>
       <figure class="art-card" data-archive>
         <a class="art-link" href="assets/images/paintings/cv-0163-batman-and-robin-kissing.jpg" data-art data-title="Batman and Robin Kissing" data-meta="Oil on canvas · 12 × 12 in · 2012" data-status="Artist's collection · Not for sale">
           <img src="assets/images/paintings/cv-0163-batman-and-robin-kissing-thumb.jpg" alt="Two masked comic-book heroes kissing against flat city blocks of colour" width="720" height="701" loading="lazy" />
@@ -809,6 +822,287 @@ html,body{
           <span class="art-id">CV-0169</span>
         </figcaption>
       </figure>
+    </div>
+  </div>
+</section>
+
+<section class="gallery jewel-gallery" aria-labelledby="jewel-heading">
+  <div class="below-wrap">
+    <div class="eyebrow" id="jewelry-gallery">Jewelry · Designs and Loose Gemstones</div>
+    <h2 id="jewel-heading" class="sr-only">Jewelry: designs and loose gemstones</h2>
+    <div class="gallery-tabs" role="group" aria-label="Show">
+      <button type="button" class="g-tab on" data-jewel="designs" aria-pressed="true">Designs</button>
+      <button type="button" class="g-tab" data-jewel="stones" aria-pressed="false">Loose Gemstones</button>
+    </div>
+    <div class="jewel-panel" id="jewel-designs">
+    <p class="gallery-intro">Pendants, keys and a brooch designed by Karl S. Crismond. Where coins appear in a photograph, they are US coins laid beside the piece for scale.</p>
+    <div class="art-grid">
+      <figure class="art-card">
+        <a class="art-link" href="assets/images/jewelry/eye-of-horus-brooch.jpg" data-art data-title="Eye of Horus Brooch" data-meta="Designed by Karl S. Crismond · photographed 2016" data-status="Inquire if interested" data-more="assets/images/jewelry/eye-of-horus-brooch-scale.jpg">
+          <img src="assets/images/jewelry/eye-of-horus-brooch-thumb.jpg" alt="A silver-coloured brooch shaped as the Eye of Horus: a deep blue inlaid brow, a round green stone for the pupil between two pink stones, and a pale blue teardrop hanging below" width="720" height="540" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Eye of Horus Brooch</span>
+          <span class="art-meta">Designed by Karl S. Crismond · photographed 2016 · 2 views</span>
+          <span class="art-status art-inq">Inquire if interested</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card">
+        <a class="art-link" href="assets/images/jewelry/tree-key-pendant.jpg" data-art data-title="Tree Key Pendant" data-meta="Designed by Karl S. Crismond · photographed 2016" data-status="Inquire if interested" data-more="assets/images/jewelry/tree-key-pendant-scale.jpg">
+          <img src="assets/images/jewelry/tree-key-pendant-thumb.jpg" alt="A key pendant whose bow is a ring holding a tree, the canopy built of tiny beads and the roots cut as openwork, with a Greek-key bit at the other end" width="720" height="540" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Tree Key Pendant</span>
+          <span class="art-meta">Designed by Karl S. Crismond · photographed 2016 · 2 views</span>
+          <span class="art-status art-inq">Inquire if interested</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card">
+        <a class="art-link" href="assets/images/jewelry/brick-pendant.jpg" data-art data-title="Building Brick Pendant" data-meta="Designed by Karl S. Crismond · photographed 2016" data-status="Inquire if interested" data-more="assets/images/jewelry/brick-pendant-back.jpg">
+          <img src="assets/images/jewelry/brick-pendant-thumb.jpg" alt="A gold-coloured square pendant hung on its corner, with four round studs like a toy building brick, on a long-link chain" width="540" height="720" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Building Brick Pendant</span>
+          <span class="art-meta">Designed by Karl S. Crismond · photographed 2016 · 2 views</span>
+          <span class="art-status art-inq">Inquire if interested</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card">
+        <a class="art-link" href="assets/images/jewelry/honeycomb-key-pendant.jpg" data-art data-title="Honeycomb Key Pendant" data-meta="Designed by Karl S. Crismond · photographed 2017" data-status="Inquire if interested" data-more="assets/images/jewelry/honeycomb-key-pendant-scale.jpg">
+          <img src="assets/images/jewelry/honeycomb-key-pendant-thumb.jpg" alt="A gold-coloured key pendant with a round honeycomb bow set with small clear stones, a cluster of leaf-shaped stones on the stem and an orange teardrop stone at the tip" width="720" height="540" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Honeycomb Key Pendant</span>
+          <span class="art-meta">Designed by Karl S. Crismond · photographed 2017 · 2 views</span>
+          <span class="art-status art-inq">Inquire if interested</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card">
+        <a class="art-link" href="assets/images/jewelry/lattice-key-pendant.jpg" data-art data-title="Lattice Key Pendant" data-meta="Designed by Karl S. Crismond · photographed 2017 with US coins for scale" data-status="Inquire if interested">
+          <img src="assets/images/jewelry/lattice-key-pendant-thumb.jpg" alt="A key pendant with a square openwork bow set on its corner, holding blue pear and marquise stones around a blue square centre and four small red stones, with a blue marquise at the tip; a nickel and a dime lie beside it" width="540" height="720" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Lattice Key Pendant</span>
+          <span class="art-meta">Designed by Karl S. Crismond · photographed 2017 with US coins for scale</span>
+          <span class="art-status art-inq">Inquire if interested</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card">
+        <a class="art-link" href="assets/images/jewelry/star-key-pendant.jpg" data-art data-title="Eight-Point Star Key Pendant" data-meta="Designed by Karl S. Crismond · photographed 2017 with US coins for scale" data-status="Inquire if interested">
+          <img src="assets/images/jewelry/star-key-pendant-thumb.jpg" alt="A key pendant whose bow is two interlaced squares forming an eight-point star around a square blue stone, with a blue teardrop stone at the tip; a nickel and a dime lie beside it" width="540" height="720" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Eight-Point Star Key Pendant</span>
+          <span class="art-meta">Designed by Karl S. Crismond · photographed 2017 with US coins for scale</span>
+          <span class="art-status art-inq">Inquire if interested</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card">
+        <a class="art-link" href="assets/images/jewelry/rosette-key-pendant.jpg" data-art data-title="Twelve-Point Rosette Key Pendant" data-meta="Designed by Karl S. Crismond · photographed 2017 with US coins for scale" data-status="Inquire if interested">
+          <img src="assets/images/jewelry/rosette-key-pendant-thumb.jpg" alt="A key pendant whose bow is a pierced twelve-point geometric rosette, on a long stem ending in a fan set with orange stones and one blue; a dime and two nickels lie beside it" width="540" height="720" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Twelve-Point Rosette Key Pendant</span>
+          <span class="art-meta">Designed by Karl S. Crismond · photographed 2017 with US coins for scale</span>
+          <span class="art-status art-inq">Inquire if interested</span>
+        </figcaption>
+      </figure>
+    </div>
+    </div>
+    <div class="jewel-panel" id="jewel-stones">
+    <p class="gallery-intro">Loose cut gemstones from the artist's collection, photographed in January 2017 with US coins for scale. A stone is named only where the artist's own handwritten label is in the photograph; the rest are described by colour and cut.</p>
+    <div class="art-grid">
+      <figure class="art-card">
+        <a class="art-link" href="assets/images/gemstones/pink-trillion.jpg" data-art data-title="Pink Stone, Trillion Cut" data-meta="Photographed January 2017 · US coins for scale" data-status="Inquire if interested">
+          <img src="assets/images/gemstones/pink-trillion-thumb.jpg" alt="A large faceted pink stone with three rounded sides, beside a nickel and a dime" width="540" height="720" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Pink Stone, Trillion Cut</span>
+          <span class="art-meta">Photographed January 2017 · US coins for scale</span>
+          <span class="art-status art-inq">Inquire if interested</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card">
+        <a class="art-link" href="assets/images/gemstones/pink-and-peach-lot.jpg" data-art data-title="Pink and Peach Stones, Mixed Cuts" data-meta="Photographed January 2017 · US coins for scale" data-status="Inquire if interested">
+          <img src="assets/images/gemstones/pink-and-peach-lot-thumb.jpg" alt="About fifteen pale pink faceted stones and one peach emerald-cut stone, with a nickel and two dimes" width="720" height="411" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Pink and Peach Stones, Mixed Cuts</span>
+          <span class="art-meta">Photographed January 2017 · US coins for scale</span>
+          <span class="art-status art-inq">Inquire if interested</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card">
+        <a class="art-link" href="assets/images/gemstones/teal-and-white-small.jpg" data-art data-title="Small Teal and White Stones" data-meta="Photographed January 2017 · US coins for scale" data-status="Inquire if interested" data-more="assets/images/gemstones/teal-and-white-small-box.jpg">
+          <img src="assets/images/gemstones/teal-and-white-small-thumb.jpg" alt="A few very small square teal stones and white trillion and square stones between a nickel and a dime" width="540" height="720" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Small Teal and White Stones</span>
+          <span class="art-meta">Photographed January 2017 · US coins for scale · 2 views</span>
+          <span class="art-status art-inq">Inquire if interested</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card">
+        <a class="art-link" href="assets/images/gemstones/blue-trillion.jpg" data-art data-title="Blue Stone, Trillion Cut" data-meta="Photographed January 2017 · US coins for scale" data-status="Inquire if interested">
+          <img src="assets/images/gemstones/blue-trillion-thumb.jpg" alt="A deep blue faceted stone with three rounded sides, set between two nickels and a dime" width="710" height="720" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Blue Stone, Trillion Cut</span>
+          <span class="art-meta">Photographed January 2017 · US coins for scale</span>
+          <span class="art-status art-inq">Inquire if interested</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card">
+        <a class="art-link" href="assets/images/gemstones/violet-blue-trillion.jpg" data-art data-title="Violet-Blue Stone, Trillion Cut" data-meta="Photographed January 2017 · US coins for scale" data-status="Inquire if interested">
+          <img src="assets/images/gemstones/violet-blue-trillion-thumb.jpg" alt="A violet-blue faceted stone with three rounded sides, set between two nickels and a dime" width="643" height="720" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Violet-Blue Stone, Trillion Cut</span>
+          <span class="art-meta">Photographed January 2017 · US coins for scale</span>
+          <span class="art-status art-inq">Inquire if interested</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card">
+        <a class="art-link" href="assets/images/gemstones/yellow-pear.jpg" data-art data-title="Yellow Stone, Pear Cut" data-meta="Photographed January 2017 · US coins for scale" data-status="Inquire if interested" data-more="assets/images/gemstones/yellow-pear-2.jpg">
+          <img src="assets/images/gemstones/yellow-pear-thumb.jpg" alt="A pale yellow faceted pear-shaped stone among two nickels and a dime" width="635" height="720" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Yellow Stone, Pear Cut</span>
+          <span class="art-meta">Photographed January 2017 · US coins for scale · 2 views</span>
+          <span class="art-status art-inq">Inquire if interested</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card">
+        <a class="art-link" href="assets/images/gemstones/yellow-emerald-cut.jpg" data-art data-title="Yellow Stone, Emerald Cut" data-meta="Photographed January 2017 · US coins for scale" data-status="Inquire if interested">
+          <img src="assets/images/gemstones/yellow-emerald-cut-thumb.jpg" alt="A pale yellow rectangular step-cut stone among three coins" width="720" height="540" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Yellow Stone, Emerald Cut</span>
+          <span class="art-meta">Photographed January 2017 · US coins for scale</span>
+          <span class="art-status art-inq">Inquire if interested</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card">
+        <a class="art-link" href="assets/images/gemstones/pale-green-cushion.jpg" data-art data-title="Pale Green Stone, Cushion Cut" data-meta="Photographed January 2017 · US coins for scale" data-status="Inquire if interested">
+          <img src="assets/images/gemstones/pale-green-cushion-thumb.jpg" alt="A pale green faceted cushion-shaped stone between two nickels, with a dime below" width="720" height="720" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Pale Green Stone, Cushion Cut</span>
+          <span class="art-meta">Photographed January 2017 · US coins for scale</span>
+          <span class="art-status art-inq">Inquire if interested</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card">
+        <a class="art-link" href="assets/images/gemstones/pale-green-pear.jpg" data-art data-title="Pale Green Stone, Pear Cut" data-meta="Photographed January 2017 · US coins for scale" data-status="Inquire if interested">
+          <img src="assets/images/gemstones/pale-green-pear-thumb.jpg" alt="A large pale green faceted pear-shaped stone among two nickels and a dime" width="720" height="432" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Pale Green Stone, Pear Cut</span>
+          <span class="art-meta">Photographed January 2017 · US coins for scale</span>
+          <span class="art-status art-inq">Inquire if interested</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card">
+        <a class="art-link" href="assets/images/gemstones/blue-and-golden-lot.jpg" data-art data-title="Blue and Golden Stones, Mixed Cuts" data-meta="Photographed January 2017 · US coins for scale" data-status="Inquire if interested">
+          <img src="assets/images/gemstones/blue-and-golden-lot-thumb.jpg" alt="Bright blue and dark teal faceted stones in several shapes with two golden stones, around two nickels and a dime" width="540" height="720" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Blue and Golden Stones, Mixed Cuts</span>
+          <span class="art-meta">Photographed January 2017 · US coins for scale</span>
+          <span class="art-status art-inq">Inquire if interested</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card">
+        <a class="art-link" href="assets/images/gemstones/pale-blue-lot.jpg" data-art data-title="Pale Blue Stones, Mixed Cuts" data-meta="Photographed January 2017 · US coins for scale" data-status="Inquire if interested" data-more="assets/images/gemstones/pale-blue-lot-2.jpg">
+          <img src="assets/images/gemstones/pale-blue-lot-thumb.jpg" alt="Many pale blue faceted stones in ovals, pears, trillions and baguettes, with a few brighter blue ones, around a nickel and a dime" width="720" height="540" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Pale Blue Stones, Mixed Cuts</span>
+          <span class="art-meta">Photographed January 2017 · US coins for scale · 2 views</span>
+          <span class="art-status art-inq">Inquire if interested</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card">
+        <a class="art-link" href="assets/images/gemstones/peridot.jpg" data-art data-title="Peridot" data-meta="As labelled by the artist · January 2017 · US coins for scale" data-status="Inquire if interested">
+          <img src="assets/images/gemstones/peridot-thumb.jpg" alt="A spread of many small green faceted stones in mixed shapes under a handwritten label reading Peridot, with three coins" width="720" height="540" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Peridot</span>
+          <span class="art-meta">As labelled by the artist · January 2017 · US coins for scale</span>
+          <span class="art-status art-inq">Inquire if interested</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card">
+        <a class="art-link" href="assets/images/gemstones/garnet.jpg" data-art data-title="Garnet" data-meta="As labelled by the artist · January 2017 · US coins for scale" data-status="Inquire if interested">
+          <img src="assets/images/gemstones/garnet-thumb.jpg" alt="A spread of many small dark red faceted stones beside a handwritten label reading Garnet, with three coins" width="720" height="540" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Garnet</span>
+          <span class="art-meta">As labelled by the artist · January 2017 · US coins for scale</span>
+          <span class="art-status art-inq">Inquire if interested</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card">
+        <a class="art-link" href="assets/images/gemstones/citrine.jpg" data-art data-title="Citrine" data-meta="As labelled by the artist · January 2017 · US coins for scale" data-status="Inquire if interested">
+          <img src="assets/images/gemstones/citrine-thumb.jpg" alt="A spread of many golden-orange faceted stones in mixed shapes, with three coins" width="540" height="720" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Citrine</span>
+          <span class="art-meta">As labelled by the artist · January 2017 · US coins for scale</span>
+          <span class="art-status art-inq">Inquire if interested</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card">
+        <a class="art-link" href="assets/images/gemstones/amethyst.jpg" data-art data-title="Amethyst" data-meta="As labelled by the artist · January 2017 · US coins for scale" data-status="Inquire if interested" data-more="assets/images/gemstones/amethyst-2.jpg">
+          <img src="assets/images/gemstones/amethyst-thumb.jpg" alt="Purple faceted stones, including a large pear and a square cut, beside a handwritten label reading Amethyst, with two nickels" width="720" height="540" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Amethyst</span>
+          <span class="art-meta">As labelled by the artist · January 2017 · US coins for scale · 2 views</span>
+          <span class="art-status art-inq">Inquire if interested</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card">
+        <a class="art-link" href="assets/images/gemstones/tanzanite.jpg" data-art data-title="Tanzanite" data-meta="As labelled by the artist · January 2017 · US coins for scale" data-status="Inquire if interested">
+          <img src="assets/images/gemstones/tanzanite-thumb.jpg" alt="Violet-blue faceted stones in pear, round and cushion shapes on a handwritten label reading Tanzanite, with two nickels and a dime" width="720" height="540" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Tanzanite</span>
+          <span class="art-meta">As labelled by the artist · January 2017 · US coins for scale</span>
+          <span class="art-status art-inq">Inquire if interested</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card">
+        <a class="art-link" href="assets/images/gemstones/rubies-sapphires-emeralds.jpg" data-art data-title="Rubies, Sapphires, Emeralds" data-meta="As labelled by the artist · January 2017 · US coins for scale" data-status="Inquire if interested">
+          <img src="assets/images/gemstones/rubies-sapphires-emeralds-thumb.jpg" alt="Red, deep blue and green faceted stones in mixed shapes above a handwritten label reading Rubies, Sapphires, Emeralds, with a nickel and a dime" width="720" height="540" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Rubies, Sapphires, Emeralds</span>
+          <span class="art-meta">As labelled by the artist · January 2017 · US coins for scale</span>
+          <span class="art-status art-inq">Inquire if interested</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card">
+        <a class="art-link" href="assets/images/gemstones/tourmaline.jpg" data-art data-title="Tourmaline" data-meta="As labelled by the artist · January 2017 · US coins for scale" data-status="Inquire if interested">
+          <img src="assets/images/gemstones/tourmaline-thumb.jpg" alt="Dark green rectangular stones and pink stones in mixed shapes beside a handwritten label reading Tourmaline, with two nickels and a dime" width="720" height="540" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Tourmaline</span>
+          <span class="art-meta">As labelled by the artist · January 2017 · US coins for scale</span>
+          <span class="art-status art-inq">Inquire if interested</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card">
+        <a class="art-link" href="assets/images/gemstones/opal-spinel-rhodolite-green-garnet.jpg" data-art data-title="Opal, Spinel, Rhodolite, Green Garnet" data-meta="As labelled by the artist · January 2017 · US coins for scale" data-status="Inquire if interested">
+          <img src="assets/images/gemstones/opal-spinel-rhodolite-green-garnet-thumb.jpg" alt="Four stones in a row, pink, green, blue opal and deep red, under a handwritten label reading Opal, Spinel, Rhodolite, green garnet, with three coins" width="720" height="540" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Opal, Spinel, Rhodolite, Green Garnet</span>
+          <span class="art-meta">As labelled by the artist · January 2017 · US coins for scale</span>
+          <span class="art-status art-inq">Inquire if interested</span>
+        </figcaption>
+      </figure>
+    </div>
     </div>
   </div>
 </section>
@@ -962,7 +1256,7 @@ const C={
   paintings:{t:'PAINTINGS',b:'<p>A curated assembly of works spanning four centuries — from intimate cabinet paintings to monumental canvases. Each acquisition is chosen for its vitality, its provenance, and the singular quality of its light.</p>'},
   marquetry:{t:'MARQUETRY',b:'<p>The art of inlaid wood: rosewood, ebony, satinwood, and ivory arranged into compositions of breathtaking precision. Our marquetry pieces represent the apex of furniture-making from Europe\'s great ateliers.</p>'},
   curiosities:{t:'CURIOSITIES',b:'<p>Objects that defy easy categorisation. Scientific instruments, natural specimens, automata, and philosophical objects — each a conversation frozen in form, for the collector who seeks the extraordinary beyond convention.</p>'},
-  jewelry:{t:'JEWELRY',b:'<p>Jewels chosen not merely for their gemstones but for the mastery of their making. Historic pieces, signed work, and objects of vertu — assembled with an eye for craft that transcends mere ornament.</p>'},
+  jewelry:{t:'JEWELRY',b:'<p>Pendants, keys and a brooch designed by Karl S. Crismond, shown beside the loose cut gemstones from his collection.</p>'},
   archive:{t:'ARCHIVE',b:'<p>Manuscripts, letters, illustrated documents, and ephemera of historical and artistic consequence. The archive speaks where objects fall silent — offering the words, drawings, and correspondence of those who shaped civilisation.</p>'},
   commissions:{t:'COMMISSIONS',b:'<p>We undertake bespoke commissions for discerning clients. Whether restoring an heirloom to its former splendour or creating an entirely new work in historical tradition, the Atelier brings uncompromising skill to every brief. All commissions begin with a private consultation.</p>'}
 };
@@ -988,9 +1282,10 @@ function openArt(a){
   document.getElementById('m-title').textContent=a.dataset.title.toUpperCase();
   body.textContent='';
   const img=new Image();img.src=a.getAttribute('href');img.alt=a.querySelector('img').alt;
+  const more=(a.dataset.more||'').split('|').filter(Boolean).map((u,i)=>{const x=new Image();x.src=u;x.alt=a.dataset.title+', view '+(i+2);return x;});
   const meta=document.createElement('p');meta.textContent=a.dataset.meta;
   const st=document.createElement('span');st.className='art-status';st.textContent=a.dataset.status;
-  body.append(img,meta,st);
+  body.append(img,...more,meta,st);
   modalEl.classList.add('art');
   lastFocus=a;
   modalBg.classList.add('open');
@@ -1002,12 +1297,26 @@ const galleryIntro=document.getElementById('gallery-intro');
 function setGallery(v){
   galleryEl.classList.toggle('archive-only',v==='archive');
   galleryIntro.textContent=galleryIntro.dataset[v==='archive'?'archive':'all'];
-  document.querySelectorAll('.g-tab').forEach(b=>{const on=b.dataset.gallery===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
+  galleryEl.querySelectorAll('.g-tab').forEach(b=>{const on=b.dataset.gallery===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
 }
 document.querySelectorAll('[data-gallery]').forEach(el=>{
   el.addEventListener('click',e=>{
     setGallery(el.dataset.gallery);
     if(el.tagName==='A'){e.preventDefault();document.getElementById('gallery').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
+  });
+});
+/* Jewelry views: Designs or Loose Gemstones (both stay visible without JS) */
+const jewelEl=document.querySelector('.jewel-gallery');
+function setJewel(v){
+  document.getElementById('jewel-designs').hidden=v!=='designs';
+  document.getElementById('jewel-stones').hidden=v!=='stones';
+  jewelEl.querySelectorAll('.g-tab').forEach(b=>{const on=b.dataset.jewel===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
+}
+setJewel('designs');
+document.querySelectorAll('[data-jewel]').forEach(el=>{
+  el.addEventListener('click',e=>{
+    setJewel(el.dataset.jewel);
+    if(el.tagName==='A'){e.preventDefault();document.getElementById('jewelry-gallery').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
   });
 });
 document.querySelectorAll('[data-art]').forEach(a=>{
