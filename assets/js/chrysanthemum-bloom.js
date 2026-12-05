@@ -12,17 +12,19 @@ function mount(cv,opt){
 opt=opt||{};
 /* ---------- timeline, in seconds ---------- */
 var T = {
-  starsIn:[0,3],        // stars fade up out of black
-  point:[1.5,6.5],      // point of light brightens
-  sphere:[6,10],        // light swells into a sphere
-  lattice:[7,11],       // Fibonacci lines draw across the sphere
-  unfold:11.5,          // outermost ring begins to peel away from the sphere
+  starsIn:[0,1.6],      // stars fade up out of black (only when it paints its own sky)
+  ember:[.3,.9],        // a faint point appears
+  collapse:[.5,2.3],    // starlight falls inward and the point tightens, faster and faster
+  flash:2.3,            // the collapse flares: one bright spark
+  sphere:[2.45,4.7],    // the sphere is thrown out of the flash
+  lattice:[3.2,6.2],    // Fibonacci lines draw across the sphere
+  unfold:6.8,           // outermost ring begins to peel away from the sphere: from here on, the slow time-lapse
   stagger:9,            // how far the innermost ring lags behind the outermost
   dur:11,               // time one floret takes to grow out, hinge down and uncurl
   gate:.12,             // share of florets that must be fully open before any stippling starts
   fillDur:2.8,          // time the dust takes to travel up one floret once it has opened
-  tilt:[36.5,46],       // the settled bloom leans from face-on into a three-quarter view
-  end:47
+  tilt:[31.8,41.3],     // the settled bloom leans from face-on into a three-quarter view
+  end:42.3
 };
 var TILT = 1.03;        // final inclination in radians (about 59 degrees from face-on)
 var LEAN = -.42;        // the tilted disc sits on a diagonal, as Andromeda does
@@ -51,7 +53,7 @@ var seed=20251;
 function rnd(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646}
 
 /* ---------- stars, drifting particles, stipple, galaxy dust ---------- */
-var stars=[],sparks=[],motes=[],dots=[],dust=[];
+var stars=[],sparks=[],motes=[],dots=[],dust=[],fall=[];
 (function(){
   var i;
   for(i=0;i<340;i++)stars.push({x:rnd(),y:rnd(),r:.3+rnd()*1.1,a:.25+rnd()*.75,ph:rnd()*6.28,sp:.4+rnd()*1.6,gold:rnd()<.35});
@@ -83,6 +85,8 @@ var stars=[],sparks=[],motes=[],dots=[],dust=[];
     var spread=(rnd()+rnd()+rnd()-1.5)*.55;
     dust.push({r:rr,a:arm*1.2566+1.7*rr+spread,sz:.00024+.00022*rnd(),al:(.2+.6*rnd())*(1-.55*rr/1.42),pale:rnd()<.25});
   }
+  /* starlight that falls into the point before it flares */
+  for(i=0;i<280;i++)fall.push({a:rnd()*6.283,r:.2+.28*rnd(),tw:.5+1.3*rnd(),d:rnd()*.5,sz:.5+rnd()*.7});
 })();
 var TONE=['rgb(150,88,18)','rgb(226,172,58)','rgb(255,236,176)','rgb(255,252,240)'];
 
@@ -312,8 +316,7 @@ function draw(t){
   else ctx.clearRect(0,0,W,H);                        // the page's own sky shows through
 
   var Rs=S*.1, Rmax=S*.4;
-  var pPoint=seg(t,T.point[0],T.point[1]);
-  var pSphere=ease(seg(t,T.sphere[0],T.sphere[1]));
+  var pSphere=easeOut(seg(t,T.sphere[0],T.sphere[1]));   // quick out of the flash, then settling
   var pLat=seg(t,T.lattice[0],T.lattice[1]);
   var unfoldAll=seg(t,T.unfold,T.unfold+T.stagger+T.dur);
   var pFill=seg(t,GATE,FILL_END);
@@ -325,15 +328,45 @@ function draw(t){
 
   ctx.save();ctx.translate(cx,cy);
 
-  /* point of light, then the sphere's inner light, then the settled bloom's core */
+  /* The opening. Starlight falls inward and a faint haze draws down to a hard point, faster
+     and faster, as if under its own weight. The collapse ends in one bright spark, with the
+     long rays of a glint on glass and a thin ring thrown outward, and the sphere comes out of
+     that flash. Everything after the sphere is the slow time-lapse. */
   ctx.globalCompositeOperation='lighter';
-  var pi=pPoint*pPoint;
-  glow(S*(.004+.085*pi)*(1+2.4*pSphere), pi*(1-.55*pSphere)*(1-.8*unfoldAll), .1);
-  if(pPoint>0&&pSphere<1){                           // thin cross flare on the point
-    var fl=S*.14*pi*(1-pSphere), fa=.55*pi*(1-pSphere);
-    ctx.strokeStyle='rgba(255,246,220,'+fa+')';ctx.lineWidth=.7*lw;
-    ctx.beginPath();ctx.moveTo(-fl,0);ctx.lineTo(fl,0);ctx.moveTo(0,-fl);ctx.lineTo(0,fl);ctx.stroke();
+  var pEmber=seg(t,T.ember[0],T.ember[1]), pCol=seg(t,T.collapse[0],T.collapse[1]), colE=Math.pow(pCol,2.4);
+  var tf=t-T.flash, F=tf<0?0:Math.exp(-tf/.32), F2=tf<0?0:Math.exp(-tf/1.5), lit=clamp(tf/.12);
+  var i,j,k,P,V,raw,vis,C,o;
+  if(tf<0){
+    glow(S*lerp(.15,.01,colE), pEmber*(.1+.75*colE), .12);
+    var fn=Math.round(fall.length*clamp(.45+.55*kDust));
+    ctx.lineCap='round';
+    for(i=0;i<fn;i++){
+      o=fall[i];var fq=(pCol-o.d)/(1-o.d);if(fq<=0||fq>=1)continue;
+      var fq0=Math.max(0,fq-.07);                     // where it was a moment ago: the streak behind it
+      var r1=o.r*S*(1-Math.pow(fq,2.2)), a1=o.a+o.tw*fq*fq, r0=o.r*S*(1-Math.pow(fq0,2.2)), a0=o.a+o.tw*fq0*fq0;
+      ctx.strokeStyle='rgba(255,228,160,'+(Math.sqrt(Math.sin(Math.PI*fq))*(.25+.75*fq))+')';ctx.lineWidth=o.sz*lw;
+      ctx.beginPath();ctx.moveTo(r0*Math.cos(a0),r0*Math.sin(a0));ctx.lineTo(r1*Math.cos(a1),r1*Math.sin(a1));ctx.stroke();
+    }
+    ctx.lineCap='butt';
+  }else{
+    if(F>.004){
+      glow(S*.5*(1-.45*F), .5*F, .3);                 // the wash of light
+      glow(S*(.035+.11*F), Math.min(1,1.3*F), .2);    // its core
+      for(k=0;k<8;k++){                               // four long rays and four short, like a glint on an ornament
+        var main=k%2===0, rl=S*(.34*F+.06*F2)*(main?1:.42), rw=S*.0036*(.5+F)*(main?1:.7);
+        ctx.save();ctx.rotate(k*Math.PI/4);
+        ctx.fillStyle='rgba(255,247,226,'+(main?F:.7*F)+')';
+        ctx.beginPath();ctx.moveTo(0,-rw);ctx.lineTo(rl,0);ctx.lineTo(0,rw);ctx.closePath();ctx.fill();
+        ctx.restore();
+      }
+    }
+    var rp=seg(tf,0,1.5);
+    if(rp<1){                                         // a thin ring thrown outward, gone before it reaches the edge
+      ctx.strokeStyle='rgba(255,236,190,'+(.55*Math.pow(1-rp,1.6))+')';ctx.lineWidth=lerp(2,.5,rp)*lw;
+      ctx.beginPath();ctx.arc(0,0,S*.46*easeOut(rp),0,6.283);ctx.stroke();
+    }
   }
+  glow(S*.089*(1+2.4*pSphere), lit*(1-.55*pSphere)*(1-.8*unfoldAll), .1);   // the sphere's inner light
   ctx.rotate(LEAN*pTilt);                             // everything below shares the disc's lean
   if(pFill>0){
     ctx.save();ctx.scale(1,lerp(1,.62,pTilt));
@@ -341,8 +374,6 @@ function draw(t){
     ctx.restore();
   }
   ctx.globalCompositeOperation='source-over';
-
-  var i,j,k,P,V,raw,vis,C,o;
 
   /* galaxy dust lying in the plane of the flower, revealed as the front passes */
   if(pFill>0){
