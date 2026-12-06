@@ -17,15 +17,18 @@ var T = {
   collapse:[.5,2.3],    // starlight falls inward and the point tightens, faster and faster
   flash:2.3,            // the collapse flares: one bright spark
   sphere:[2.45,4.7],    // the sphere is thrown out of the flash
-  lattice:[3.2,6.2],    // Fibonacci lines draw across the sphere
-  unfold:6.8,           // outermost ring begins to peel away from the sphere: from here on, the slow time-lapse
-  stagger:9,            // how far the innermost ring lags behind the outermost
+  lattice:[3,5.6],      // Fibonacci lines draw across the sphere while it is still settling
+  unfold:5.5,           // outermost ring begins to peel away as the last lines land: from here on, the slow time-lapse
+  stagger:7,            // how far the innermost ring lags behind the outermost
   dur:11,               // time one floret takes to grow out, hinge down and uncurl
   gate:.12,             // share of florets that must be fully open before any stippling starts
   fillDur:2.8,          // time the dust takes to travel up one floret once it has opened
-  tilt:[31.8,41.3],     // the settled bloom leans from face-on into a three-quarter view
-  end:42.3
+  tilt:[23.7,33.2],     // the lean into a three-quarter view begins as the last floret opens, while its dust is still travelling
+  end:34.2
 };
+/* Each stage runs at its own pace; what the numbers above control is the wait between stages.
+   The florets are all open at unfold + stagger + dur, the dusting ends fillDur (and a breath) later,
+   and the tilt starts at the first of those two moments so nothing sits still in between. */
 var TILT = 1.03;        // final inclination in radians (about 59 degrees from face-on)
 var LEAN = -.42;        // the tilted disc sits on a diagonal, as Andromeda does
 var SPIN = .045;        // gentle turn about the flower's own axis, radians per second
