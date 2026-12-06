@@ -17,18 +17,20 @@ var T = {
   collapse:[.5,2.3],    // starlight falls inward and the point tightens, faster and faster
   flash:2.3,            // the collapse flares: one bright spark
   sphere:[2.45,4.7],    // the sphere is thrown out of the flash
-  lattice:[3,5.6],      // Fibonacci lines draw across the sphere while it is still settling
-  unfold:5.5,           // outermost ring begins to peel away as the last lines land: from here on, the slow time-lapse
-  stagger:7,            // how far the innermost ring lags behind the outermost
-  dur:11,               // time one floret takes to grow out, hinge down and uncurl
+  lattice:[2.9,5],      // Fibonacci lines draw across the sphere while it is still settling
+  unfold:4.5,           // outermost ring begins to stir under the last lines as they land: from here on, the slow time-lapse
+  stagger:4.5,           // how far the innermost ring lags behind the outermost
+  dur:11,               // time one outer floret takes to grow out, hinge down and uncurl
+  core:.72,             // the very centre florets, short and only half opening, take this share of that time
   gate:.12,             // share of florets that must be fully open before any stippling starts
   fillDur:2.8,          // time the dust takes to travel up one floret once it has opened
-  tilt:[23.7,33.2],     // the lean into a three-quarter view begins as the last floret opens, while its dust is still travelling
-  end:34.2
+  tilt:[17.1,26.6],     // the lean into a three-quarter view begins as the core is finishing, while its dust is still travelling
+  end:27.6
 };
 /* Each stage runs at its own pace; what the numbers above control is the wait between stages.
-   The florets are all open at unfold + stagger + dur, the dusting ends fillDur (and a breath) later,
-   and the tilt starts at the first of those two moments so nothing sits still in between. */
+   The outer ring is fully open at unfold + dur, the core follows within about three seconds (OPEN,
+   below), the dusting ends fillDur and a breath after that, and the tilt eases in just before the
+   core has finished so nothing sits still in between. */
 var TILT = 1.03;        // final inclination in radians (about 59 degrees from face-on)
 var LEAN = -.42;        // the tilted disc sits on a diagonal, as Andromeda does
 var SPIN = .045;        // gentle turn about the flower's own axis, radians per second
@@ -306,10 +308,12 @@ function plotDots(lean){
   ctx.restore();
 }
 function petalStart(i){return T.unfold+(1-i/(N-1))*T.stagger}   // outer rings first, each inner ring lagging
+function durOf(i){return i<INNER?T.dur*lerp(T.core,1,i/(INNER-1)):T.dur}   // the short centre florets finish sooner
+var OPEN=0;(function(){for(var i=0;i<N;i++)OPEN=Math.max(OPEN,petalStart(i)+durOf(i));})();   // the moment the last floret is open
 /* Stippling follows the bloom: a floret is dusted once it has finished opening, but nothing
    starts until the first share of florets is open, and those first ones begin together. */
-var GATE=T.unfold+T.dur+T.gate*T.stagger+.3, FILL_END=T.unfold+T.stagger+T.dur+.3+T.fillDur;
-function fillStart(i){return Math.max(petalStart(i)+T.dur+.3,GATE)}
+var GATE=T.unfold+T.dur+T.gate*T.stagger+.3, FILL_END=OPEN+.3+T.fillDur;
+function fillStart(i){return Math.max(petalStart(i)+durOf(i)+.3,GATE)}
 
 /* ---------- one frame ---------- */
 function draw(t){
@@ -321,7 +325,7 @@ function draw(t){
   var Rs=S*.1, Rmax=S*.4;
   var pSphere=easeOut(seg(t,T.sphere[0],T.sphere[1]));   // quick out of the flash, then settling
   var pLat=seg(t,T.lattice[0],T.lattice[1]);
-  var unfoldAll=seg(t,T.unfold,T.unfold+T.stagger+T.dur);
+  var unfoldAll=seg(t,T.unfold,OPEN);
   var pFill=seg(t,GATE,FILL_END);
   var front=pFill*Rmax*1.55;                          // the dust arms behind spread at the same pace
   var done=seg(t,FILL_END-1,FILL_END+2);
@@ -413,7 +417,7 @@ function draw(t){
   ctx.lineJoin='round';sfArr.fill(0);
   for(i=N-1;i>=0;i--){
     var st=petalStart(i);
-    raw=seg(t,st,st+T.dur);
+    raw=seg(t,st,st+durOf(i));
     if(raw<=0)continue;
     vis=clamp(raw*12);
     C=cache[i];
@@ -455,7 +459,7 @@ function draw(t){
     var lat=function(n){var q=(n+.5)/N,r=R*Math.sqrt(1-(1-q)*(1-q)),a=n*GOLDEN;return [r*Math.cos(a),r*Math.sin(a)]};
     ctx.lineWidth=.7*lw;
     for(k=0;k<N;k++){
-      var ps=petalStart(k), gone=seg(t,ps,ps+1.2);
+      var ps=petalStart(k), gone=seg(t,ps+.6,ps+1.8);
       var shown=clamp(pLat*N*1.15-k)*(1-gone);
       if(shown<=0)continue;
       var a=lat(k);
