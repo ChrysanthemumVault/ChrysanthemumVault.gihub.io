@@ -330,7 +330,7 @@ html,body{
 .g-tab.on{color:var(--gold-bright);border-color:rgba(201,161,51,0.6)}
 .gallery.archive-only .art-card:not([data-archive]){display:none}
 .jewel-panel[hidden]{display:none}
-.jewel-gallery{padding-top:clamp(10px,2vw,24px)}
+.jewel-gallery,.objects-gallery{padding-top:clamp(10px,2vw,24px)}
 .gallery-intro{font-size:16px;line-height:1.75;color:var(--ink-dim);max-width:62ch;margin-bottom:34px}
 .art-grid{columns:3;column-gap:28px}
 .art-card{break-inside:avoid;margin:0 0 34px}
@@ -672,6 +672,7 @@ html,body{
       <div id="curiosities">
         <h3>Curiosities</h3>
         <p>Objects that defy easy categorisation. Scientific instruments, natural specimens, automata, and philosophical objects — each a conversation frozen in form, for the collector who seeks the extraordinary beyond convention.</p>
+        <p><a href="#objects-gallery" style="color:inherit">Painted boxes, containers and objects by the artist are shown below.</a></p>
       </div>
       <div id="jewelry">
         <h3>Jewelry</h3>
@@ -698,7 +699,7 @@ html,body{
       <button type="button" class="g-tab" data-gallery="archive" aria-pressed="false">Archive</button>
       <a class="g-tab" href="early-works.html" style="text-decoration:none">Early Works, 2007 to 2015 →</a>
     </div>
-    <p class="gallery-intro" id="gallery-intro" data-all="Finished paintings by Karl S. Crismond, 2008 to 2026." data-archive="The archive: works not for sale, held in the artist's collection or in private collections, shown here for the record.">Finished paintings by Karl S. Crismond, 2008 to 2026. Works not for sale or held in private collections also appear under Archive.</p>
+    <p class="gallery-intro" id="gallery-intro" data-all="Finished paintings by Karl S. Crismond, 2008 to 2026." data-archive="The archive: works not for sale, held in the artist's collection or in private collections, and works since lost, shown here for the record.">Finished paintings by Karl S. Crismond, 2008 to 2026. Works not for sale, given, sold or lost also appear under Archive.</p>
     <div class="art-grid">
       <figure class="art-card" data-archive>
         <a class="art-link" href="assets/images/paintings/cv-0001-red-tree.jpg" data-art data-title="Untitled (Red Tree)" data-meta="Oil on wood panel · A3 · 2008" data-status="Artist's collection · Not for sale">
@@ -709,6 +710,17 @@ html,body{
           <span class="art-meta">Oil on wood panel · A3 · 2008</span>
           <span class="art-status">Artist's collection · Not for sale</span>
           <span class="art-id">CV-0001</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card" data-archive>
+        <a class="art-link" href="assets/images/paintings/cv-0002-phoenix-ship-over-landscape.jpg" data-art data-title="Phoenix Ship over Landscape" data-meta="Oil, acrylic and gold leaf on canvas · 12 × 24 in" data-status="Artist&#x27;s collection · Not for sale">
+          <img src="assets/images/paintings/cv-0002-phoenix-ship-over-landscape-thumb.jpg" alt="A tall silver spire rising through two silver crescents against vivid green, with blue ribbons of water winding around it" width="358" height="720" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Phoenix Ship over Landscape</span>
+          <span class="art-meta">Oil, acrylic and gold leaf on canvas · 12 × 24 in</span>
+          <span class="art-status">Artist&#x27;s collection · Not for sale</span>
+          <span class="art-id">CV-0002</span>
         </figcaption>
       </figure>
       <figure class="art-card" data-archive>
@@ -764,6 +776,17 @@ html,body{
           <span class="art-meta">Oil on wood · approx. 28 × 36 in</span>
           <span class="art-status">Artist's collection · Not for sale</span>
           <span class="art-id">CV-0021</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card">
+        <a class="art-link" href="assets/images/paintings/cv-0023-tronsail-mobius.jpg" data-art data-title="Tronsail Mobius" data-meta="Oil and acrylic on canvas · 24 × 30 in" data-status="Inquire if interested">
+          <img src="assets/images/paintings/cv-0023-tronsail-mobius-thumb.jpg" alt="A blue solar-sail ship with a round red sail crossing an orange sky above a white temple city and a yellow rising sun" width="483" height="720" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Tronsail Mobius</span>
+          <span class="art-meta">Oil and acrylic on canvas · 24 × 30 in</span>
+          <span class="art-status art-inq">Inquire if interested</span>
+          <span class="art-id">CV-0023</span>
         </figcaption>
       </figure>
       <figure class="art-card" data-archive>
@@ -920,6 +943,203 @@ html,body{
           <span class="art-id">CV-0169</span>
         </figcaption>
       </figure>
+      <figure class="art-card" data-archive>
+        <a class="art-link" href="assets/images/paintings/pf-16-ra.jpg" data-art data-title="Ra" data-meta="Photographed 2008" data-status="Private collection">
+          <img src="assets/images/paintings/pf-16-ra-thumb.jpg" alt="A sun with a calm painted face inside a ring of blue and yellow triangles, orange and yellow rays filling the square canvas" width="705" height="720" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Ra</span>
+          <span class="art-meta">Photographed 2008</span>
+          <span class="art-status">Private collection</span>
+          <span class="art-id">PF-16</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card" data-archive>
+        <a class="art-link" href="assets/images/paintings/ph-01-la-padrona-di-casa.jpg" data-art data-title="La Padrona di Casa" data-meta="Photographed 2012" data-status="Private collection · Gift">
+          <img src="assets/images/paintings/ph-01-la-padrona-di-casa-thumb.jpg" alt="A portrait of a woman with auburn hair, sunglasses and a white necklace, smiling under a blue sky with white clouds over green fields" width="540" height="720" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">La Padrona di Casa</span>
+          <span class="art-meta">Photographed 2012</span>
+          <span class="art-status">Private collection · Gift</span>
+          <span class="art-id">PH-01</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card" data-archive>
+        <a class="art-link" href="assets/images/paintings/ph-04-my-little-brony.jpg" data-art data-title="My Little Brony" data-meta="Oil over watercolor · photographed 2014 to 2015" data-status="Whereabouts unknown · presumed a gift">
+          <img src="assets/images/paintings/ph-04-my-little-brony-thumb.jpg" alt="A purple pony with a pale blue mane and tail rearing beside a bare brown tree under orange foliage and a grey-blue sky" width="720" height="543" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">My Little Brony</span>
+          <span class="art-meta">Oil over watercolor · photographed 2014 to 2015</span>
+          <span class="art-status">Whereabouts unknown · presumed a gift</span>
+          <span class="art-id">PH-04</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card" data-archive>
+        <a class="art-link" href="assets/images/paintings/ph-05-freebird.jpg" data-art data-title="Freebird" data-meta="Photographed 2013" data-status="Private collection · Gift">
+          <img src="assets/images/paintings/ph-05-freebird-thumb.jpg" alt="Steep dark blue waves in bold outlined strokes under a yellow sky, with one thin bare branch rising from the water" width="720" height="540" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Freebird</span>
+          <span class="art-meta">Photographed 2013</span>
+          <span class="art-status">Private collection · Gift</span>
+          <span class="art-id">PH-05</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card" data-archive>
+        <a class="art-link" href="assets/images/paintings/ph-06-treetops.jpg" data-art data-title="Treetops" data-meta="Photographed 2012 · since reworked by the artist" data-status="Artist&#x27;s collection · Not for sale">
+          <img src="assets/images/paintings/ph-06-treetops-thumb.jpg" alt="A dark line of fir trees under bright green treetops against a deep blue sky" width="720" height="547" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Treetops</span>
+          <span class="art-meta">Photographed 2012 · since reworked by the artist</span>
+          <span class="art-status">Artist&#x27;s collection · Not for sale</span>
+          <span class="art-id">PH-06</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card" data-archive>
+        <a class="art-link" href="assets/images/paintings/ph-12-wilma-and-betty.jpg" data-art data-title="Wilma and Betty" data-meta="Photographed 2014" data-status="Private collection · Gift">
+          <img src="assets/images/paintings/ph-12-wilma-and-betty-thumb.jpg" alt="Two cartoon women, one black-haired in blue and one red-haired in white, sitting close and holding hands on a stone sofa in a cave living room" width="720" height="542" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Wilma and Betty</span>
+          <span class="art-meta">Photographed 2014</span>
+          <span class="art-status">Private collection · Gift</span>
+          <span class="art-id">PH-12</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card" data-archive>
+        <a class="art-link" href="assets/images/paintings/ph-14-untitled-landscape.jpg" data-art data-title="Untitled Landscape" data-meta="Photographed 2012" data-status="Private collection · Gift">
+          <img src="assets/images/paintings/ph-14-untitled-landscape-thumb.jpg" alt="Rounded green hills and a red-branched tree above an ochre shore and bright blue water, under a blue sky with white clouds" width="710" height="720" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Untitled Landscape</span>
+          <span class="art-meta">Photographed 2012</span>
+          <span class="art-status">Private collection · Gift</span>
+          <span class="art-id">PH-14</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card" data-archive>
+        <a class="art-link" href="assets/images/paintings/abstract-swirls.jpg" data-art data-title="Abstract Swirls" data-meta="Oil · photographed 2012" data-status="Private collection · Gift">
+          <img src="assets/images/paintings/abstract-swirls-thumb.jpg" alt="Interlocking teardrop swirls in pink, crimson, violet, navy and pale blue" width="720" height="541" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Abstract Swirls</span>
+          <span class="art-meta">Oil · photographed 2012</span>
+          <span class="art-status">Private collection · Gift</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card" data-archive>
+        <a class="art-link" href="assets/images/paintings/chinese-universe-tarot.jpg" data-art data-title="Chinese Universe Tarot" data-meta="Photographed 2008" data-status="Private collection">
+          <img src="assets/images/paintings/chinese-universe-tarot-thumb.jpg" alt="A square canvas hung as a diamond: a white-robed figure with a halo pouring water from a vase among blue waves and lotus flowers" width="717" height="720" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Chinese Universe Tarot</span>
+          <span class="art-meta">Photographed 2008</span>
+          <span class="art-status">Private collection</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card" data-archive>
+        <a class="art-link" href="assets/images/paintings/oil-trees.jpg" data-art data-title="Oil Trees" data-meta="Oil · photographed 2008" data-status="Private collection">
+          <img src="assets/images/paintings/oil-trees-thumb.jpg" alt="A row of slender trees in green, orange and brown against a glowing yellow and orange sky" width="720" height="375" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Oil Trees</span>
+          <span class="art-meta">Oil · photographed 2008</span>
+          <span class="art-status">Private collection</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card" data-archive>
+        <a class="art-link" href="assets/images/paintings/white-dragon.jpg" data-art data-title="White Dragon" data-meta="Painting on wood panel · photographed 2018" data-status="Private collection">
+          <img src="assets/images/paintings/white-dragon-thumb.jpg" alt="A white dragon with folded wings perched on a dark rock above the sea, against billowing orange clouds" width="720" height="510" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">White Dragon</span>
+          <span class="art-meta">Painting on wood panel · photographed 2018</span>
+          <span class="art-status">Private collection</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card" data-archive>
+        <a class="art-link" href="assets/images/paintings/mushroom-tower.jpg" data-art data-title="Mushroom Tower" data-meta="Unfinished · photographed 2019" data-status="Lost · discarded by the artist">
+          <img src="assets/images/paintings/mushroom-tower-thumb.jpg" alt="An unfinished canvas of pale blue and yellow washes over a pink ground, with a thin tower sketched at the right" width="720" height="464" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Mushroom Tower</span>
+          <span class="art-meta">Unfinished · photographed 2019</span>
+          <span class="art-status">Lost · discarded by the artist</span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="gallery objects-gallery" aria-labelledby="objects-heading">
+  <div class="below-wrap">
+    <div class="eyebrow" id="objects-gallery">Curiosities · Objects and Boxes</div>
+    <h2 id="objects-heading" class="sr-only">Curiosities: objects and boxes</h2>
+    <p class="gallery-intro">Painted boxes, containers and objects made by Karl S. Crismond, with one piece still on the bench.</p>
+    <div class="art-grid">
+      <figure class="art-card">
+        <a class="art-link" href="assets/images/objects/alice-caterpillar-box.jpg" data-art data-title="Alice in Wonderland Caterpillar Box" data-meta="Painted wooden chest with brass clasp, gold and black interior" data-status="Inquire if interested" data-more="assets/images/objects/alice-caterpillar-box-2.jpg|assets/images/objects/alice-caterpillar-box-3.jpg">
+          <img src="assets/images/objects/alice-caterpillar-box-thumb.jpg" alt="A small domed wooden chest painted with a blue caterpillar smoking a hookah on a mushroom, under a pale sky" width="540" height="720" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Alice in Wonderland Caterpillar Box</span>
+          <span class="art-meta">Painted wooden chest with brass clasp, gold and black interior · 3 views</span>
+          <span class="art-status art-inq">Inquire if interested</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card">
+        <a class="art-link" href="assets/images/objects/white-ming-supernova-event.jpg" data-art data-title="White Ming — Supernova Event" data-meta="Painted wooden container, blue on white" data-status="Inquire if interested" data-more="assets/images/objects/white-ming-supernova-event-2.jpg|assets/images/objects/white-ming-supernova-event-3.jpg|assets/images/objects/white-ming-supernova-event-4.jpg">
+          <img src="assets/images/objects/white-ming-supernova-event-thumb.jpg" alt="A curved white wooden container painted in blue with windswept pine trees in the manner of Ming porcelain" width="640" height="482" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">White Ming — Supernova Event</span>
+          <span class="art-meta">Painted wooden container, blue on white · 4 views</span>
+          <span class="art-status art-inq">Inquire if interested</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card">
+        <a class="art-link" href="assets/images/objects/scroll-container-gold-text.jpg" data-art data-title="Scroll Container with Gold Text" data-meta="Black wooden container lettered in gold, with a Japanese coin and a knotted red cord" data-status="Inquire if interested" data-more="assets/images/objects/scroll-container-gold-text-2.jpg|assets/images/objects/scroll-container-gold-text-3.jpg">
+          <img src="assets/images/objects/scroll-container-gold-text-thumb.jpg" alt="A black cylindrical wooden container covered in lines of gold handwriting, hung from a knotted red cord" width="399" height="416" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Scroll Container with Gold Text</span>
+          <span class="art-meta">Black wooden container lettered in gold, with a Japanese coin and a knotted red cord · 3 views</span>
+          <span class="art-status art-inq">Inquire if interested</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card">
+        <a class="art-link" href="assets/images/objects/skull-map.jpg" data-art data-title="Skull Map" data-meta="Painted skull, white line on teal" data-status="Inquire if interested" data-more="assets/images/objects/skull-map-2.jpg|assets/images/objects/skull-map-3.jpg|assets/images/objects/skull-map-4.jpg">
+          <img src="assets/images/objects/skull-map-thumb.jpg" alt="A teal skull drawn over in white line with a stepped pyramid, glyphs and map-like figures" width="540" height="720" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Skull Map</span>
+          <span class="art-meta">Painted skull, white line on teal · 4 views</span>
+          <span class="art-status art-inq">Inquire if interested</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card">
+        <a class="art-link" href="assets/images/objects/skull-island-map.jpg" data-art data-title="Skull Island Map" data-meta="Painted skull" data-status="Private collection · Gift" data-more="assets/images/objects/skull-island-map-2.jpg|assets/images/objects/skull-island-map-3.jpg">
+          <img src="assets/images/objects/skull-island-map-thumb.jpg" alt="A skull painted as an island map in red, blue and green, with a stepped tower on the forehead" width="720" height="576" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Skull Island Map</span>
+          <span class="art-meta">Painted skull · 3 views</span>
+          <span class="art-status">Private collection · Gift</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card">
+        <a class="art-link" href="assets/images/objects/celestial-gem-reliquary.jpg" data-art data-title="Celestial Gem Reliquary" data-meta="Wood panels set with semiprecious stones, brass pins and thread · four constellation panels, gem colors keyed to each star’s temperature" data-status="In progress" data-more="assets/images/objects/celestial-gem-reliquary-2.jpg|assets/images/objects/celestial-gem-reliquary-3.jpg">
+          <img src="assets/images/objects/celestial-gem-reliquary-thumb.jpg" alt="Four narrow wooden panels on a workbench, each pinned and threaded with a constellation and set with small colored stones" width="720" height="540" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Celestial Gem Reliquary</span>
+          <span class="art-meta">Wood panels set with semiprecious stones, brass pins and thread · four constellation panels, gem colors keyed to each star’s temperature · 3 views</span>
+          <span class="art-status">In progress</span>
+        </figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -1008,7 +1228,7 @@ html,body{
     </div>
     </div>
     <div class="jewel-panel" id="jewel-stones">
-    <p class="gallery-intro">Loose cut gemstones from the artist's collection, photographed in January 2017 with US coins for scale. Stones are named as the artist identified them.</p>
+    <p class="gallery-intro">Loose cut gemstones from the artist's collection, photographed in January 2017 with US coins for scale unless a caption says otherwise. Stones are named as the artist identified them.</p>
     <div class="art-grid">
       <figure class="art-card">
         <a class="art-link" href="assets/images/gemstones/pink-trillion.jpg" data-art data-title="Kunzite, Trillion Cut" data-meta="Photographed January 2017 · US coins for scale" data-status="Inquire if interested">
@@ -1177,6 +1397,26 @@ html,body{
         <figcaption>
           <span class="art-title">Tourmaline, Mixed Cuts</span>
           <span class="art-meta">Photographed January 2017 · US coins for scale</span>
+          <span class="art-status art-inq">Inquire if interested</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card">
+        <a class="art-link" href="assets/images/gemstones/kunzite-83ct.jpg" data-art data-title="Kunzite, 83 ct" data-meta="Photographed 2026 · calipers for scale" data-status="Inquire if interested" data-more="assets/images/gemstones/kunzite-83ct-2.jpg">
+          <img src="assets/images/gemstones/kunzite-83ct-thumb.jpg" alt="A large pale pink kunzite cut as a rounded triangle, resting on white putty beside a caliper" width="720" height="560" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Kunzite, 83 ct</span>
+          <span class="art-meta">Photographed 2026 · calipers for scale · 2 views</span>
+          <span class="art-status art-inq">Inquire if interested</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card">
+        <a class="art-link" href="assets/images/gemstones/lapis-lazuli-cube.jpg" data-art data-title="Lapis Lazuli Cube" data-meta="Photographed 2026 · ruler in centimetres for scale" data-status="Inquire if interested" data-more="assets/images/gemstones/lapis-lazuli-cube-2.jpg|assets/images/gemstones/lapis-lazuli-cube-3.jpg">
+          <img src="assets/images/gemstones/lapis-lazuli-cube-thumb.jpg" alt="A polished cube of deep blue lapis lazuli with pale veins, on red felt above a steel ruler" width="720" height="544" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Lapis Lazuli Cube</span>
+          <span class="art-meta">Photographed 2026 · ruler in centimetres for scale · 3 views</span>
           <span class="art-status art-inq">Inquire if interested</span>
         </figcaption>
       </figure>
