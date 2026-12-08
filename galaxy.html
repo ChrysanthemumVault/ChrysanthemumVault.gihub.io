@@ -50,7 +50,7 @@
   </div>
 </section>
 
-<!-- ONE ARM: a spiral of stars, one for each work of a theme -->
+<!-- ONE ARM: a field of dust with a bright point for each work of a theme -->
 <section id="v-arm" hidden>
   <a class="back" href="#/">← The galaxy</a>
   <p class="eyebrow" id="arm-num"></p>
@@ -58,8 +58,7 @@
   <p class="lede" id="arm-lede"></p>
   <details class="fwrap" id="arm-fwrap"><summary>Filter this arm</summary><div class="filters" id="arm-filters"></div></details>
   <p class="count" id="arm-count" aria-live="polite"></p>
-  <p class="swipe">Swipe sideways to travel along the arm. The same stars are listed below it.</p>
-  <div class="armscroll" id="armscroll"><div class="armscene" id="armscene"></div></div>
+  <div class="field" id="armfield"></div>
   <div class="walk">
     <button class="btn" id="walk-prev" type="button">← Previous star</button>
     <span class="pos" id="walk-pos" aria-live="polite"></span>
@@ -67,10 +66,9 @@
     <a class="btn" id="arm-gallery" href="gallery.html">See these works in the gallery</a>
   </div>
   <p class="legend"><span><i class="f"></i>Finished</span><span><i class="w"></i>In progress</span><span><i class="a"></i>Archive: not for sale, given, sold or lost</span></p>
-  <ul class="armlist" id="arm-list"></ul>
 </section>
 
-<!-- ONE WORK: a flower within a flower, a petal for each part of it -->
+<!-- ONE WORK: the star opens into a bloom of its own, a named petal for each part and each theme -->
 <section id="v-star" hidden>
   <a class="back" id="star-back" href="#/">← The galaxy</a>
   <div class="starhead">
@@ -78,14 +76,18 @@
       <p class="w-id" id="star-id"></p>
       <h1 class="w-title" id="star-title" tabindex="-1"></h1>
       <p class="w-sub" id="star-sub"></p>
-      <p class="hint">Each petal holds a part of this work. Choose one to unfold it.</p>
+      <p class="hint">This star has opened into a flower of its own. <span class="only-wide">Each named petal holds a part of the work, or leads to a theme it belongs to.</span><span class="only-narrow">Its petals are named beneath it: each holds a part of the work, or leads to a theme it belongs to.</span></p>
       <div class="row">
         <a class="btn" id="star-prev">← Previous star</a>
         <a class="btn" id="star-next">Next star →</a>
         <a class="btn" id="star-gallery" href="gallery.html">See it in the gallery</a>
       </div>
     </div>
-    <div class="flowerbox" id="star-flower"></div>
+    <div class="stage own unsettled" id="star-stage">
+      <canvas aria-hidden="true"></canvas>
+      <svg class="leaders" aria-hidden="true"></svg>
+      <div class="labels"></div>
+    </div>
   </div>
   <div class="ptabs" id="star-tabs"></div>
   <div class="panel" id="star-panel"></div>

@@ -98,14 +98,14 @@ function showObject(key){
   const at=results.indexOf(w),prev=results[at-1],next=results[at+1];
   const nav=(x,label)=>x?el('a',{class:'btn',href:'#/object/'+x.key},label):el('span',{class:'btn off'},label);
   host.appendChild(el('div',{class:'pager'},[nav(prev,'← Previous work'),nav(next,'Next work →'),el('a',{class:'btn',href:listHash()},'Back to the collection')]));
-  window.scrollTo(0,0);
+  V.jump(0);
   side.querySelector('h1').focus({preventScroll:true});
 }
 function route(){
   const h=location.hash.replace(/^#\/?/,''),cut=h.indexOf('?'),path=(cut<0?h:h.slice(0,cut)).split('/').filter(Boolean).map(decodeURIComponent),q=new URLSearchParams(cut<0?'':h.slice(cut+1));
   const was=current;
   if(path[0]==='object'&&path[1]){if(was==='list')listScroll=window.scrollY;current='object';showObject(path[1]);}
-  else{current='list';showList(q);if(was==='object')window.scrollTo(0,listScroll);}
+  else{current='list';showList(q);if(was==='object')V.jump(listScroll);}
 }
 addEventListener('hashchange',route);
 route();

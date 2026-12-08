@@ -41,6 +41,12 @@ function el(tag,attrs,kids){
   if(kids!=null)(Array.isArray(kids)?kids:[kids]).forEach(c=>{if(c!=null)e.appendChild(typeof c==='object'?c:document.createTextNode(String(c)));});
   return e;
 }
+/* A change of page lands at once. The stylesheet asks for gliding scrolls, which suit a walk
+   down an arm but not the moment one view replaces another. */
+function jump(y){
+  try{root.scrollTo({top:y,left:0,behavior:'instant'});}
+  catch(e){const d=document.documentElement,was=d.style.scrollBehavior;d.style.scrollBehavior='auto';void getComputedStyle(d).scrollBehavior;root.scrollTo(0,y);d.style.scrollBehavior=was;}
+}
 function svg(tag,attrs,kids){
   const e=document.createElementNS('http://www.w3.org/2000/svg',tag);
   for(const k in attrs||{}){if(attrs[k]!=null)e.setAttribute(k,attrs[k]);}
@@ -81,7 +87,8 @@ function zoom(src,alt){
 }
 
 function plate(w){
-  const b=el('button',{type:'button','aria-label':'Look closer at '+w.title},el('img',{src:w.full,alt:w.alt}));
+  /* the frame takes the picture's size before the picture has loaded, so nothing below it jumps */
+  const b=el('button',{type:'button','aria-label':'Look closer at '+w.title,style:'--w:'+(w.fw||w.w)+';--h:'+(w.fh||w.h)},el('img',{src:w.full,alt:w.alt}));
   b.addEventListener('click',()=>zoom(w.full,w.alt));
   const f=el('figure',{class:'plate'},b);
   const wrap=el('div',{},f);
@@ -127,5 +134,5 @@ function section(w,id,themeHref){
   return el('div');
 }
 
-root.Vault={works,byKey,themes,T,SUB,CLS,GEN,STAGE,inArm,order,el,svg,plural,dateShort,themeNames,subName,sections,section,zoom,plate,thumbs,tomb,filed};
+root.Vault={works,byKey,themes,T,SUB,CLS,GEN,STAGE,inArm,order,el,svg,jump,plural,dateShort,themeNames,subName,sections,section,zoom,plate,thumbs,tomb,filed};
 })(window);

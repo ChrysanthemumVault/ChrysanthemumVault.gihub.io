@@ -9,12 +9,14 @@ It reads
   tools/vault-process.json   the making and reference photos chosen for a work, with their captions
 and writes
   assets/data/vault-works.js
-  assets/images/stars/       a small square picture of each work, made when it is missing (needs Pillow)
+
+It needs Pillow, to read the size of each picture so the pages can keep its place while it loads.
 
 To add a work: add its card to index.html and its codes to tools/vault-codes.json, then run this.
 Nothing private belongs in these files: no owners' names, notes, descriptors, flags or sources.
 """
 import json, re, os, html, sys
+from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def path(*p): return os.path.join(ROOT, *p)
@@ -44,7 +46,6 @@ for m in re.finditer(r'<figure class="art-card"([^>]*)>(.*?)</figure>', page, re
 count = {}
 for c in cards: count[c['cv']] = count.get(c['cv'], 0) + 1
 seen, works = {}, []
-os.makedirs(path('assets', 'images', 'stars'), exist_ok=True)
 os.makedirs(path('assets', 'data'), exist_ok=True)
 for c in cards:
     seen[c['cv']] = seen.get(c['cv'], 0) + 1
@@ -59,17 +60,12 @@ for c in cards:
     arms = []
     for t in subs:
         if t.split('.')[0] not in arms: arms.append(t.split('.')[0])
-    star = 'assets/images/stars/' + os.path.basename(c['thumb']).replace('-thumb', '').rsplit('.', 1)[0] + '-star.jpg'
-    if not os.path.exists(path(star)):
-        from PIL import Image
-        im = Image.open(path(c['thumb'])).convert('RGB'); s = min(im.size)
-        l, t = (im.width - s) // 2, (im.height - s) // 2
-        im.crop((l, t, l + s, t + s)).resize((240, 240), Image.LANCZOS).save(path(star), quality=82, optimize=True)
+    with Image.open(path(c['full'])) as im: fw, fh = im.size      # the full picture's own size
     p = process.get(key, {})
     works.append(dict(key=key, id=c['id'], title=c['title'], label=label, date=date[:1].upper() + date[1:],
                       year=int(years[-1]) if years else None, status=c['status'],
                       wip=bool(re.search(r'in progress', c['status'], re.I)), archive=c['archive'],
-                      full=c['full'], thumb=c['thumb'], star=star, alt=c['alt'], w=c['w'], h=c['h'],
+                      full=c['full'], thumb=c['thumb'], alt=c['alt'], w=c['w'], h=c['h'], fw=fw, fh=fh,
                       cls=code['class'], genre=code['genre'], subs=subs, arms=arms,
                       process=p.get('wip', []), refs=p.get('refs', [])))
 
