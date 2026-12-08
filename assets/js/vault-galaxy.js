@@ -305,7 +305,7 @@ function showStar(key,q){
   star={w:w,armKey:armKey,secs:secs,sel:sel};
   $('star-back').textContent='← The '+T[armKey].name+' arm';$('star-back').href='#/arm/'+armKey;
   $('star-id').textContent=w.id;$('star-title').textContent=w.title;
-  $('star-sub').textContent=[w.date||(w.wip?'In progress':'Undated'),V.CLS[w.cls],w.status].filter(Boolean).join(' · ');
+  $('star-sub').textContent=[w.date||(w.wip?'':'Undated'),V.CLS[w.cls],w.status].filter(Boolean).join(' · ');
   $('star-gallery').href='gallery.html#/object/'+w.key;
   /* neighbours on this arm, in the order the arm is walked */
   const list=(arm&&arm.key===armKey&&arm.order.length)?arm.order.map(i=>arm.stars[i].w):V.inArm(armKey);
