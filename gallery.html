@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>The Gallery · Chrysanthemum Vault</title>
+<meta name="description" content="Paintings, boxes, curiosities and jewelry by Karl S. Crismond, with a search and a page for each work."/>
+<link rel="canonical" href="https://chrysanthemumvault.com/gallery.html"/>
+<link rel="icon" href="assets/images/favicon.png" type="image/png"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:wght@300;400;500&display=swap" rel="stylesheet"/>
+<link href="assets/css/vault.css" rel="stylesheet"/>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html">Chrysanthemum Vault</a>
+  <a class="nl" href="galaxy.html">The Galaxy</a>
+  <a class="nl" href="gallery.html" aria-current="page">The Gallery</a>
+  <a class="nl" href="early-works.html">Early Works</a>
+  <a class="nl" href="index.html#contact">Inquire</a>
+</header>
+
+<main>
+<!-- THE COLLECTION: every work, with a search and filters -->
+<section id="g-list">
+  <p class="eyebrow">The Collection</p>
+  <h1 class="w-title" tabindex="-1">The Gallery</h1>
+  <p class="lede">Paintings, boxes, curiosities and jewelry by Karl S. Crismond, finished and in progress. The same works hang in <a href="galaxy.html">the galaxy</a>, arranged by theme.</p>
+
+  <form class="tools" role="search" onsubmit="return false">
+    <div class="tq"><label for="f-q">Search</label><input id="f-q" type="search" placeholder="Title, material, catalogue number" autocomplete="off"/></div>
+    <div><label for="f-theme">Theme</label><select id="f-theme"></select></div>
+    <div><label for="f-kind">Kind</label><select id="f-kind"></select></div>
+    <div><label for="f-image">Image</label><select id="f-image"></select></div>
+    <div><label for="f-stage">Stage</label><select id="f-stage"></select></div>
+    <div><label for="f-sort">Order</label><select id="f-sort"></select></div>
+  </form>
+  <div class="resultbar">
+    <span id="g-count" aria-live="polite"></span>
+    <button class="btn" id="g-clear" type="button" hidden>Clear the filters</button>
+  </div>
+  <ul class="grid" id="g-grid"></ul>
+  <p class="empty" id="g-empty" hidden>No works match. Try fewer words, or clear the filters.</p>
+</section>
+
+<!-- ONE WORK -->
+<section id="g-object" hidden>
+  <a class="back" id="o-back" href="#/">← Back to the collection</a>
+  <div id="o-body"></div>
+</section>
+</main>
+
+<footer>© Karl S. Crismond · Chrysanthemum Vault · <a href="index.html">Home</a></footer>
+
+<script src="assets/data/vault-works.js"></script>
+<script src="assets/js/vault.js"></script>
+<script src="assets/js/vault-gallery.js"></script>
+</body>
+</html>
