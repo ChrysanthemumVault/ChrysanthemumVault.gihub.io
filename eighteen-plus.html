@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>18+ Room · Chrysanthemum Vault</title>
+<meta name="description" content="Sexually explicit artwork by Karl S. Crismond, for adults." />
+<meta name="rating" content="adult" />
+<link rel="canonical" href="https://chrysanthemumvault.com/early-works.html"/>
+<meta name="theme-color" content="#0a0c0f"/>
+<link rel="icon" href="assets/images/favicon.png" type="image/png"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:wght@300;400&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#c9a133;
+  --gold-bright:#e8c97a;
+  --gold-dim:#7a5e1a;
+  --bg:#0a0c0f;
+  --ink:#ddc697;            /* warm parchment — accessible body copy on black (~12:1) */
+  --ink-dim:#8a7a52;
+  --border-soft:rgba(201,161,51,0.16);
+}
+html,body{
+  width:100%;height:100%;
+  background:var(--bg);
+  color:var(--gold);
+  font-family:'Cormorant Garamond',serif;
+  overflow-x:hidden;
+}
+
+/* ════ NAVBAR ════ */
+.navbar{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 36px;height:78px;
+  background:rgba(8,9,12,0.97);
+  border-bottom:1px solid rgba(201,161,51,0.28);
+}
+.logo-group{display:flex;align-items:center;gap:13px}
+.logo-circle{
+  width:48px;height:48px;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.logo-circle img{width:100%;height:100%;display:block}
+.logo-wordmark .top{
+  display:block;font-family:'Cinzel',serif;font-size:11.5px;
+  letter-spacing:0.18em;color:var(--gold-bright);font-weight:400;line-height:1.3;
+}
+.logo-wordmark .est{
+  display:flex;align-items:center;gap:7px;margin-top:4px;
+  font-family:'Cinzel',serif;font-size:8px;
+  letter-spacing:0.32em;color:var(--gold-dim);
+}
+.logo-wordmark .est::before,.logo-wordmark .est::after{
+  content:'';flex:1;height:1px;background:var(--gold-dim);max-width:24px;
+}
+.nav-links{display:flex;align-items:center;list-style:none}
+.nav-links li{display:flex;align-items:center}
+.nav-links li+li::before{
+  content:'|';color:rgba(201,161,51,0.38);margin:0 20px;font-size:11px;
+}
+.nav-links a{
+  font-family:'Cinzel',serif;font-size:10px;letter-spacing:0.22em;
+  color:var(--gold);text-decoration:none;transition:color .25s;
+}
+.nav-links a:hover{color:var(--gold-bright)}
+.nav-right{display:flex;align-items:center;gap:14px}
+.nav-inquire{
+  display:inline-block;
+  font-family:'Cinzel',serif;font-size:10px;letter-spacing:0.28em;
+  color:var(--gold);border:1px solid var(--gold);background:transparent;
+  padding:10px 24px;cursor:pointer;transition:all .25s;
+  text-decoration:none;
+}
+.nav-inquire:hover{background:var(--gold);color:#080a0d}
+
+/* Mobile hamburger */
+.nav-toggle{
+  display:none;
+  flex-direction:column;justify-content:center;gap:5px;
+  width:40px;height:40px;padding:8px;
+  background:transparent;border:1px solid rgba(201,161,51,0.5);cursor:pointer;
+}
+.nav-toggle span{display:block;height:1px;background:var(--gold);transition:transform .25s,opacity .25s}
+.nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.mobile-menu{
+  display:none;
+  position:fixed;top:78px;left:0;right:0;z-index:190;
+  background:rgba(8,9,12,0.98);
+  border-bottom:1px solid rgba(201,161,51,0.28);
+  padding:8px 0 14px;
+}
+.mobile-menu.open{display:block}
+.mobile-menu a{
+  display:block;padding:14px 36px;
+  font-family:'Cinzel',serif;font-size:11px;letter-spacing:0.28em;
+  color:var(--gold);text-decoration:none;
+  border-top:1px solid rgba(201,161,51,0.12);
+}
+.mobile-menu a:hover{color:var(--gold-bright);background:rgba(201,161,51,0.05)}
+
+/* ════ PAGE ════ */
+.page{padding-top:78px;min-height:100vh;display:flex;flex-direction:column}
+
+/* Outer border frame */
+.outer-frame{
+  position:relative;
+  margin:13px 18px 18px;
+  border:1px solid rgba(201,161,51,0.32);
+  flex:1;display:flex;flex-direction:column;overflow:hidden;
+  min-height:calc(100vh - 78px - 31px);
+}
+/* corner ornaments */
+.outer-frame::before,.outer-frame::after,
+.fc::before,.fc::after{
+  content:'';position:absolute;width:20px;height:20px;
+  border-color:var(--gold);border-style:solid;z-index:20;
+}
+.outer-frame::before{top:-1px;left:-1px;border-width:2px 0 0 2px}
+.outer-frame::after {top:-1px;right:-1px;border-width:2px 2px 0 0}
+.fc::before{bottom:-1px;left:-1px;border-width:0 0 2px 2px}
+.fc::after {bottom:-1px;right:-1px;border-width:0 2px 2px 0}
+.fc{position:absolute;inset:0;pointer-events:none;z-index:20}
+
+/* ════ BACKGROUND CANVAS ════ */
+#bg-canvas{
+  position:absolute;inset:0;width:100%;height:100%;
+  pointer-events:none;z-index:0;
+}
+
+/* Faint arc lines bottom-left */
+.geo-arc{
+  position:absolute;bottom:0;left:0;
+  width:200px;height:260px;
+  pointer-events:none;z-index:1;opacity:0.15;
+}
+
+/* ════ HERO ════ */
+.hero{
+  position:relative;z-index:2;
+  flex:1;display:flex;flex-direction:column;align-items:center;
+}
+
+/* Flower + ellipses */
+.flower-wrap{
+  position:relative;
+  width:100%;flex:1;
+  display:flex;justify-content:center;align-items:flex-end;
+  padding-top:28px;
+}
+.flower-svg{
+  display:block;
+  width:min(680px,82vw);
+  max-height:44vh;
+  object-fit:contain;
+  animation:float 7s ease-in-out infinite;
+  filter:drop-shadow(0 0 50px rgba(201,161,51,0.22));
+}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
+
+/* ════ HORIZON ════ */
+.horizon{position:relative;z-index:3;width:100%}
+.h-line{
+  width:100%;height:1px;
+  background:linear-gradient(90deg,
+    transparent 0%,rgba(201,161,51,0.25) 12%,
+    rgba(232,201,122,0.85) 38%,#fff8d8 50%,
+    rgba(232,201,122,0.85) 62%,rgba(201,161,51,0.25) 88%,transparent 100%);
+  box-shadow:
+    0 0 6px 2px rgba(255,235,160,0.65),
+    0 0 24px 6px rgba(201,161,51,0.45),
+    0 0 70px 20px rgba(201,161,51,0.18);
+}
+.h-burst{
+  position:absolute;left:50%;top:0;
+  transform:translate(-50%,-50%);
+  width:5px;height:5px;background:#fff8c8;
+  clip-path:polygon(50% 0%,54% 46%,100% 50%,54% 54%,50% 100%,46% 54%,0% 50%,46% 46%);
+  box-shadow:0 0 10px 5px rgba(255,235,150,0.8),0 0 30px 14px rgba(201,161,51,0.6);
+}
+
+/* ════ TITLE ════ */
+.title{
+  position:relative;z-index:3;
+  font-family:'Cinzel',serif;font-weight:400;
+  font-size:clamp(18px,3.2vw,42px);
+  letter-spacing:0.42em;color:#d4aa50;
+  text-align:center;padding:24px 20px 5px;
+  text-shadow:0 0 35px rgba(201,161,51,0.3);
+}
+.title-dot{
+  display:block;text-align:center;z-index:3;position:relative;
+  font-size:10px;color:var(--gold-dim);margin-bottom:6px;
+}
+
+/* ════ CATEGORIES ════ */
+.cats{
+  position:relative;z-index:3;width:100%;
+  display:grid;grid-template-columns:repeat(6,1fr);
+  border-top:1px solid rgba(201,161,51,0.28);
+}
+.cat{
+  display:flex;flex-direction:column;align-items:center;
+  border-right:1px solid rgba(201,161,51,0.28);
+  text-decoration:none;cursor:pointer;
+  transition:background .3s;
+}
+.cat:last-child{border-right:none}
+.cat:hover{background:rgba(201,161,51,0.05)}
+
+/* connector line from border up to sparkle */
+.c-line{
+  width:1px;height:46px;
+  background:linear-gradient(180deg,transparent,rgba(201,161,51,0.45));
+}
+/* 4-pointed sparkle */
+.c-star{
+  width:10px;height:10px;margin-bottom:8px;flex-shrink:0;
+  fill:var(--gold-bright);
+}
+/* icon box */
+.c-box{
+  position:relative;width:84px;height:84px;
+  border:1px solid rgba(201,161,51,0.38);
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:13px;transition:border-color .3s,box-shadow .3s;
+}
+.c-box::before,.c-box::after{
+  content:'';position:absolute;width:11px;height:11px;
+  border-color:var(--gold);border-style:solid;
+}
+.c-box::before{top:-1px;left:-1px;border-width:2px 0 0 2px}
+.c-box::after{bottom:-1px;right:-1px;border-width:0 2px 2px 0}
+.cat:hover .c-box{border-color:rgba(201,161,51,0.75);box-shadow:0 0 18px rgba(201,161,51,0.18)}
+/* circle inside box */
+.c-ring{
+  position:absolute;width:58px;height:58px;border-radius:50%;
+  border:1px solid rgba(201,161,51,0.32);transition:border-color .3s;
+}
+.cat:hover .c-ring{border-color:rgba(201,161,51,0.6)}
+.c-icon{
+  width:33px;height:33px;stroke:var(--gold);fill:none;stroke-width:1.1;
+  position:relative;z-index:1;transition:stroke .3s;
+}
+.cat:hover .c-icon{stroke:var(--gold-bright)}
+.c-label{
+  font-family:'Cinzel',serif;font-size:8.5px;letter-spacing:0.32em;
+  color:var(--gold);transition:color .3s;padding-bottom:24px;
+}
+.cat:hover .c-label{color:var(--gold-bright)}
+
+/* ════ MODAL ════ */
+.modal-bg{
+  position:fixed;inset:0;z-index:500;
+  background:rgba(5,6,9,0.93);backdrop-filter:blur(10px);
+  display:none;align-items:center;justify-content:center;
+}
+.modal-bg.open{display:flex}
+.modal{
+  position:relative;width:min(640px,90vw);
+  border:1px solid rgba(201,161,51,0.4);
+  background:#08090d;padding:52px 48px 44px;
+}
+.modal::before,.modal::after,.mc-bl,.mc-br{
+  content:'';position:absolute;width:16px;height:16px;
+  border-color:var(--gold);border-style:solid;
+}
+.modal::before{top:-1px;left:-1px;border-width:2px 0 0 2px}
+.modal::after{top:-1px;right:-1px;border-width:2px 2px 0 0}
+.mc-bl{bottom:-1px;left:-1px;border-width:0 0 2px 2px}
+.mc-br{bottom:-1px;right:-1px;border-width:0 2px 2px 0}
+.m-close{
+  position:absolute;top:16px;right:20px;
+  font-family:'Cinzel',serif;font-size:9px;letter-spacing:0.25em;
+  color:var(--gold-dim);background:none;border:none;cursor:pointer;transition:color .2s;
+}
+.m-close:hover{color:var(--gold-bright)}
+.modal h2{
+  font-family:'Cinzel',serif;font-size:20px;font-weight:400;
+  letter-spacing:0.32em;color:var(--gold-bright);
+  border-bottom:1px solid rgba(201,161,51,0.22);
+  padding-bottom:18px;margin-bottom:20px;
+}
+.modal p{font-size:17px;line-height:1.85;color:var(--ink);margin-bottom:12px}
+.modal a{color:#d4aa50}
+.modal a:hover{color:var(--gold-bright)}
+
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* ════ PAINTINGS GALLERY ════ */
+.gallery{padding:0 0 clamp(60px,8vw,90px)}
+.gallery .eyebrow{
+  font-family:'Cinzel',serif;font-size:10px;letter-spacing:0.3em;color:var(--gold-dim);
+  display:flex;align-items:center;gap:12px;margin-bottom:14px;scroll-margin-top:100px;
+}
+.gallery .eyebrow::after{content:'';flex:1;height:1px;background:var(--border-soft)}
+.gallery-tabs{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap}
+.g-tab{font-family:'Cinzel',serif;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold-dim);background:none;border:1px solid var(--border-soft);padding:10px 18px;cursor:pointer;transition:color .25s,border-color .25s}
+.g-tab:hover,.g-tab:focus-visible{color:var(--gold-bright);border-color:rgba(201,161,51,0.6);outline:none}
+.g-tab.on{color:var(--gold-bright);border-color:rgba(201,161,51,0.6)}
+.gallery.archive-only .art-card:not([data-archive]){display:none}
+.jewel-panel[hidden]{display:none}
+.jewel-gallery{padding-top:clamp(10px,2vw,24px)}
+.gallery-intro{font-size:16px;line-height:1.75;color:var(--ink-dim);max-width:62ch;margin-bottom:34px}
+.art-grid{columns:3;column-gap:28px}
+.art-card{break-inside:avoid;margin:0 0 34px}
+.art-link{display:block;border:1px solid var(--border-soft);padding:8px;background:#08090d;transition:border-color .25s}
+.art-link:hover,.art-link:focus-visible{border-color:rgba(201,161,51,0.6);outline:none}
+.art-link img{display:block;width:100%;height:auto}
+.art-card figcaption{padding:12px 2px 0;display:flex;flex-direction:column;gap:3px}
+.art-title{font-family:'Cinzel',serif;font-size:13px;letter-spacing:0.12em;color:var(--gold-bright)}
+.art-meta{font-size:15px;line-height:1.5;color:var(--ink)}
+.art-status{font-family:'Cinzel',serif;font-size:9px;letter-spacing:0.18em;color:var(--gold-dim);margin-top:4px}
+.art-status.art-inq{color:var(--gold)}
+.art-id{font-family:'Cinzel',serif;font-size:8.5px;letter-spacing:0.2em;color:var(--gold-dim);opacity:.75}
+@media(max-width:900px){.art-grid{columns:2}}
+@media(max-width:540px){.art-grid{columns:1}}
+.modal.art{width:min(980px,94vw);padding:46px 28px 26px;max-height:94vh;overflow:auto}
+.modal.art h2{font-size:15px;letter-spacing:0.2em;padding-bottom:14px;margin-bottom:16px}
+.modal.art img{display:block;max-width:100%;max-height:68vh;margin:0 auto 14px;height:auto;width:auto}
+.modal.art p{font-size:15.5px;line-height:1.6;margin-bottom:4px;text-align:center}
+.modal.art .art-status{display:block;text-align:center}
+
+/* ════ BELOW-FOLD CONTENT ════
+   Real, crawlable, no-JS-required content — the modals above are a quick
+   peek; this is the same substance as an ordinary scrollable page, so nav
+   links and category tiles still lead somewhere if a click ever isn't
+   intercepted by JS. */
+.below-wrap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+
+.pillars{padding:clamp(64px,9vw,110px) 0 clamp(46px,7vw,74px)}
+.pillars-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:34px}
+.pillar{border-top:1px solid rgba(201,161,51,0.28);padding-top:18px;scroll-margin-top:100px}
+.pillar h2{
+  font-family:'Cinzel',serif;font-weight:400;font-size:13px;letter-spacing:0.2em;
+  color:var(--gold-bright);margin-bottom:10px;
+}
+.pillar p{font-size:16px;line-height:1.75;color:var(--ink)}
+@media(max-width:900px){.pillars-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:540px){.pillars-grid{grid-template-columns:1fr}}
+
+.catalogue{padding:clamp(20px,4vw,30px) 0 clamp(60px,8vw,90px)}
+.catalogue .eyebrow{
+  font-family:'Cinzel',serif;font-size:10px;letter-spacing:0.3em;color:var(--gold-dim);
+  display:flex;align-items:center;gap:12px;margin-bottom:36px;
+}
+.catalogue .eyebrow::after{content:'';flex:1;height:1px;background:var(--border-soft)}
+.cat-list{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--border-soft)}
+.cat-list>div{
+  padding:24px 28px;border-bottom:1px solid var(--border-soft);
+  scroll-margin-top:100px;
+}
+.cat-list>div:nth-child(odd){border-right:1px solid var(--border-soft)}
+.cat-list h3{
+  font-family:'Cinzel',serif;font-weight:400;font-size:13px;letter-spacing:0.16em;
+  color:var(--gold-bright);margin-bottom:8px;
+}
+.cat-list p{font-size:15.5px;line-height:1.7;color:var(--ink-dim)}
+@media(max-width:700px){
+  .cat-list{grid-template-columns:1fr}
+  .cat-list>div:nth-child(odd){border-right:none}
+}
+
+.contact-block{
+  padding:clamp(60px,9vw,100px) 0;border-top:1px solid rgba(201,161,51,0.28);
+  text-align:center;scroll-margin-top:100px;
+}
+.contact-block .eyebrow{
+  font-family:'Cinzel',serif;font-size:10px;letter-spacing:0.3em;color:var(--gold-dim);
+}
+.contact-block h2{
+  font-family:'Cinzel',serif;font-weight:400;font-size:clamp(22px,3.2vw,32px);
+  letter-spacing:0.1em;color:var(--gold-bright);margin:14px 0 16px;
+}
+.contact-block p{max-width:520px;margin:0 auto 26px;color:var(--ink);font-size:16.5px;line-height:1.7}
+.contact-block a.email{
+  display:inline-block;font-family:'Cinzel',serif;font-size:13px;letter-spacing:0.08em;
+  color:var(--bg);background:var(--gold);padding:14px 30px;text-decoration:none;transition:opacity .25s;
+}
+.contact-block a.email:hover{opacity:0.85}
+.contact-block .meta{
+  margin-top:22px;font-family:'Cinzel',serif;font-size:9.5px;letter-spacing:0.2em;color:var(--gold-dim);
+}
+
+.site-footer{border-top:1px solid rgba(201,161,51,0.28);padding:28px 0}
+.site-footer .below-wrap{
+  display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;
+}
+.footer-mark{display:flex;align-items:center;gap:9px;text-decoration:none}
+.footer-mark span{font-family:'Cinzel',serif;font-size:9.5px;letter-spacing:0.16em;color:var(--gold-dim)}
+.footer-links{display:flex;gap:20px;list-style:none;flex-wrap:wrap}
+.footer-links a{
+  font-family:'Cinzel',serif;font-size:9px;letter-spacing:0.14em;color:var(--gold-dim);
+  text-decoration:none;transition:color .25s;
+}
+.footer-links a:hover{color:var(--gold-bright)}
+.footer-copy{
+  width:100%;text-align:center;margin-top:16px;padding-top:16px;border-top:1px solid var(--border-soft);
+  font-family:'Cinzel',serif;font-size:8.5px;letter-spacing:0.12em;color:var(--gold-dim);
+}
+
+/* ════ REDUCED MOTION ════ */
+@media(prefers-reduced-motion:reduce){
+  .flower-svg{animation:none}
+  *{transition-duration:.001ms!important}
+}
+
+@media(max-width:860px){
+  .nav-links{display:none}
+  .nav-toggle{display:flex}
+  .navbar{padding:0 16px}
+}
+@media(max-width:700px){
+  .cats{grid-template-columns:repeat(3,1fr)}
+  .cat:nth-child(3){border-right:none}
+  .cat:nth-child(n+4){border-top:1px solid rgba(201,161,51,0.28)}
+}
+
+#door{position:fixed;inset:0;z-index:999;background:#0b0908;display:flex;align-items:center;justify-content:center;padding:24px}
+#door .door-box{max-width:560px;text-align:center;border:1px solid var(--gold-dim,#8a6f33);padding:36px 30px}
+#door h2{font-family:'Cinzel',serif;letter-spacing:.14em;font-size:20px;margin:0 0 16px}
+#door p{line-height:1.6;margin:0 0 14px}
+#door .door-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+#door button,#door a.btn{font-family:'Cinzel',serif;letter-spacing:.12em;font-size:12px;padding:12px 18px;border:1px solid var(--gold-dim,#8a6f33);background:transparent;color:inherit;cursor:pointer;text-decoration:none}
+#door button{background:var(--gold,#c9a24a);color:#14100a}
+body.locked{overflow:hidden}body.locked .gallery{visibility:hidden}
+</style>
+<style>
+html,body{height:auto;min-height:100%}
+.early-head{padding:clamp(120px,14vw,170px) 0 10px}
+.early-head h1{font-family:'Cinzel',serif;font-weight:400;font-size:clamp(22px,3.4vw,34px);letter-spacing:0.16em;color:var(--gold-bright);margin:0 0 18px}
+.early-back{display:inline-block;margin-bottom:30px}
+</style>
+</head>
+<body class="locked">
+<div id="door" role="dialog" aria-modal="true" aria-labelledby="door-h">
+  <div class="door-box">
+    <h2 id="door-h">ADULTS ONLY</h2>
+    <p>This room holds sexually explicit artwork: paintings of the male nude that show arousal. It is part of an artist's catalogue and is meant for adults.</p>
+    <p>Enter only if you are 18 or older and wish to see it.</p>
+    <div class="door-btns"><button type="button" id="door-enter">I AM 18 OR OLDER · ENTER</button><a class="btn" href="index.html#gallery">BACK TO THE GALLERY</a></div>
+  </div>
+</div>
+<nav class="navbar" aria-label="Primary">
+  <a class="logo-group" href="index.html" style="text-decoration:none">
+    <div class="logo-circle"><img src="assets/images/logo-mark.png" alt="" width="48" height="48" /></div>
+    <div class="logo-wordmark"><span class="top">CHRYSANTHEMUM<br>VAULT.COM</span><span class="est">EST 2025</span></div>
+  </a>
+  <div class="nav-right"><a class="nav-inquire" href="index.html#gallery">MAIN COLLECTION</a></div>
+</nav>
+<section class="gallery" aria-labelledby="early-heading">
+  <div class="below-wrap">
+    <div class="early-head">
+      <div class="eyebrow">Adults Only · 18+</div>
+      <h1 id="early-heading">THE 18+ ROOM</h1>
+      <p class="gallery-intro">Paintings of the male nude that show arousal, kept apart from the main collection and shown here as artwork for adults. Most are still in progress.</p>
+    </div>
+    <div class="art-grid">
+      <figure class="art-card" data-level="C3">
+        <a class="art-link" href="assets/images/eighteen-plus/cv-0012-dr-manhattan-feeling-frisky.jpg" data-art data-title="Dr. Manhattan Feeling Frisky" data-meta="Oil / Acrylic / Ink · Canvas · 36 × 36 in" data-status="In progress">
+          <img data-src="assets/images/eighteen-plus/cv-0012-dr-manhattan-feeling-frisky-thumb.jpg" alt="A blue nude figure reclining with arms behind the head and legs drawn up, seen from below" width="666" height="720" />
+        </a>
+        <figcaption>
+          <span class="art-title">Dr. Manhattan Feeling Frisky</span>
+          <span class="art-meta">Oil / Acrylic / Ink · Canvas · 36 × 36 in</span>
+          <span class="art-status">In progress</span>
+          <span class="art-id">CV-0012</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card" data-level="C3">
+        <a class="art-link" href="assets/images/eighteen-plus/cv-0085-devil-in-menzoberranzan-underdark-hades.jpg" data-art data-title="Devil in Menzoberranzan — Underdark Hades" data-meta="Oil / Ink / Acrylic · Canvas · 24 × 48 in" data-status="In progress">
+          <img data-src="assets/images/eighteen-plus/cv-0085-devil-in-menzoberranzan-underdark-hades-thumb.jpg" alt="A blue horned devil seated nude on a red throne, wearing a gold skull chain" width="384" height="720" />
+        </a>
+        <figcaption>
+          <span class="art-title">Devil in Menzoberranzan — Underdark Hades</span>
+          <span class="art-meta">Oil / Ink / Acrylic · Canvas · 24 × 48 in</span>
+          <span class="art-status">In progress</span>
+          <span class="art-id">CV-0085</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card" data-level="C2">
+        <a class="art-link" href="assets/images/eighteen-plus/cv-0135-check-in-with-coach-for-locker-assignment.jpg" data-art data-title="Check-in with Coach for Locker Assignment" data-meta="Ink / Gouache / Acrylic · Canvas · 18 × 24 in" data-status="In progress">
+          <img data-src="assets/images/eighteen-plus/cv-0135-check-in-with-coach-for-locker-assignment-thumb.jpg" alt="A smiling young man in an open track jacket lifts his shirt, nude below, in a blue locker room" width="540" height="720" />
+        </a>
+        <figcaption>
+          <span class="art-title">Check-in with Coach for Locker Assignment</span>
+          <span class="art-meta">Ink / Gouache / Acrylic · Canvas · 18 × 24 in</span>
+          <span class="art-status">In progress</span>
+          <span class="art-id">CV-0135</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card" data-level="C2">
+        <a class="art-link" href="assets/images/eighteen-plus/cv-0141-untitled-coach-s-office.jpg" data-art data-title="Untitled — Coach&#x27;s Office" data-meta="Ink / Acrylic · Canvas · 24 × 30 in" data-status="In progress">
+          <img data-src="assets/images/eighteen-plus/cv-0141-untitled-coach-s-office-thumb.jpg" alt="A nude man with a whistle and clipboard seated in an office chair among trainers and jerseys" width="540" height="720" />
+        </a>
+        <figcaption>
+          <span class="art-title">Untitled — Coach&#x27;s Office</span>
+          <span class="art-meta">Ink / Acrylic · Canvas · 24 × 30 in</span>
+          <span class="art-status">In progress</span>
+          <span class="art-id">CV-0141</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card" data-level="C3">
+        <a class="art-link" href="assets/images/eighteen-plus/cv-0151-solid-snake-in-ruins-nude-untitled.jpg" data-art data-title="Solid Snake in Ruins Nude (untitled)" data-meta="Oil / Ink / Acrylic · Canvas · 11 × 14 in" data-status="In progress">
+          <img data-src="assets/images/eighteen-plus/cv-0151-solid-snake-in-ruins-nude-untitled-thumb.jpg" alt="A nude man in an open coat standing among ruins, painted in black, white and grey" width="540" height="720" />
+        </a>
+        <figcaption>
+          <span class="art-title">Solid Snake in Ruins Nude (untitled)</span>
+          <span class="art-meta">Oil / Ink / Acrylic · Canvas · 11 × 14 in</span>
+          <span class="art-status">In progress</span>
+          <span class="art-id">CV-0151</span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+<footer class="site-footer">
+  <div class="below-wrap">
+    <a class="footer-mark" href="index.html"><img src="assets/images/logo-mark.png" alt="" width="22" height="22" /><span>Chrysanthemum Vault</span></a>
+    <ul class="footer-links"><li><a href="index.html#gallery">Paintings</a></li><li><a href="mailto:contact@chrysanthemumvault.com">Contact</a></li></ul>
+    <p class="footer-copy">© <span id="fyear">2026</span> Chrysanthemum Vault. All rights reserved.</p>
+  </div>
+</footer>
+<div class="modal-bg" id="modal-bg">
+  <div class="modal art" role="dialog" aria-modal="true" aria-labelledby="m-title">
+    <div class="mc-bl"></div><div class="mc-br"></div>
+    <button class="m-close" id="m-close">✕ CLOSE</button>
+    <h2 id="m-title"></h2>
+    <div id="m-body"></div>
+  </div>
+</div>
+<script>
+const modalBg=document.getElementById('modal-bg'),closeBtn=document.getElementById('m-close');let lastFocus=null;
+function openArt(a){
+  const body=document.getElementById('m-body');
+  document.getElementById('m-title').textContent=a.dataset.title.toUpperCase();
+  body.textContent='';
+  const urls=[a.getAttribute('href')].concat((a.dataset.more||'').split('|').filter(Boolean));
+  const imgs=urls.map((u,i)=>{const x=new Image();x.src=u;x.alt=i?a.dataset.title+', view '+(i+1):a.querySelector('img').alt;return x;});
+  const meta=document.createElement('p');meta.textContent=a.dataset.meta;
+  body.append(...imgs,meta);
+  lastFocus=a;modalBg.classList.add('open');closeBtn.focus();
+}
+function closeModal(){modalBg.classList.remove('open');if(lastFocus)lastFocus.focus();}
+document.querySelectorAll('[data-art]').forEach(a=>a.addEventListener('click',ev=>{ev.preventDefault();openArt(a);}));
+closeBtn.addEventListener('click',closeModal);
+modalBg.addEventListener('click',ev=>{if(ev.target===modalBg)closeModal()});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape')closeModal()});
+function enterRoom(){document.querySelectorAll('img[data-src]').forEach(i=>{i.src=i.dataset.src});document.getElementById('door').remove();document.body.classList.remove('locked');try{sessionStorage.setItem('cv18','1')}catch(e){}}
+document.getElementById('door-enter').addEventListener('click',enterRoom);
+try{if(sessionStorage.getItem('cv18')==='1')enterRoom()}catch(e){}
+document.getElementById('fyear').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
