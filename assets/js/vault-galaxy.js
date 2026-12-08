@@ -130,13 +130,13 @@ function showHome(){
 
 /* ───────── ONE ARM: A SPIRAL OF STARS ───────── */
 const AW=1400,AH=860;
-function spiral(u){const a=3.5+u*7.2,r=80+330*Math.pow(u,.9);return [700+Math.cos(a)*r*1.42,440+Math.sin(a)*r*.9];}
+function spiral(u){const a=3.5+u*7.2,r=80+330*Math.pow(u,.9);return [795+Math.cos(a)*r*1.42,476+Math.sin(a)*r*.9];}
 function rng(seed){let s=0;for(let i=0;i<seed.length;i++)s=(s*31+seed.charCodeAt(i))>>>0;s=s||7;
   return function(){s=(s+0x6D2B79F5)>>>0;let t=Math.imul(s^(s>>>15),1|s);t=(t+Math.imul(t^(t>>>7),61|t))^t;return ((t^(t>>>14))>>>0)/4294967296;};}
 /* the dust is decoration: it follows the same spiral the stars sit on */
 function drawDust(cv,seed){
   const c=cv.getContext('2d'),r=rng(seed);c.clearRect(0,0,AW,AH);
-  const g=c.createRadialGradient(700,440,0,700,440,300);
+  const g=c.createRadialGradient(795,476,0,795,476,300);
   g.addColorStop(0,'rgba(255,236,176,.22)');g.addColorStop(.35,'rgba(201,161,51,.07)');g.addColorStop(1,'rgba(201,161,51,0)');
   c.fillStyle=g;c.fillRect(0,0,AW,AH);
   for(let i=0;i<1700;i++){
@@ -249,10 +249,16 @@ function pos(){const p=arm.lit==null?-1:arm.order.indexOf(arm.lit);$('walk-pos')
 function light(i){
   if(arm.lit===i)return;
   if(arm.lit!=null)arm.stars[arm.lit].g.classList.remove('on');
-  arm.lit=i;const s=arm.stars[i],w=s.w;
+  arm.lit=i;const s=arm.stars[i],w=s.w,c=arm.card;
   s.g.classList.add('on');
+  c.textContent='';
+  c.appendChild(el('img',{src:w.star,alt:''}));
+  c.appendChild(el('div',{},[el('span',{class:'sc-id'},w.id),el('span',{class:'sc-t'},w.title),
+    el('span',{class:'sc-m'},V.dateShort(w)+(V.CLS[w.cls]?' · '+V.CLS[w.cls]:'')),
+    el('span',{class:'sc-o'},'Select the star to open')]));
+  c.classList.add('on');
   /* the card goes wherever round the star it hides the fewest other stars and stays in the picture */
-  const k=($('armscene').clientWidth||AW)/AW,cw=314/k,ch=150/k,g=s.R+34,d=g*.75;
+  const k=($('armscene').clientWidth||AW)/AW,cw=(c.offsetWidth+4)/k,ch=(c.offsetHeight+4)/k,g=s.R+34,d=g*.75;
   const spots=[[s.x+g,s.y-ch/2],[s.x-g-cw,s.y-ch/2],[s.x-cw/2,s.y-g-ch],[s.x-cw/2,s.y+g],[s.x+d,s.y-d-ch],[s.x-d-cw,s.y-d-ch],[s.x+d,s.y+d],[s.x-d-cw,s.y+d]];
   let best=spots[0],bs=1e9;
   spots.forEach((q,qi)=>{
@@ -265,13 +271,8 @@ function light(i){
   let ux=qx-s.x,uy=qy-s.y;const ul=Math.hypot(ux,uy)||1;ux/=ul;uy/=ul;
   arm.leader.setAttribute('d','M'+f(s.x+ux*(s.R+4))+','+f(s.y+uy*(s.R+4))+' L'+f(qx)+','+f(qy));
   arm.leader.classList.add('on');
-  const c=arm.card;c.textContent='';
-  c.appendChild(el('img',{src:w.star,alt:''}));
-  c.appendChild(el('div',{},[el('span',{class:'sc-id'},w.id),el('span',{class:'sc-t'},w.title),
-    el('span',{class:'sc-m'},V.dateShort(w)+(V.CLS[w.cls]?' · '+V.CLS[w.cls]:'')),
-    el('span',{class:'sc-o'},'Select the star to open')]));
   c.style.left=(best[0]/AW*100)+'%';c.style.top=(best[1]/AH*100)+'%';
-  c.classList.add('on');pos();
+  pos();
 }
 function dark(i){
   if(arm.lit!==i)return;
