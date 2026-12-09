@@ -64,11 +64,23 @@ function labelled(stage,opt){
     });
     measure();
   }
+  let shut=false,shutAt=0,since=0;     // whether the flower was watched opening, when it was first seen closed, and when it was found open
   function measure(){ents.forEach(e=>{if(e.btn.offsetWidth){const n=e.btn.firstChild;e.w=e.btn.offsetWidth;e.h=e.btn.offsetHeight;e.ry=n.offsetTop+n.offsetHeight;}});layout(bloom);}
   function layout(api){
     if(!api.size())return;                               // the flower is not on screen
-    const ok=api.opened();   // the names arrive with the petals and ride them as the flower leans over
-    stage.classList.toggle('unsettled',!ok);
+    /* The names do not arrive with the petals. When the flower has been watched opening, its
+       arms are drawn bare a few seconds after the last petal is out, and the names are written
+       on them a moment later; from that moment they can be chosen. A flower found already
+       open shows its arms at once and its names straight after. */
+    const ok=api.opened(),now=performance.now();
+    if(!ok){if(!shutAt)shutAt=now;since=0;}
+    else if(!since){
+      shut=shutAt>0&&now-shutAt>1500;shutAt=0;since=now;          // watched opening only if it stood closed a while, not for a first frame
+      const a=shut?2600:120,b=a+(shut?1100:380);setTimeout(()=>layout(bloom),a+20);setTimeout(()=>layout(bloom),b+20);
+    }
+    const wait=shut?2600:120,arms=ok&&now-since>=wait,names=arms&&now-since>=wait+(shut?1100:380);
+    stage.classList.toggle('unsettled',!arms);
+    stage.classList.toggle('nameless',arms&&!names);
     if(!ok||!ents.length)return;
     const c=api.centre(),S=api.size(),n=ents.length,TAU=2*Math.PI;
     let i,it,e,mw=0,mh=0;
@@ -399,7 +411,7 @@ function buildField(){
   turned(false);
   render();
   /* once the stars have arrived they stay: coming back to the arm does not replay their entrance */
-  setTimeout(()=>{if(arm&&arm.key===key)host.classList.add('still');},Math.min(n,26)*42+1500);
+  setTimeout(()=>{if(arm&&arm.key===key)host.classList.add('still');},Math.min(n,26)*16+1100);
 }
 /* Taking hold of the chart. With a mouse, press and pull. Under a finger a stroke up or down
    still scrolls the page; a stroke across the chart takes hold of it at once, and so does
