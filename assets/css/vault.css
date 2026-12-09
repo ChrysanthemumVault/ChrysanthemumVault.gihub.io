@@ -101,6 +101,17 @@ details.fwrap summary:hover,details.fwrap summary:focus-visible{border-color:var
 .eyebrow.code{font-size:22px;letter-spacing:.2em;color:var(--gold);margin-bottom:2px}
 details.fwrap.arrow summary::after{content:'  →'}
 details.fwrap.arrow[open] summary::after{content:'  ↓'}
+/* an arm's heading: one strip, its parts side by side, the filter opening beneath it */
+.armbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 26px;padding:0 0 14px;border-bottom:1px solid var(--line-soft)}
+.armbar .back{margin:0}
+.armbar .armname{display:flex;align-items:baseline;gap:14px}
+.armbar .eyebrow.code{margin:0;font-size:20px}
+.armbar h1{margin:0;font-size:clamp(24px,2.5vw,34px)}
+.armbar .lede{flex:1 1 220px;min-width:0;margin:0;max-width:none;font-size:18px;color:var(--ink-dim)}
+.armbar .count{margin:0;font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-bright)}
+.armbar details.fwrap{margin:0}
+.armbar details.fwrap[open]{flex-basis:100%;order:9}
+.armbar .filters{margin:10px 0 0;border-bottom:0;padding-bottom:0}
 .field{position:relative;margin:14px 0 0;min-height:300px;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:transform .5s cubic-bezier(.5,0,.2,1),opacity .42s ease}
 .field.leaving{transform:scale(2.6);opacity:0}
 .field.tilting{cursor:grabbing}
@@ -267,6 +278,12 @@ footer{border-top:1px solid var(--line-soft);padding:26px clamp(16px,4vw,48px);c
   .lead{display:none}
   .caption{display:flex}
   .stage{height:min(56vh,94vw)}
+  /* the arm's strip on a phone: the way back and the filter share the first row */
+  .armbar{gap:8px 14px;padding-bottom:12px}
+  .armbar details.fwrap{order:1;margin-left:auto}
+  .armbar .armname{order:2;flex-basis:100%}
+  .armbar .lede{order:3;flex-basis:100%;font-size:17px;line-height:1.35}
+  .armbar .count{order:4}
   /* the solar system stands still in rows, each name under its sphere */
   .system .tipdot{display:none}
   .system .tag{white-space:normal;text-align:center;width:116px}

@@ -521,12 +521,14 @@ main.gx figure{margin:0}
 
 <!-- ONE ARM: a chart in galactic coordinates, each work a star on a stalk above or below the disc -->
 <section id="v-arm" hidden>
-  <a class="back" href="#/">← The Galaxy</a>
-  <p class="eyebrow code" id="arm-num"></p>
-  <h1 id="arm-name" tabindex="-1"></h1>
-  <p class="lede" id="arm-lede"></p>
-  <details class="fwrap arrow" id="arm-fwrap"><summary>Filter</summary><div class="filters" id="arm-filters"></div></details>
-  <p class="count" id="arm-count" aria-live="polite"></p>
+  <!-- the arm's heading is one strip across the top, so the chart stands high on the screen -->
+  <header class="armbar">
+    <a class="back" href="#/">← The Galaxy</a>
+    <div class="armname"><p class="eyebrow code" id="arm-num"></p><h1 id="arm-name" tabindex="-1"></h1></div>
+    <p class="lede" id="arm-lede"></p>
+    <p class="count" id="arm-count" aria-live="polite"></p>
+    <details class="fwrap arrow" id="arm-fwrap"><summary>Filter</summary><div class="filters" id="arm-filters"></div></details>
+  </header>
   <div class="field chart" id="armfield"></div>
   <div class="caption armcap" id="arm-cap" aria-live="polite" hidden>
     <span><span class="cn" id="arm-cap-name">Choose a star</span><span class="cc" id="arm-cap-id">Touch a star, or step along the arm with Next.</span></span>
@@ -543,7 +545,7 @@ main.gx figure{margin:0}
   <ul class="armlist" id="arm-list" hidden></ul>
 </section>
 
-<!-- ONE WORK: the catalogue entry, laid out as a plate. The work hangs at the centre with its own flower turning beneath it; the pictures behind it stand down either side -->
+<!-- ONE WORK: the catalogue entry, charted as a solar system seen from the side: its first reference the sun, the work the large planet, the stages of its making its moons -->
 <section id="v-star" hidden>
   <nav class="crumbs" aria-label="Where this work is"><a href="#/">The Galaxy</a><span aria-hidden="true">/</span><a id="star-back" href="#/"></a><span aria-hidden="true">/</span><span id="star-crumb"></span></nav>
   <div id="star-text">
