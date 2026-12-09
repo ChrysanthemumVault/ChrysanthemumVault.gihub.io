@@ -508,7 +508,7 @@ main.gx figure{margin:0}
     <button class="btn solid" id="cap-enter" type="button" hidden>Enter</button>
   </div>
 
-  <p class="hint">Every star on an arm's chart is a work by Karl S. Crismond, and every star opens into a flower of its own. To see the same works hung plainly, take <a href="gallery.html">the gallery</a>.</p>
+  <p class="hint">Every star on an arm's chart is a work by Karl S. Crismond, and every star opens into a solar system of its own. To see the same works hung plainly, take <a href="gallery.html">the gallery</a>.</p>
   <p class="eyebrow" style="margin-top:26px">The arms</p>
   <ul class="arms" id="armlist"></ul>
   <p class="eyebrow">Beyond the galaxy</p>
@@ -551,12 +551,12 @@ main.gx figure{margin:0}
     <h1 class="w-title" id="star-title" tabindex="-1"></h1>
     <p class="w-sub" id="star-sub"></p>
   </div>
-  <div class="entry unsettled" id="star-stage">
+  <div class="system unsettled" id="star-stage">
+    <canvas aria-hidden="true"></canvas>
     <svg class="leaders" aria-hidden="true"></svg>
-    <div class="frames e-left" id="star-left"></div>
-    <div class="e-mid"><div id="star-main"></div><div class="bloombox"><canvas aria-hidden="true"></canvas></div></div>
-    <div class="frames e-right" id="star-right"></div>
+    <div class="bodies"></div>
   </div>
+  <p class="hint" id="star-key"></p>
   <div class="row entry-foot">
     <a class="btn" href="#contact" data-modal="inquire">Inquire about this work</a>
     <a class="btn" id="star-prev">← Previous star</a>
