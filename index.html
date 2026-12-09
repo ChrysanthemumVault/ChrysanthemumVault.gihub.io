@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;1,400&family=Barlow+Semi+Condensed:wght@400;500&display=swap" rel="stylesheet"/>
-<link href="assets/css/vault.css" rel="stylesheet"/>
+<link href="assets/css/vault.css?v=hologram1" rel="stylesheet"/>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"Chrysanthemum Vault","url":"https://chrysanthemumvault.com/","email":"contact@chrysanthemumvault.com","foundingDate":"2025","description":"A private gallery of fine art, marquetry, curiosities, jewelry, and archival works, with bespoke commissions undertaken by appointment."}
 </script>
@@ -545,7 +545,7 @@ main.gx figure{margin:0}
   <ul class="armlist" id="arm-list" hidden></ul>
 </section>
 
-<!-- ONE WORK: the catalogue entry, charted as a solar system seen from the side: its first reference the sun, the work the large planet, the stages of its making its moons -->
+<!-- ONE WORK: the catalogue entry, charted as a planetary system and shown as a hologram (assets/js/vault-system.js): the first reference its star, the other pictures on orbits of their own, the work the largest body on the outermost -->
 <section id="v-star" hidden>
   <nav class="crumbs" aria-label="Where this work is"><a href="#/">The Galaxy</a><span aria-hidden="true">/</span><a id="star-back" href="#/"></a><span aria-hidden="true">/</span><span id="star-crumb"></span></nav>
   <div id="star-text">
@@ -553,11 +553,7 @@ main.gx figure{margin:0}
     <h1 class="w-title" id="star-title" tabindex="-1"></h1>
     <p class="w-sub" id="star-sub"></p>
   </div>
-  <div class="system unsettled" id="star-stage">
-    <canvas aria-hidden="true"></canvas>
-    <svg class="leaders" aria-hidden="true"></svg>
-    <div class="bodies"></div>
-  </div>
+  <div id="star-stage"></div>
   <p class="hint" id="star-key"></p>
   <div class="row entry-foot">
     <a class="btn" href="#contact" data-modal="inquire">Inquire about this work</a>
@@ -2017,10 +2013,11 @@ main.gx figure{margin:0}
   </div>
 </div>
 
-<script src="assets/data/vault-works.js"></script>
+<script src="assets/data/vault-works.js?v=hologram1"></script>
 <script src="assets/js/chrysanthemum-bloom.js"></script>
-<script src="assets/js/vault.js"></script>
-<script src="assets/js/vault-galaxy.js"></script>
+<script src="assets/js/vault.js?v=hologram1"></script>
+<script src="assets/js/vault-system.js?v=hologram1"></script>
+<script src="assets/js/vault-galaxy.js?v=hologram1"></script>
 <script>
 /* ── MODAL CONTENT ── */
 const C={

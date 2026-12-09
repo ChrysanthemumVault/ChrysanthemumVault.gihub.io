@@ -35,7 +35,7 @@ const works=(root.VAULT_WORKS||[]).map((w,i)=>{
   if(!w.arms||!w.arms.length)w.arms=['OTHER'];
   w.gen=w.genre?w.genre.split('.')[0]:'';
   w.stage=w.archive?'arc':(w.wip?'wip':'fin');
-  w.process=w.process||[];w.refs=w.refs||[];
+  w.process=w.process||[];w.refs=w.refs||[];w.details=w.details||[];
   return w;
 });
 const byKey={};works.forEach(w=>{byKey[w.key]=w;});
@@ -73,28 +73,32 @@ function subName(s){const top=s.split('.')[0];return SUB[s]?T[top].name+': '+SUB
 function sections(w){
   const out=[{id:'work',name:w.wip?'As it stands':'The work',title:w.wip?'As it stands':'The finished work'}];
   if(w.process.length)out.push({id:'making',name:'The making',title:'The making: work in progress'});
+  if(w.details.length)out.push({id:'details',name:'Close views',title:'Close views of the finished piece'});
   if(w.refs.length)out.push({id:'refs',name:'References',title:'References and inspiration'});
   out.push({id:'label',name:'The label',title:'The label'});
   out.push({id:'worlds',name:'Its worlds',title:'Where it belongs'});
   return out;
 }
 
-/* close inspection: the image alone on black; click it to see it at full size */
+/* close inspection: the image alone on black; click it to see it at full size. A caption, if
+   one is given, says which picture this is. The dialog is handed back so a page can tell when it closes. */
 let zdlg=null;
-function zoom(src,alt){
+function zoom(src,alt,cap){
   if(!zdlg){
-    const img=el('img',{alt:''}),sc=el('div',{class:'zscroll'},img);
+    const img=el('img',{alt:''}),sc=el('div',{class:'zscroll'},img),name=el('p',{class:'zcap'});
     const full=el('button',{type:'button',class:'btn'},'Full size'),close=el('button',{type:'button',class:'btn'},'Close');
-    zdlg=el('dialog',{class:'zoom','aria-label':'Close view of the work'},[el('div',{class:'zbar'},[full,close]),sc]);
+    zdlg=el('dialog',{class:'zoom','aria-label':'Close view of the work'},[name,el('div',{class:'zbar'},[full,close]),sc]);
     document.body.appendChild(zdlg);
     const toggle=()=>{sc.classList.toggle('full');full.textContent=sc.classList.contains('full')?'Fit to screen':'Full size';};
     img.addEventListener('click',toggle);full.addEventListener('click',toggle);
     close.addEventListener('click',()=>zdlg.close());
     zdlg.addEventListener('close',()=>{sc.classList.remove('full');full.textContent='Full size';});
-    zdlg._img=img;
+    zdlg._img=img;zdlg._cap=name;
   }
   zdlg._img.src=src;zdlg._img.alt=alt||'';
+  zdlg._cap.textContent=cap||'';zdlg._cap.hidden=!cap;
   zdlg.showModal();
+  return zdlg;
 }
 
 function plate(w){
@@ -139,6 +143,7 @@ function filed(w,themeHref){
 function section(w,id,themeHref){
   if(id==='work')return plate(w);
   if(id==='making')return el('div',{},[el('p',{class:'hint'},'How the piece came about, from the first marks to where it stands.'),thumbs(w.process)]);
+  if(id==='details')return el('div',{},[el('p',{class:'hint'},'Parts of the piece seen close.'),thumbs(w.details)]);
   if(id==='refs')return el('div',{},[el('p',{class:'hint'},'Images the artist worked from or was moved by. They are sources and are not his work.'),thumbs(w.refs)]);
   if(id==='label')return el('div',{},[tomb(w),el('p',{class:'row',style:'margin-top:26px'},el('a',{class:'btn',href:'index.html#contact'},'Inquire about this work'))]);
   if(id==='worlds')return filed(w,themeHref);
