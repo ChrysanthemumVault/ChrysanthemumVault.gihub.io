@@ -421,7 +421,22 @@ function buildField(){
   render();
   /* once the stars have arrived they stay: coming back to the arm does not replay their entrance */
   setTimeout(()=>{if(arm&&arm.key===key)host.classList.add('still');},Math.min(n,26)*16+1100);
+  /* the first chart of a visit rocks once on its centre and settles, to show that it can be taken hold of */
+  if(!reduce&&!rocked){
+    rocked=true;
+    setTimeout(()=>{
+      if(!arm||arm.key!==key||current!=='arm'||arm.touched)return;
+      const t0=performance.now();let was=0;
+      (function go(now){
+        if(!arm||arm.key!==key||arm.touched)return;
+        const u=Math.min(1,(now-t0)/1100),v=Math.sin(u*Math.PI)*52;
+        arm.turn(v-was,(v-was)*.4);was=v;
+        if(u<1)requestAnimationFrame(go);else arm.reset();
+      })(t0);
+    },Math.min(n,26)*16+1250);
+  }
 }
+let rocked=false;
 /* Taking hold of the chart. With a mouse, press and pull. Under a finger a stroke up or down
    still scrolls the page; a stroke across the chart takes hold of it at once, and so does
    resting the finger on it for a moment, after which it can be tipped forward and back too. */
@@ -429,6 +444,7 @@ function buildField(){
   const host=$('armfield');let drag=null,timer=0,let_go=0;
   host.addEventListener('pointerdown',ev=>{
     if(ev.button||!arm||!arm.turn)return;
+    arm.touched=true;
     const touch=ev.pointerType==='touch';
     drag={id:ev.pointerId,x:ev.clientX,y:ev.clientY,on:false,held:!touch};
     clearTimeout(timer);
@@ -579,7 +595,7 @@ function applyFilters(){
   });
   if(arm.lit!=null&&!arm.stars[arm.lit].ok)dark();
   const n=arm.ws.length,m=arm.order.length;
-  $('arm-count').textContent=m===n?plural(n,'work')+' on this arm. Finished works stand above the plane; works in progress hang below it. '+(matchMedia('(pointer:coarse)').matches?'Swipe across the chart to turn it; rest a finger on it, then drag, to tip it any way.':'Press on the chart and drag to tilt it.'):'Showing '+m+' of '+plural(n,'work')+'. The others are dimmed.';
+  $('arm-count').textContent=m===n?plural(n,'work')+' · '+(matchMedia('(pointer:coarse)').matches?'Swipe to turn':'Drag to tilt'):'Showing '+m+' of '+plural(n,'work');
   $('walk-prev').disabled=$('walk-next').disabled=!m;
   pos();
 }
