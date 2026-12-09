@@ -543,27 +543,26 @@ main.gx figure{margin:0}
   <ul class="armlist" id="arm-list" hidden></ul>
 </section>
 
-<!-- ONE WORK: the catalogue entry. The star's own flower turns at the centre; the pictures behind the work stand round it -->
+<!-- ONE WORK: the catalogue entry, laid out as a plate. The work hangs at the centre with its own flower turning beneath it; the pictures behind it stand down either side -->
 <section id="v-star" hidden>
-  <a class="back" id="star-back" href="#/">← The galaxy</a>
+  <nav class="crumbs" aria-label="Where this work is"><a href="#/">The Galaxy</a><span aria-hidden="true">/</span><a id="star-back" href="#/"></a><span aria-hidden="true">/</span><span id="star-crumb"></span></nav>
+  <div id="star-text">
+    <p class="w-id" id="star-id"></p>
+    <h1 class="w-title" id="star-title" tabindex="-1"></h1>
+    <p class="w-sub" id="star-sub"></p>
+  </div>
   <div class="entry unsettled" id="star-stage">
-    <canvas aria-hidden="true"></canvas>
     <svg class="leaders" aria-hidden="true"></svg>
-    <div class="e-left">
-      <div id="star-text">
-        <p class="w-id" id="star-id"></p>
-        <h1 class="w-title" id="star-title" tabindex="-1"></h1>
-        <p class="w-sub" id="star-sub"></p>
-        <p class="hint" id="star-hint"></p>
-        <div class="row">
-          <a class="btn" id="star-prev">← Previous star</a>
-          <a class="btn" id="star-next">Next star →</a>
-          <a class="btn" id="star-gallery" href="gallery.html">See it in the gallery</a>
-        </div>
-      </div>
-      <div class="frames" id="star-left"></div>
-    </div>
-    <div class="e-right"><div class="frames" id="star-right"></div></div>
+    <div class="frames e-left" id="star-left"></div>
+    <div class="e-mid"><div id="star-main"></div><div class="bloombox"><canvas aria-hidden="true"></canvas></div></div>
+    <div class="frames e-right" id="star-right"></div>
+  </div>
+  <div class="row entry-foot">
+    <a class="btn" href="#contact" data-modal="inquire">Inquire about this work</a>
+    <a class="btn" id="star-prev">← Previous star</a>
+    <a class="btn" id="star-next">Next star →</a>
+    <a class="btn" id="star-gallery" href="gallery.html">See it in the gallery</a>
+    <a class="backlink" id="star-back2" href="#/"></a>
   </div>
   <div id="star-body"></div>
 </section>
