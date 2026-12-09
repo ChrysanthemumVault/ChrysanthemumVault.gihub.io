@@ -677,7 +677,10 @@ function showStar(key,q){
   };
   const main=frame(w,w.wip?'As it stands':'The finished work',w.id,true),ents=[{fig:main,heart:true}];
   right.appendChild(main);
-  const pics=w.refs.map((p,i)=>[p,'Reference'+(w.refs.length>1?' '+ROMAN[i]:'')]).concat(w.process.map((p,i)=>[p,'In progress'+(w.process.length>1?' '+ROMAN[i]:'')]));
+  /* six frames stand round the flower at most: references and stages share them evenly, and
+     every picture is in the sections below */
+  const nr=Math.min(w.refs.length,Math.max(3,6-w.process.length)),np=Math.min(w.process.length,6-nr);
+  const pics=w.refs.slice(0,nr).map((p,i)=>[p,'Reference'+(w.refs.length>1?' '+ROMAN[i]:'')]).concat(w.process.slice(0,np).map((p,i)=>[p,'In progress'+(w.process.length>1?' '+ROMAN[i]:'')]));
   $('star-hint').textContent='This star has opened into a flower of its own. '+(pics.length
     ?'Lines from its petals lead to the pictures behind the work, and a line from its heart to the work itself. Choose any picture to look closer.'
     :'A line from its heart leads to the work itself. Choose the picture to look closer.');
