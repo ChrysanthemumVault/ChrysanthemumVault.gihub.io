@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>The Galaxy · Chrysanthemum Vault</title>
-<meta name="description" content="The works of Karl S. Crismond as a chrysanthemum galaxy: each named petal is a theme, each star along it a work, and each work opens into a flower of its own."/>
+<meta name="description" content="The works of Karl S. Crismond as a chrysanthemum galaxy: each named petal is a theme, each star on its chart a work, and each work opens into a flower of its own."/>
 <link rel="canonical" href="https://chrysanthemumvault.com/galaxy.html"/>
 <link rel="icon" href="assets/images/favicon.png" type="image/png"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
@@ -39,7 +39,7 @@
     <button class="btn solid" id="cap-enter" type="button" hidden>Enter</button>
   </div>
 
-  <p class="hint">Every star along an arm is a work by Karl S. Crismond, and every star opens into a flower of its own. To see the same works hung plainly, take <a href="gallery.html">the gallery</a>.</p>
+  <p class="hint">Every star on an arm's chart is a work by Karl S. Crismond, and every star opens into a flower of its own. To see the same works hung plainly, take <a href="gallery.html">the gallery</a>.</p>
   <p class="eyebrow" style="margin-top:26px">The arms</p>
   <ul class="arms" id="armlist"></ul>
   <p class="eyebrow">Beyond the galaxy</p>
@@ -50,22 +50,27 @@
   </div>
 </section>
 
-<!-- ONE ARM: a field of dust with a bright point for each work of a theme -->
+<!-- ONE ARM: a chart in galactic coordinates, each work a star on a stalk above or below the disc -->
 <section id="v-arm" hidden>
-  <a class="back" href="#/">← The galaxy</a>
-  <p class="eyebrow" id="arm-num"></p>
+  <a class="back" href="#/">← The Galaxy</a>
+  <p class="eyebrow code" id="arm-num"></p>
   <h1 id="arm-name" tabindex="-1"></h1>
   <p class="lede" id="arm-lede"></p>
-  <details class="fwrap" id="arm-fwrap"><summary>Filter this arm</summary><div class="filters" id="arm-filters"></div></details>
+  <details class="fwrap arrow" id="arm-fwrap"><summary>Filter</summary><div class="filters" id="arm-filters"></div></details>
   <p class="count" id="arm-count" aria-live="polite"></p>
-  <div class="field" id="armfield"></div>
-  <div class="walk">
-    <button class="btn" id="walk-prev" type="button">← Previous star</button>
-    <span class="pos" id="walk-pos" aria-live="polite"></span>
-    <button class="btn" id="walk-next" type="button">Next star →</button>
-    <a class="btn" id="arm-gallery" href="gallery.html">See these works in the gallery</a>
+  <div class="field chart" id="armfield"></div>
+  <div class="caption armcap" id="arm-cap" aria-live="polite" hidden>
+    <span><span class="cn" id="arm-cap-name">Choose a star</span><span class="cc" id="arm-cap-id">Touch a star, or step along the arm with Next.</span></span>
+    <a class="btn solid" id="arm-cap-open" hidden>Open</a>
   </div>
-  <p class="legend"><span><i class="f"></i>Finished</span><span><i class="w"></i>In progress</span><span><i class="a"></i>Archive: not for sale, given, sold or lost</span></p>
+  <div class="walk">
+    <button class="btn" id="walk-prev" type="button" aria-label="Previous star">← Prev</button>
+    <span class="pos" id="walk-pos" aria-live="polite"></span>
+    <button class="btn" id="walk-next" type="button" aria-label="Next star">Next →</button>
+    <a class="btn" id="arm-gallery" href="gallery.html">See this arm in the gallery</a>
+  </div>
+  <p class="legend"><span><i class="f"></i>Finished: above the plane</span><span><i class="w"></i>In progress: below the plane</span><span><i class="a"></i>Archive: not for sale, given, sold or lost</span></p>
+  <ul class="armlist" id="arm-list" hidden></ul>
 </section>
 
 <!-- ONE WORK: the star opens into a bloom of its own, a named petal for each part and each theme -->

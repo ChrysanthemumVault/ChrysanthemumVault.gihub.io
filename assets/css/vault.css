@@ -73,7 +73,8 @@ details.fwrap summary:hover,details.fwrap summary:focus-visible{border-color:var
 .tipray.sel{opacity:1;stroke-width:1.5}
 .ent{position:absolute;left:0;top:0;width:min-content;background:none;border:0;padding:4px 6px;margin:0;cursor:pointer;text-align:center;color:inherit;font:inherit;line-height:1.15;transition:opacity .4s;will-change:transform}
 .ent .en{display:block;font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-bright);transition:color .2s,text-shadow .2s}
-.ent .ec{display:block;font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:11.5px;letter-spacing:.14em;color:var(--ink-dim);margin-top:4px;white-space:nowrap}
+.ent .en{padding-bottom:5px}
+.ent .ec{display:block;font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:12.5px;letter-spacing:.2em;color:var(--ink-dim);padding-top:6px;white-space:nowrap}
 .ent:focus-visible{outline:1px solid var(--gold-bright);outline-offset:3px}
 .ent.on .en,.ent:hover .en{color:#fff6d8;text-shadow:0 0 14px rgba(255,226,150,.75)}
 .stage.dimmed .ent:not(.on),.stage.dimmed .lead:not(.on),.stage.dimmed .tipray:not(.on){opacity:.42}
@@ -84,7 +85,7 @@ details.fwrap summary:hover,details.fwrap summary:focus-visible{border-color:var
 .replay:hover,.replay:focus-visible{opacity:1}
 .caption{display:none;align-items:center;justify-content:space-between;gap:14px;border:1px solid var(--line);background:var(--panel);padding:14px 16px;margin:0 0 18px;min-height:74px}
 .caption .cn{font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:17px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-bright);display:block}
-.caption .cc{color:var(--ink-dim);font-size:18px}
+.caption .cc{display:block;color:var(--ink-dim);font-size:18px;border-top:1px solid var(--line);margin-top:5px;padding-top:5px}
 
 .arms{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin:0 0 34px;padding:0;list-style:none}
 .arms a,.sat a{display:flex;width:100%;align-items:baseline;gap:12px;background:#08090d;border:1px solid var(--line-soft);color:var(--ink);padding:16px 18px;text-decoration:none;transition:border-color .2s}
@@ -94,22 +95,32 @@ details.fwrap summary:hover,details.fwrap summary:focus-visible{border-color:var
 .arms .c,.sat .c{color:var(--ink-dim);font-size:19px}
 .sat{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
 
-/* ───────── ONE ARM: a field of dust and bright points ───────── */
+/* ───────── ONE ARM: a chart in galactic coordinates ───────── */
 #v-arm{overflow:clip}
-.field{position:relative;margin:14px 0 0;min-height:400px;transition:transform .5s cubic-bezier(.5,0,.2,1),opacity .42s ease}
+.eyebrow.code{font-size:22px;letter-spacing:.2em;color:var(--gold);margin-bottom:2px}
+details.fwrap.arrow summary::after{content:'  →'}
+details.fwrap.arrow[open] summary::after{content:'  ↓'}
+.field{position:relative;margin:14px 0 0;min-height:300px;transition:transform .5s cubic-bezier(.5,0,.2,1),opacity .42s ease}
 .field.leaving{transform:scale(2.6);opacity:0}
-.field canvas.dust{position:absolute;left:0;top:0;width:100%;height:100%;display:block;pointer-events:none;
-  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 130px,#000 calc(100% - 150px),transparent 100%),linear-gradient(to right,transparent 0,#000 19%,#000 81%,transparent 100%);
-  -webkit-mask-composite:source-in;
-  mask-image:linear-gradient(to bottom,transparent 0,#000 130px,#000 calc(100% - 150px),transparent 100%),linear-gradient(to right,transparent 0,#000 19%,#000 81%,transparent 100%);
-  mask-composite:intersect}
-.field canvas.a{animation:dusta 46s ease-in-out infinite alternate}
-.field canvas.b{animation:dustb 61s ease-in-out infinite alternate}
-@keyframes dusta{from{transform:translate(-9px,-5px)}to{transform:translate(9px,7px)}}
-@keyframes dustb{from{transform:translate(11px,6px);opacity:.68}to{transform:translate(-11px,-8px);opacity:1}}
+.field canvas.planedust{position:absolute;left:0;top:0;width:100%;height:100%;display:block;pointer-events:none}
 .field svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+/* the plane: a slanted disc ruled with rings and spokes */
+.grid .plane{fill:rgba(201,161,51,.03)}
+.grid .ring{fill:none;stroke:rgba(201,161,51,.42);stroke-width:1}
+.grid .ring.rim{stroke:rgba(232,201,122,.66);stroke-width:1.2}
+.grid .spoke{stroke:rgba(201,161,51,.34);stroke-width:1}
+.grid .heart{fill:var(--gold-bright)}
+.field .grid{animation:gridin .9s ease backwards}
+@keyframes gridin{from{opacity:0}to{opacity:1}}
+/* a stalk from each star's place on the disc: solid above the plane, dotted below it */
+.stalk{fill:none;stroke:rgba(232,201,122,.62);stroke-width:1;transform-box:fill-box;transform-origin:50% 100%;transition:stroke .2s,opacity .3s;animation:rise .6s cubic-bezier(.2,.8,.3,1) backwards;animation-delay:calc(var(--i)*42ms + 200ms)}
+.stalk.below{stroke-dasharray:1.6 4.4;stroke-linecap:round;stroke-width:1.5;transform-origin:50% 0}
+.stalk.on,.stalk.hov{stroke:#fff3cf}
+@keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.foot{fill:var(--bg);stroke:rgba(232,201,122,.75);stroke-width:1;transition:opacity .3s;animation:labin .4s ease backwards;animation-delay:calc(var(--i)*42ms + 200ms)}
+.foot.on{stroke:#fff3cf}
 .pthit{fill:transparent;pointer-events:auto;cursor:pointer}
-.pt{transform-box:fill-box;transform-origin:center;transition:transform .25s,opacity .3s;animation:ptin .7s cubic-bezier(.2,.9,.3,1.3) backwards;animation-delay:calc(var(--i)*42ms + 250ms)}
+.pt{transform-box:fill-box;transform-origin:center;transition:transform .25s,opacity .3s;animation:ptin .7s cubic-bezier(.2,.9,.3,1.3) backwards;animation-delay:calc(var(--i)*42ms + 620ms)}
 .pt .halo{animation:twinkle 4.8s ease-in-out infinite;animation-delay:var(--tw)}
 .pt .core{fill:#fff6d8}
 .pt .ray{stroke:#fff3cf;stroke-width:1;opacity:.8}
@@ -119,19 +130,32 @@ details.fwrap summary:hover,details.fwrap summary:focus-visible{border-color:var
 .pt.on,.pt.hov{transform:scale(1.75)}
 @keyframes ptin{from{opacity:0;transform:scale(.1)}to{opacity:1;transform:scale(1)}}
 @keyframes twinkle{0%,100%{opacity:.5}50%{opacity:1}}
-.lead2{fill:none;stroke:rgba(232,201,122,.5);stroke-width:1;stroke-dasharray:var(--len);transition:stroke .2s,opacity .3s;animation:draw .55s ease backwards;animation-delay:calc(var(--i)*42ms + 330ms)}
+/* the elbow line, and the name on it: the title over the line, the catalogue number under it */
+.lead2{fill:none;stroke:rgba(232,201,122,.55);stroke-width:1;stroke-dasharray:var(--len);transition:stroke .2s,opacity .3s;animation:draw .55s ease backwards;animation-delay:calc(var(--i)*42ms + 760ms)}
 .lead2.on,.lead2.hov{stroke:#fff3cf;stroke-width:1.3}
 @keyframes draw{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:0}}
-.slab{position:absolute;display:block;text-decoration:none;padding:5px 2px 2px;line-height:1.14;color:var(--ivory);transition:opacity .3s;animation:labin .6s ease backwards;animation-delay:calc(var(--i)*42ms + 420ms)}
-.slab .sid{display:block;font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:13.5px;letter-spacing:.2em;color:#bf9d50}
-.slab .stt{display:block;font-size:20px;color:var(--ivory);margin-top:1px;transition:color .2s,text-shadow .2s}
+.slab{position:absolute;display:block;width:max-content;text-decoration:none;line-height:1.14;color:var(--ivory);background:rgba(13,15,20,.74);box-shadow:0 0 12px 7px rgba(13,15,20,.74);transition:opacity .3s;animation:labin .6s ease backwards;animation-delay:calc(var(--i)*42ms + 860ms)}
+.slab .stt{display:block;font-size:19px;padding:0 5px 4px;color:var(--ivory);border-bottom:1px solid rgba(232,201,122,.55);transition:color .2s,text-shadow .2s,border-color .2s}
+.slab .sid{display:block;font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:13.5px;letter-spacing:.2em;color:#bf9d50;padding:5px 5px 2px}
 .slab.left{text-align:right}
 .slab.arc .stt{color:var(--ink-dim)}
-.slab.hov .stt,.slab.on .stt{color:#fff6d8;text-shadow:0 0 12px rgba(255,226,150,.55)}
+.slab.hov .stt,.slab.on .stt{color:#fff6d8;text-shadow:0 0 12px rgba(255,226,150,.55);border-bottom-color:#fff3cf}
 .slab.hov .sid,.slab.on .sid{color:var(--gold-bright)}
 .slab:focus-visible{outline:1px solid var(--gold-bright);outline-offset:3px}
-@keyframes labin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes labin{from{opacity:0}to{opacity:1}}
 .field .dim{opacity:.13;pointer-events:none}
+/* a phone: the chosen star's name under the chart, and every work listed below */
+.caption.armcap{display:flex;margin:10px 0 0}
+.armcap .cn{text-transform:none;letter-spacing:0;font-family:inherit;font-size:20px;color:var(--ivory)}
+.armcap .cc{font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:13.5px;letter-spacing:.16em}
+.armlist{list-style:none;margin:26px 0 0;padding:0;border-top:1px solid var(--line-soft)}
+.armlist li.dim{display:none}
+.armlist a{display:grid;grid-template-columns:22px 1fr;gap:2px 8px;align-items:baseline;padding:13px 2px;border-bottom:1px solid var(--line-soft);text-decoration:none;color:var(--ivory)}
+.armlist i{width:11px;height:11px;border-radius:50%;background:#fff6d8;box-shadow:0 0 8px rgba(255,226,150,.8);align-self:center}
+.armlist i.wip{background:var(--bg);border:1.5px solid #fff3cf;box-shadow:none}
+.armlist i.arc{background:#b89a55;box-shadow:none;width:8px;height:8px}
+.armlist .stt{font-size:20px;line-height:1.2}
+.armlist .sid{grid-column:2;font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:13px;letter-spacing:.2em;color:#bf9d50}
 /* the flare is a disc centred on the star, so it has no edge of its own at any size */
 .flash{position:fixed;left:var(--fx);top:var(--fy);width:130vmax;height:130vmax;margin:-65vmax 0 0 -65vmax;border-radius:50%;z-index:60;pointer-events:none;
   background:radial-gradient(circle closest-side,rgba(255,250,232,1) 0,rgba(246,222,150,.9) 6%,rgba(201,161,51,.42) 24%,rgba(201,161,51,.13) 52%,rgba(201,161,51,0) 100%);
@@ -148,7 +172,7 @@ details.fwrap summary:hover,details.fwrap summary:focus-visible{border-color:var
 .starhead{display:grid;grid-template-columns:minmax(260px,1fr) minmax(360px,700px);gap:clamp(18px,3vw,40px);align-items:center;margin-bottom:26px}
 .stage.own{height:470px;margin:0}
 .ent.sel .en{color:#fff6d8}
-.ent.sel .en::after{content:'';display:block;height:1px;background:var(--gold-bright);margin:5px auto 0;width:70%}
+.lead.sel{stroke:#fff3cf;stroke-width:1.3}
 .ptabs{display:none;flex-wrap:wrap;gap:8px;margin:6px 0 16px}
 .only-narrow{display:none}
 .ptabs a.chip{text-decoration:none;color:var(--gold-bright)}
@@ -234,7 +258,7 @@ footer{border-top:1px solid var(--line-soft);padding:26px clamp(16px,4vw,48px);c
 @media(prefers-reduced-motion:reduce){
   .view{animation:none}
   .stage,.field{transition:none}
-  .field canvas,.pt,.pt .halo,.lead2,.slab{animation:none}
+  .field .grid,.stalk,.foot,.pt,.pt .halo,.lead2,.slab{animation:none}
   html{scroll-behavior:auto}
 }
-.field.still .pt,.field.still .slab,.field.still .lead2{animation:none}
+.field.still .pt,.field.still .slab,.field.still .lead2,.field.still .stalk,.field.still .foot,.field.still .grid{animation:none}
