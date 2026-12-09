@@ -242,7 +242,14 @@
     "alt": "A dark line drawing of a standing man with raised arms on a red ground"
    }
   ],
-  "refs": []
+  "refs": [
+   {
+    "src": "assets/images/process/cv-0038/reference-01.jpg",
+    "thumb": "assets/images/process/cv-0038/reference-01-thumb.jpg",
+    "cap": "The artist photographed in the pose, 2009.",
+    "alt": "A photograph of a shirtless man with a shaved head, wrists crossed above his head and bound with black beads, a cloth wrapped at his hips"
+   }
+  ]
  },
  "CV-0039": {
   "wip": [
