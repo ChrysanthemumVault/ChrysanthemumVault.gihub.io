@@ -25,7 +25,11 @@ function hash01(str,salt){let h=2166136261^(salt||0);for(let i=0;i<str.length;i+
    Used twice: for the galaxy, where the names are themes, and for each work, where they are
    its parts and its themes. The names sit on an oval drawn round the flower, each as near its
    own floret's tip as it can be while leaving its neighbours room, and travel round with the
-   flower as it turns. Resting on a name stops the turning and lights its petal. */
+   flower as it turns. Resting on a name stops the turning and lights its petal.
+   With opt.lens, one place on the oval (its right-hand side) works as a lens: a name grows as
+   the turning carries it in, and settles back to its usual size as it leaves. Every name can
+   be chosen wherever it is; the lens only makes the one passing through easier to read. */
+const LENS_AT=0,LENS_REACH=.62,LENS_MAX=1.45;
 function labelled(stage,opt){
   const overlay=stage.querySelector('svg.leaders'),labels=stage.querySelector('.labels');
   const bloom=ChrysanthemumBloom.mount(stage.querySelector('canvas'),opt.mount);
@@ -48,7 +52,7 @@ function labelled(stage,opt){
     const picks=pick(entries.length);
     ents=entries.map((d,i)=>{
       const btn=el('button',{type:'button',class:'ent','aria-label':d.say||d.name},[el('span',{class:'en'},d.name),d.sub?el('span',{class:'ec'},d.sub):null]);
-      const e={d:d,floret:picks[i],btn:btn,idx:i,w:150,h:60,p:[0,0],psi:0,
+      const e={d:d,floret:picks[i],btn:btn,idx:i,w:150,h:60,s:1,W:150,H:60,p:[0,0],psi:0,
         path:svg('path',{class:'lead'}),ray:svg('path',{class:'tipray'}),dot:svg('circle',{class:'tipdot',r:2.2}),hit:svg('circle',{class:'hit',r:22})};
       [e.path,e.ray,e.dot,e.hit].forEach(x=>overlay.appendChild(x));labels.appendChild(btn);
       btn.addEventListener('pointerenter',()=>setActive(e));btn.addEventListener('pointerleave',release);
@@ -61,7 +65,7 @@ function labelled(stage,opt){
     });
     measure();
   }
-  function measure(){ents.forEach(e=>{if(e.btn.offsetWidth){e.w=e.btn.offsetWidth;e.h=e.btn.offsetHeight;}});layout(bloom);}
+  function measure(){ents.forEach(e=>{if(e.btn.offsetWidth){e.w=e.btn.offsetWidth/e.s;e.h=e.btn.offsetHeight/e.s;}});layout(bloom);}
   function layout(api){
     if(!api.size())return;                               // the flower is not on screen
     const ok=api.opened();   // the names arrive with the petals and ride them as the flower leans over
@@ -72,13 +76,21 @@ function labelled(stage,opt){
     for(i=0;i<n;i++){mw=Math.max(mw,ents[i].w);mh=Math.max(mh,ents[i].h);}
     /* the oval leaves room outside it for the widest and the tallest name, so none can leave the stage */
     const rx=Math.max(110,Math.min(.42*S+80,stage.clientWidth/2-Math.max(opt.sideRoom||168,mw+10))),ry=Math.max(84,Math.min(.31*S+56,stage.clientHeight/2-Math.max(opt.endRoom||74,mh+8)));
-    for(i=0;i<n;i++){e=ents[i];e.p=api.tip(e.floret);e.psi=Math.atan2((e.p[1]-c[1])/ry,(e.p[0]-c[0])/rx);}
+    /* the lens swells a name no further than the room beside the oval allows */
+    const lens=opt.lens&&!reduce&&!narrow(),room=stage.clientWidth/2-rx-8;
+    for(i=0;i<n;i++){
+      e=ents[i];e.p=api.tip(e.floret);e.psi=Math.atan2((e.p[1]-c[1])/ry,(e.p[0]-c[0])/rx);
+      let d=Math.abs(e.psi-LENS_AT)%TAU;d=Math.min(d,TAU-d);
+      const top=lens?Math.max(1,Math.min(LENS_MAX,room/Math.max(e.w,1))):1,t=Math.max(0,1-d/LENS_REACH),s=1+(top-1)*t*t*(3-2*t);
+      if(Math.abs(s-e.s)>.002){e.s=s;e.btn.style.setProperty('--z',s.toFixed(3));}
+      e.W=e.w*e.s;e.H=e.h*e.s;
+    }
     const ord=ents.slice().sort((a,b)=>a.psi-b.psi);
     for(it=0;n>1&&it<14;it++){
       for(i=0;i<n;i++){
         const a=ord[i],b=ord[(i+1)%n],gap=b.psi-a.psi+(i===n-1?TAU:0),mid=a.psi+gap/2;
         const sn=Math.abs(Math.sin(mid)),cn=Math.abs(Math.cos(mid));
-        const arc=1.08*Math.min(((a.w+b.w)/2+18)/Math.max(sn,.05),((a.h+b.h)/2+10)/Math.max(cn,.05));
+        const arc=1.08*Math.min(((a.W+b.W)/2+18)/Math.max(sn,.05),((a.H+b.H)/2+10)/Math.max(cn,.05));
         const need=arc/Math.hypot(rx*Math.sin(mid),ry*Math.cos(mid));
         if(gap<need){const d=(need-gap)/2;a.psi-=d;b.psi+=d;}
       }
@@ -87,14 +99,14 @@ function labelled(stage,opt){
        parts any two neighbours that still touch by as much as they overlap, so the names never
        cross however the flower has turned. */
     const seat=e=>{const dx=Math.cos(e.psi),dy=Math.sin(e.psi);
-      return [c[0]+rx*dx+Math.sign(dx)*Math.pow(Math.abs(dx),.6)*(e.w/2+6)-e.w/2,c[1]+ry*dy+Math.sign(dy)*Math.pow(Math.abs(dy),.6)*(e.h/2+4)-e.h/2];};
+      return [c[0]+rx*dx+Math.sign(dx)*Math.pow(Math.abs(dx),.6)*(e.W/2+6)-e.W/2,c[1]+ry*dy+Math.sign(dy)*Math.pow(Math.abs(dy),.6)*(e.H/2+4)-e.H/2];};
     for(it=0;n>1&&it<40;it++){
       let moved=false;
       for(i=0;i<n;i++){
         const a=ord[i],b=ord[(i+1)%n],gap=b.psi-a.psi+(i===n-1?TAU:0);
         if(gap>Math.PI)continue;                         // they face each other across the flower
         const A=seat(a),B=seat(b);
-        const px=Math.min(A[0]+a.w,B[0]+b.w)-Math.max(A[0],B[0])+12,py=Math.min(A[1]+a.h,B[1]+b.h)-Math.max(A[1],B[1])+8;
+        const px=Math.min(A[0]+a.W,B[0]+b.W)-Math.max(A[0],B[0])+12,py=Math.min(A[1]+a.H,B[1]+b.H)-Math.max(A[1],B[1])+8;
         if(px>0&&py>0){
           const mid=a.psi+gap/2,d=.55*Math.min(px,py)/Math.hypot(rx*Math.sin(mid),ry*Math.cos(mid));
           a.psi-=d;b.psi+=d;moved=true;
@@ -151,7 +163,7 @@ function buildHome(){
     ul.appendChild(el('li',{},el('a',{href:'#/arm/'+t.key},[el('span',{class:'n'},t.num?String(t.num):'·'),el('span',{class:'t'},t.name),el('span',{class:'c'},plural(V.inArm(t.key).length,'work'))])));
   });
   if(!window.ChrysanthemumBloom){stage.hidden=true;$('caption').hidden=true;return;}
-  home=labelled(stage,{mount:{startAt:29,replay:$('replay')},tapFirst:true,onActive:e=>{
+  home=labelled(stage,{lens:true,mount:{startAt:29,replay:$('replay')},tapFirst:true,onActive:e=>{
     $('cap-name').textContent=e?e.d.name:'Choose an arm';
     $('cap-count').textContent=e?e.d.count:'Touch a star on the flower, or use the list below.';
     $('cap-enter').hidden=!e;
