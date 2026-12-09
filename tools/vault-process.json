@@ -4,24 +4,28 @@
    {
     "src": "assets/images/process/cv-0010/making-01.jpg",
     "thumb": "assets/images/process/cv-0010/making-01-thumb.jpg",
+    "tag": "Drawing",
     "cap": "The drawing on canvas: the figures in outline, the van still green.",
     "alt": "The painting at an early stage, the two figures outlined in blue in front of a green van"
    },
    {
     "src": "assets/images/process/cv-0010/making-02.jpg",
     "thumb": "assets/images/process/cv-0010/making-02-thumb.jpg",
+    "tag": "Colour begun",
     "cap": "Colour reaches the figures.",
     "alt": "The painting with colour begun on the two figures: an arm, a beard, brown hair"
    },
    {
     "src": "assets/images/process/cv-0010/making-03.jpg",
     "thumb": "assets/images/process/cv-0010/making-03-thumb.jpg",
+    "tag": "Van repainted",
     "cap": "The van turns from green to blue, and the lettering is sketched in.",
     "alt": "The painting with the van repainted blue and faint lettering sketched on its side"
    },
    {
     "src": "assets/images/process/cv-0010/making-04.jpg",
     "thumb": "assets/images/process/cv-0010/making-04-thumb.jpg",
+    "tag": "Lettering",
     "cap": "The lettering on the van is painted.",
     "alt": "The painting with the words The Mystery Machine painted on the side of the van"
    }
@@ -30,18 +34,21 @@
    {
     "src": "assets/images/process/cv-0010/reference-01.jpg",
     "thumb": "assets/images/process/cv-0010/reference-01-thumb.jpg",
+    "tag": "Found illustration",
     "cap": "Illustration signed Tom Taylor, found online.",
     "alt": "A cartoon illustration of two bearded men with their arms round each other, one blond in a white shirt and orange neckerchief, one in a green vest"
    },
    {
     "src": "assets/images/process/cv-0010/reference-02.jpg",
     "thumb": "assets/images/process/cv-0010/reference-02-thumb.jpg",
+    "tag": "Found line drawing",
     "cap": "Line drawing signed Chris Wahl, found online.",
     "alt": "A line drawing of a shirtless, tattooed man smoking"
    },
    {
     "src": "assets/images/process/cv-0010/reference-03.jpg",
     "thumb": "assets/images/process/cv-0010/reference-03-thumb.jpg",
+    "tag": "Colour version",
     "cap": "The same drawing in colour, marked Belial-92.",
     "alt": "The same drawing of a shirtless, tattooed man smoking, in colour"
    }
@@ -52,12 +59,14 @@
    {
     "src": "assets/images/process/cv-0042/making-01.jpg",
     "thumb": "assets/images/process/cv-0042/making-01-thumb.jpg",
+    "tag": "Figures painted",
     "cap": "The figures painted, on a white disc.",
     "alt": "The painting with both figures finished against a plain white disc on a purple ground"
    },
    {
     "src": "assets/images/process/cv-0042/making-02.jpg",
     "thumb": "assets/images/process/cv-0042/making-02-thumb.jpg",
+    "tag": "Dark disc",
     "cap": "The disc painted dark, before the gold leaf.",
     "alt": "The painting with the disc behind the figures painted dark brown"
    }
@@ -66,12 +75,14 @@
    {
     "src": "assets/images/process/cv-0042/reference-01.jpg",
     "thumb": "assets/images/process/cv-0042/reference-01-thumb.jpg",
+    "tag": "Colour reference",
     "cap": "Colour reference: a photograph of the Sesame Street characters.",
     "alt": "A photograph of the puppets Ernie and Bert side by side"
    },
    {
     "src": "assets/images/process/cv-0042/reference-02.jpg",
     "thumb": "assets/images/process/cv-0042/reference-02-thumb.jpg",
+    "tag": "Line reference",
     "cap": "Line reference: a colouring page found online.",
     "alt": "A colouring-page line drawing of Ernie and Bert with their arms round each other"
    }
@@ -82,12 +93,14 @@
    {
     "src": "assets/images/process/cv-0118/making-01.jpg",
     "thumb": "assets/images/process/cv-0118/making-01-thumb.jpg",
+    "tag": "Gold lines",
     "cap": "The first gold lines, on a black ground.",
     "alt": "The painting at the start: the robot drawn in gold lines on a black canvas"
    },
    {
     "src": "assets/images/process/cv-0118/making-02.jpg",
     "thumb": "assets/images/process/cv-0118/making-02-thumb.jpg",
+    "tag": "Grey ground",
     "cap": "The ground painted pale grey around the figure.",
     "alt": "The painting with the background round the robot painted pale grey"
    }
@@ -96,12 +109,14 @@
    {
     "src": "assets/images/process/cv-0118/reference-01.jpg",
     "thumb": "assets/images/process/cv-0118/reference-01-thumb.jpg",
+    "tag": "Line reference",
     "cap": "Line reference: a colouring page found online.",
     "alt": "A colouring-page line drawing of the robot C-3PO, head and shoulders"
    },
    {
     "src": "assets/images/process/cv-0118/reference-02.jpg",
     "thumb": "assets/images/process/cv-0118/reference-02-thumb.jpg",
+    "tag": "Concept painting",
     "cap": "Cloud City concept painting by Ralph McQuarrie.",
     "alt": "A concept painting of a landing platform and a round tower at sunset"
    }
@@ -112,6 +127,7 @@
    {
     "src": "assets/images/process/cv-0003/making-01.jpg",
     "thumb": "assets/images/process/cv-0003/making-01-thumb.jpg",
+    "tag": "Early stage",
     "cap": "An early stage: trunk and branches laid in over the greens.",
     "alt": "The painting at an early stage, the trunk and branches in brown outline over green"
    }
@@ -120,6 +136,7 @@
    {
     "src": "assets/images/process/cv-0003/reference-01.jpg",
     "thumb": "assets/images/process/cv-0003/reference-01-thumb.jpg",
+    "tag": "Photograph",
     "cap": "Reference photograph of a sycamore.",
     "alt": "A photograph looking up into the branches of a sycamore tree"
    }
@@ -130,24 +147,28 @@
    {
     "src": "assets/images/process/cv-0021/making-01.jpg",
     "thumb": "assets/images/process/cv-0021/making-01-thumb.jpg",
+    "tag": "Drawing",
     "cap": "The drawing on the panel.",
     "alt": "A pale drawing of tufted trees on a white panel lying on a table"
    },
    {
     "src": "assets/images/process/cv-0021/making-02.jpg",
     "thumb": "assets/images/process/cv-0021/making-02-thumb.jpg",
+    "tag": "First washes",
     "cap": "The first washes of colour.",
     "alt": "Soft washes of purple, green, blue, yellow, pink and red tufts on a white panel"
    },
    {
     "src": "assets/images/process/cv-0021/making-03.jpg",
     "thumb": "assets/images/process/cv-0021/making-03-thumb.jpg",
+    "tag": "Tufts painted",
     "cap": "The tufts painted, on a blue ground.",
     "alt": "Dark and bright tufted trees on striped trunks against a patterned blue ground, a small orange figure on the tallest"
    },
    {
     "src": "assets/images/process/cv-0021/making-04.jpg",
     "thumb": "assets/images/process/cv-0021/making-04-thumb.jpg",
+    "tag": "Later stage",
     "cap": "A later stage.",
     "alt": "The tufted trees on a blue ground, with green, yellow, blue and red tufts"
    }
@@ -156,6 +177,7 @@
    {
     "src": "assets/images/process/cv-0021/reference-01.jpg",
     "thumb": "assets/images/process/cv-0021/reference-01-thumb.jpg",
+    "tag": "Found image",
     "cap": "An image of the Lorax among Truffula trees, found online.",
     "alt": "A small orange creature standing on a purple tufted tree among yellow, orange and pink tufts on a green ground"
    }
@@ -166,18 +188,21 @@
    {
     "src": "assets/images/process/cv-0023/making-01.jpg",
     "thumb": "assets/images/process/cv-0023/making-01-thumb.jpg",
+    "tag": "Red ground",
     "cap": "The red ground laid in, with a landscape begun at the foot.",
     "alt": "A tall panel painted orange-red with a small blue and green landscape along the bottom"
    },
    {
     "src": "assets/images/process/cv-0023/making-02.jpg",
     "thumb": "assets/images/process/cv-0023/making-02-thumb.jpg",
+    "tag": "Tower line",
     "cap": "A yellow line marks where the tower will stand.",
     "alt": "The orange-red panel with a thin yellow vertical line above a small landscape"
    },
    {
     "src": "assets/images/process/cv-0023/making-03.jpg",
     "thumb": "assets/images/process/cv-0023/making-03-thumb.jpg",
+    "tag": "Tower and city",
     "cap": "The tower and the city at its foot.",
     "alt": "A white tower rising up the orange-red panel from a white city in front of a yellow sun"
    }
@@ -186,12 +211,14 @@
    {
     "src": "assets/images/process/cv-0023/reference-01.jpg",
     "thumb": "assets/images/process/cv-0023/reference-01-thumb.jpg",
+    "tag": "First sketch",
     "cap": "The first sketch.",
     "alt": "A coloured sketch of a tall thin tower rising from a landscape under a wide blue arch"
    },
    {
     "src": "assets/images/process/cv-0023/reference-02.jpg",
     "thumb": "assets/images/process/cv-0023/reference-02-thumb.jpg",
+    "tag": "Digital study",
     "cap": "A digital study for the solar sail.",
     "alt": "A digital study of a blue winged craft with a round web of sail lines beside the tower"
    }
@@ -202,12 +229,14 @@
    {
     "src": "assets/images/process/cv-0026/making-01.jpg",
     "thumb": "assets/images/process/cv-0026/making-01-thumb.jpg",
+    "tag": "Drawing",
     "cap": "The drawing on the panel.",
     "alt": "A pencil drawing of the seated man and a hookah on a white panel"
    },
    {
     "src": "assets/images/process/cv-0026/making-02.jpg",
     "thumb": "assets/images/process/cv-0026/making-02-thumb.jpg",
+    "tag": "Colour begun",
     "cap": "Colour begun.",
     "alt": "The painting with green and gold lettering, a city of domes behind the seated man, and his figure still pale"
    }
@@ -216,18 +245,21 @@
    {
     "src": "assets/images/process/cv-0026/reference-01.jpg",
     "thumb": "assets/images/process/cv-0026/reference-01-thumb.jpg",
+    "tag": "Generated study",
     "cap": "A study made with an image generator from the artist's prompt.",
     "alt": "An Art Nouveau poster design of a red-haired man in a white drape smoking beside a small camel, lettered Camel Cigarettes"
    },
    {
     "src": "assets/images/process/cv-0026/reference-02.jpg",
     "thumb": "assets/images/process/cv-0026/reference-02-thumb.jpg",
+    "tag": "Second study",
     "cap": "A second study, with a camel's head.",
     "alt": "The same poster design with a camel's head on the seated figure, holding a hookah"
    },
    {
     "src": "assets/images/process/cv-0026/reference-03.jpg",
     "thumb": "assets/images/process/cv-0026/reference-03-thumb.jpg",
+    "tag": "Line version",
     "cap": "The design in line.",
     "alt": "A black and white line version of the seated man with a hookah before domes and minarets"
    }
@@ -238,6 +270,7 @@
    {
     "src": "assets/images/process/cv-0038/making-01.jpg",
     "thumb": "assets/images/process/cv-0038/making-01-thumb.jpg",
+    "tag": "Drawing",
     "cap": "The drawing on a red ground.",
     "alt": "A dark line drawing of a standing man with raised arms on a red ground"
    }
@@ -246,6 +279,7 @@
    {
     "src": "assets/images/process/cv-0038/reference-01.jpg",
     "thumb": "assets/images/process/cv-0038/reference-01-thumb.jpg",
+    "tag": "Photograph, 2009",
     "cap": "The artist photographed in the pose, 2009.",
     "alt": "A photograph of a shirtless man with a shaved head, wrists crossed above his head and bound with black beads, a cloth wrapped at his hips"
    }
@@ -256,6 +290,7 @@
    {
     "src": "assets/images/process/cv-0039/making-01.jpg",
     "thumb": "assets/images/process/cv-0039/making-01-thumb.jpg",
+    "tag": "Earlier state",
     "cap": "An earlier photograph of the painting.",
     "alt": "White blossom strokes over red discs on a gold ground crossed by dark branches"
    }
@@ -267,24 +302,28 @@
    {
     "src": "assets/images/process/cv-0043/making-01.jpg",
     "thumb": "assets/images/process/cv-0043/making-01-thumb.jpg",
+    "tag": "Drawing",
     "cap": "The drawing on the panel.",
     "alt": "An ink drawing of a long-haired man's face inside an Art Nouveau border"
    },
    {
     "src": "assets/images/process/cv-0043/making-02.jpg",
     "thumb": "assets/images/process/cv-0043/making-02-thumb.jpg",
+    "tag": "Watercolour",
     "cap": "Watercolour over the drawing.",
     "alt": "The drawing with purple hair, a yellow crown jewel and a blue collar washed in"
    },
    {
     "src": "assets/images/process/cv-0043/making-03.jpg",
     "thumb": "assets/images/process/cv-0043/making-03-thumb.jpg",
+    "tag": "Early stage",
     "cap": "An early stage.",
     "alt": "The portrait with stronger colour in the hair and collar and orange borders"
    },
    {
     "src": "assets/images/process/cv-0043/making-04.jpg",
     "thumb": "assets/images/process/cv-0043/making-04-thumb.jpg",
+    "tag": "Borders filled",
     "cap": "The borders filled.",
     "alt": "The portrait with warm orange and red borders and a name plate at the foot"
    }
@@ -293,6 +332,7 @@
    {
     "src": "assets/images/process/cv-0043/reference-01.jpg",
     "thumb": "assets/images/process/cv-0043/reference-01-thumb.jpg",
+    "tag": "Generated study",
     "cap": "A study made with an image generator from the artist's prompt.",
     "alt": "An Art Nouveau tarot design of a long-haired man crowned with flowers, lettered The Empress"
    }
@@ -303,18 +343,21 @@
    {
     "src": "assets/images/process/cv-0045/making-01.jpg",
     "thumb": "assets/images/process/cv-0045/making-01-thumb.jpg",
+    "tag": "Early stage",
     "cap": "An early stage.",
     "alt": "Two seated figures on a sauna bench, lightly painted, with the wooden wall behind"
    },
    {
     "src": "assets/images/process/cv-0045/making-02.jpg",
     "thumb": "assets/images/process/cv-0045/making-02-thumb.jpg",
+    "tag": "Figures built up",
     "cap": "The figures built up.",
     "alt": "The two seated figures with more colour and the bench and floor painted"
    },
    {
     "src": "assets/images/process/cv-0045/making-03.jpg",
     "thumb": "assets/images/process/cv-0045/making-03-thumb.jpg",
+    "tag": "Later stage",
     "cap": "A later stage.",
     "alt": "The painting with deeper browns in the wall and towels and socks on the floor"
    }
@@ -323,6 +366,7 @@
    {
     "src": "assets/images/process/cv-0045/reference-01.jpg",
     "thumb": "assets/images/process/cv-0045/reference-01-thumb.jpg",
+    "tag": "Pose reference",
     "cap": "A drawing by another artist, found online, used for the pose.",
     "alt": "A line drawing of a muscular man seated on a bench with his knees wide apart"
    }
@@ -333,6 +377,7 @@
    {
     "src": "assets/images/process/cv-0047/making-01.jpg",
     "thumb": "assets/images/process/cv-0047/making-01-thumb.jpg",
+    "tag": "Grid begun",
     "cap": "The grid begun.",
     "alt": "A tall white panel ruled in squares, some filled with greens, purple and yellow"
    }
@@ -344,18 +389,21 @@
    {
     "src": "assets/images/process/cv-0048/making-01.jpg",
     "thumb": "assets/images/process/cv-0048/making-01-thumb.jpg",
+    "tag": "Blue drawing",
     "cap": "The drawing in blue.",
     "alt": "A faint blue drawing of arches and channels on a panel"
    },
    {
     "src": "assets/images/process/cv-0048/making-02.jpg",
     "thumb": "assets/images/process/cv-0048/making-02-thumb.jpg",
+    "tag": "Blocked in",
     "cap": "On the easel, the structure blocked in.",
     "alt": "The painting on an easel: black, white and green interlocking walkways"
    },
    {
     "src": "assets/images/process/cv-0048/making-03.jpg",
     "thumb": "assets/images/process/cv-0048/making-03-thumb.jpg",
+    "tag": "Colour",
     "cap": "Colour in the walkways.",
     "alt": "Interlocking walkways and stairs in black, white, green and pink with a small red and white creature resting"
    }
@@ -368,6 +416,7 @@
    {
     "src": "assets/images/process/cv-0049/reference-01.jpg",
     "thumb": "assets/images/process/cv-0049/reference-01-thumb.jpg",
+    "tag": "Pose reference",
     "cap": "A drawing by another artist, found online, used for the pose.",
     "alt": "A pencil drawing of a muscular bearded man crouching"
    }
@@ -378,12 +427,14 @@
    {
     "src": "assets/images/process/cv-0050/making-01.jpg",
     "thumb": "assets/images/process/cv-0050/making-01-thumb.jpg",
+    "tag": "Early stage",
     "cap": "An early stage.",
     "alt": "A bright landscape of tufted trees round a blue pond"
    },
    {
     "src": "assets/images/process/cv-0050/making-02.jpg",
     "thumb": "assets/images/process/cv-0050/making-02-thumb.jpg",
+    "tag": "On the easel",
     "cap": "On the easel.",
     "alt": "The landscape of tufted trees and a pond photographed on an easel"
    }
@@ -395,18 +446,21 @@
    {
     "src": "assets/images/process/cv-0051/making-01.jpg",
     "thumb": "assets/images/process/cv-0051/making-01-thumb.jpg",
+    "tag": "Landscape",
     "cap": "The landscape before the figures.",
     "alt": "A long panel of purple rocks under a yellow-green sky"
    },
    {
     "src": "assets/images/process/cv-0051/making-02.jpg",
     "thumb": "assets/images/process/cv-0051/making-02-thumb.jpg",
+    "tag": "Figures placed",
     "cap": "The figures in place, before the spaceship.",
     "alt": "The purple and green landscape with two small figures at its centre"
    },
    {
     "src": "assets/images/process/cv-0051/making-03.jpg",
     "thumb": "assets/images/process/cv-0051/making-03-thumb.jpg",
+    "tag": "Later stage",
     "cap": "A later stage.",
     "alt": "The landscape with the two small figures and more detail in the rocks"
    }
@@ -418,6 +472,7 @@
    {
     "src": "assets/images/process/cv-0052/making-01.jpg",
     "thumb": "assets/images/process/cv-0052/making-01-thumb.jpg",
+    "tag": "Early stage",
     "cap": "An early stage.",
     "alt": "The landscape with a red tree, a yellow sun, a small palace and a green tree"
    }
@@ -426,24 +481,28 @@
    {
     "src": "assets/images/process/cv-0052/reference-01.jpg",
     "thumb": "assets/images/process/cv-0052/reference-01-thumb.jpg",
+    "tag": "Found drawing",
     "cap": "A drawing of an ornithopter credited to Chris Foss, found online.",
     "alt": "A line drawing of a craft with a great ribbed wing"
    },
    {
     "src": "assets/images/process/cv-0052/reference-02.jpg",
     "thumb": "assets/images/process/cv-0052/reference-02-thumb.jpg",
+    "tag": "Concept art",
     "cap": "Concept art for a desert palace, found online.",
     "alt": "A sketch of a domed palace on a cliff, in green, yellow and red"
    },
    {
     "src": "assets/images/process/cv-0052/reference-03.jpg",
     "thumb": "assets/images/process/cv-0052/reference-03-thumb.jpg",
+    "tag": "Found drawing",
     "cap": "A drawing of a hilltop palace, found online.",
     "alt": "A pencil drawing of a palace of towers on a rock"
    },
    {
     "src": "assets/images/process/cv-0052/reference-04.jpg",
     "thumb": "assets/images/process/cv-0052/reference-04-thumb.jpg",
+    "tag": "Found image",
     "cap": "A crystal forest with floating whales, credited to Jean Giraud, found online.",
     "alt": "Blue-green crystals rising among whales that swim through the air"
    }
@@ -455,12 +514,14 @@
    {
     "src": "assets/images/process/cv-0053/reference-01.jpg",
     "thumb": "assets/images/process/cv-0053/reference-01-thumb.jpg",
+    "tag": "Earlier drawing",
     "cap": "The artist's earlier drawing on wood.",
     "alt": "A drawing on a wooden board of a winged lion lying among toys"
    },
    {
     "src": "assets/images/process/cv-0053/reference-02.jpg",
     "thumb": "assets/images/process/cv-0053/reference-02-thumb.jpg",
+    "tag": "Line version",
     "cap": "The drawing in line.",
     "alt": "A black and white line version of the winged lion among toys"
    }
@@ -471,18 +532,21 @@
    {
     "src": "assets/images/process/cv-0055/making-01.jpg",
     "thumb": "assets/images/process/cv-0055/making-01-thumb.jpg",
+    "tag": "Drawing",
     "cap": "The drawing on the panel.",
     "alt": "A light pencil drawing of the standing figure and column on a white panel"
    },
    {
     "src": "assets/images/process/cv-0055/making-02.jpg",
     "thumb": "assets/images/process/cv-0055/making-02-thumb.jpg",
+    "tag": "First washes",
     "cap": "The first washes.",
     "alt": "The figure and column washed in pale orange, blue and yellow"
    },
    {
     "src": "assets/images/process/cv-0055/making-03.jpg",
     "thumb": "assets/images/process/cv-0055/making-03-thumb.jpg",
+    "tag": "Colour built up",
     "cap": "Colour built up.",
     "alt": "The painting with a carved orange column, a blue curtain and patterned jars"
    }
@@ -491,6 +555,7 @@
    {
     "src": "assets/images/process/cv-0055/reference-01.jpg",
     "thumb": "assets/images/process/cv-0055/reference-01-thumb.jpg",
+    "tag": "Line study",
     "cap": "A line study for the composition.",
     "alt": "A line drawing of a slender man leaning on a stepped column beside jars, under a curtain and a hanging lamp"
    }
@@ -501,18 +566,21 @@
    {
     "src": "assets/images/process/cv-0057/making-01.jpg",
     "thumb": "assets/images/process/cv-0057/making-01-thumb.jpg",
+    "tag": "First washes",
     "cap": "The first washes.",
     "alt": "A pale pink and blue wash of a tree shape above a line of clouds"
    },
    {
     "src": "assets/images/process/cv-0057/making-02.jpg",
     "thumb": "assets/images/process/cv-0057/making-02-thumb.jpg",
+    "tag": "Tree and roots",
     "cap": "The tree and its roots in pink.",
     "alt": "A pink tree with long hanging roots above blue clouds"
    },
    {
     "src": "assets/images/process/cv-0057/making-03.jpg",
     "thumb": "assets/images/process/cv-0057/making-03-thumb.jpg",
+    "tag": "In the studio",
     "cap": "In the studio.",
     "alt": "The pink tree painting on an easel in a studio with paints on a table"
    }
@@ -521,12 +589,14 @@
    {
     "src": "assets/images/process/cv-0057/reference-01.jpg",
     "thumb": "assets/images/process/cv-0057/reference-01-thumb.jpg",
+    "tag": "Pencil sketch",
     "cap": "The artist's pencil sketch.",
     "alt": "A pencil sketch of a great tree with spreading roots and clouds"
    },
    {
     "src": "assets/images/process/cv-0057/reference-02.jpg",
     "thumb": "assets/images/process/cv-0057/reference-02-thumb.jpg",
+    "tag": "Second sketch",
     "cap": "A second sketch, with a city under the tree.",
     "alt": "A sketch of a wide tree with a small city among its roots"
    }
@@ -537,6 +607,7 @@
    {
     "src": "assets/images/process/cv-0071/making-01.jpg",
     "thumb": "assets/images/process/cv-0071/making-01-thumb.jpg",
+    "tag": "On the easel",
     "cap": "On the easel.",
     "alt": "The painting of white lilacs in a glass vase on a pink table, photographed on an easel"
    }
@@ -549,12 +620,14 @@
    {
     "src": "assets/images/process/cv-0081/reference-01.jpg",
     "thumb": "assets/images/process/cv-0081/reference-01-thumb.jpg",
+    "tag": "Advertisement",
     "cap": "A Camel Lights advertisement, found online.",
     "alt": "An advertisement showing a camel-headed man in sunglasses and a dark T-shirt leaning on a red convertible"
    },
    {
     "src": "assets/images/process/cv-0081/reference-02.jpg",
     "thumb": "assets/images/process/cv-0081/reference-02-thumb.jpg",
+    "tag": "Sepia version",
     "cap": "The advertisement in sepia.",
     "alt": "The same figure and car in sepia tones with a palm tree behind"
    }
@@ -566,6 +639,7 @@
    {
     "src": "assets/images/process/cv-0086/reference-01.jpg",
     "thumb": "assets/images/process/cv-0086/reference-01-thumb.jpg",
+    "tag": "Study image",
     "cap": "A study image for the interior.",
     "alt": "A wide curved interior with tall windows looking out on a city of towers, with trees and seats inside"
    }
@@ -577,6 +651,7 @@
    {
     "src": "assets/images/process/cv-0089/reference-01.jpg",
     "thumb": "assets/images/process/cv-0089/reference-01-thumb.jpg",
+    "tag": "Pose reference",
     "cap": "An illustration found online, used for the pose.",
     "alt": "An illustration of a shirtless bearded man in a cowboy hat on horseback, seen from the side"
    }
@@ -588,18 +663,21 @@
    {
     "src": "assets/images/process/cv-0090/reference-01.jpg",
     "thumb": "assets/images/process/cv-0090/reference-01-thumb.jpg",
+    "tag": "Found illustration",
     "cap": "An illustration of the two figures, found online.",
     "alt": "An illustration of two men in superhero uniforms kissing, one with a metal arm marked with a red star"
    },
    {
     "src": "assets/images/process/cv-0090/reference-02.jpg",
     "thumb": "assets/images/process/cv-0090/reference-02-thumb.jpg",
+    "tag": "Generated variation",
     "cap": "A variation made with an image generator.",
     "alt": "A variation of the two uniformed men kissing, standing upright"
    },
    {
     "src": "assets/images/process/cv-0090/reference-03.jpg",
     "thumb": "assets/images/process/cv-0090/reference-03-thumb.jpg",
+    "tag": "Border study",
     "cap": "A study with an Art Nouveau border.",
     "alt": "The two uniformed men smiling at each other inside a border of lilies"
    }
@@ -610,24 +688,28 @@
    {
     "src": "assets/images/process/cv-0092/making-01.jpg",
     "thumb": "assets/images/process/cv-0092/making-01-thumb.jpg",
+    "tag": "Drawing",
     "cap": "The drawing, with the first colour on the faces.",
     "alt": "A pale drawing of the two characters under the word Love, the faces lightly coloured"
    },
    {
     "src": "assets/images/process/cv-0092/making-02.jpg",
     "thumb": "assets/images/process/cv-0092/making-02-thumb.jpg",
+    "tag": "Faces painted",
     "cap": "The faces painted.",
     "alt": "The two characters with orange and yellow faces painted, on a pale blue ground"
    },
    {
     "src": "assets/images/process/cv-0092/making-03.jpg",
     "thumb": "assets/images/process/cv-0092/making-03-thumb.jpg",
+    "tag": "Dark circle",
     "cap": "A dark circle behind the figures.",
     "alt": "The two characters in front of a dark circle on a pale blue ground"
    },
    {
     "src": "assets/images/process/cv-0092/making-04.jpg",
     "thumb": "assets/images/process/cv-0092/making-04-thumb.jpg",
+    "tag": "Green circle",
     "cap": "The circle in green.",
     "alt": "The two characters in striped jumpers in front of a green circle on a blue ground"
    }
@@ -636,12 +718,14 @@
    {
     "src": "assets/images/process/cv-0092/reference-01.jpg",
     "thumb": "assets/images/process/cv-0092/reference-01-thumb.jpg",
+    "tag": "Line reference",
     "cap": "A line drawing of Ernie and Bert, found online.",
     "alt": "A black and white line drawing of two puppet characters with their arms round each other inside a circle"
    },
    {
     "src": "assets/images/process/cv-0092/reference-02.jpg",
     "thumb": "assets/images/process/cv-0092/reference-02-thumb.jpg",
+    "tag": "Colour reference",
     "cap": "A record sleeve used for the colours.",
     "alt": "A record sleeve lettered Love with a red heart, showing two puppet characters, one orange and one yellow"
    }
@@ -653,6 +737,7 @@
    {
     "src": "assets/images/process/cv-0093/reference-01.jpg",
     "thumb": "assets/images/process/cv-0093/reference-01-thumb.jpg",
+    "tag": "Photograph",
     "cap": "A printed map tile, photographed.",
     "alt": "A square tile printed with a blue and yellow treasure map, a ship and a compass, on grey studs"
    }
@@ -663,18 +748,21 @@
    {
     "src": "assets/images/process/cv-0094/making-01.jpg",
     "thumb": "assets/images/process/cv-0094/making-01-thumb.jpg",
+    "tag": "First washes",
     "cap": "The drawing with its first washes.",
     "alt": "A pale watercolour drawing of the canyon city with touches of gold on the domes"
    },
    {
     "src": "assets/images/process/cv-0094/making-02.jpg",
     "thumb": "assets/images/process/cv-0094/making-02-thumb.jpg",
+    "tag": "Water and cliffs",
     "cap": "Colour in the water and the cliffs.",
     "alt": "The canyon city with blue in the waterfall and river and pale green on the cliffs"
    },
    {
     "src": "assets/images/process/cv-0094/making-03.jpg",
     "thumb": "assets/images/process/cv-0094/making-03-thumb.jpg",
+    "tag": "Towers built up",
     "cap": "The towers built up.",
     "alt": "The canyon city with stronger greys, greens and gold in the towers"
    }
@@ -683,24 +771,28 @@
    {
     "src": "assets/images/process/cv-0094/reference-01.jpg",
     "thumb": "assets/images/process/cv-0094/reference-01-thumb.jpg",
+    "tag": "Generated study",
     "cap": "A study made with an image generator from the artist's prompt.",
     "alt": "A city of golden-domed towers built into canyon walls either side of a waterfall and a bridge"
    },
    {
     "src": "assets/images/process/cv-0094/reference-02.jpg",
     "thumb": "assets/images/process/cv-0094/reference-02-thumb.jpg",
+    "tag": "Second study",
     "cap": "A second study, overgrown.",
     "alt": "The canyon city darker and overgrown with vines"
    },
    {
     "src": "assets/images/process/cv-0094/reference-03.jpg",
     "thumb": "assets/images/process/cv-0094/reference-03-thumb.jpg",
+    "tag": "Line version",
     "cap": "The composition in line.",
     "alt": "A line drawing of the canyon city, waterfall and bridge"
    },
    {
     "src": "assets/images/process/cv-0094/reference-04.jpg",
     "thumb": "assets/images/process/cv-0094/reference-04-thumb.jpg",
+    "tag": "Perspective grid",
     "cap": "A perspective grid for the composition.",
     "alt": "Thin blue perspective lines on black marking out the towers and the bridge"
    }
@@ -712,18 +804,21 @@
    {
     "src": "assets/images/process/cv-0097/reference-01.jpg",
     "thumb": "assets/images/process/cv-0097/reference-01-thumb.jpg",
+    "tag": "Generated study",
     "cap": "A study made with an image generator from the artist's prompt.",
     "alt": "A horned, goat-legged man taking a selfie beside a lit lamp post in a snowy wood"
    },
    {
     "src": "assets/images/process/cv-0097/reference-02.jpg",
     "thumb": "assets/images/process/cv-0097/reference-02-thumb.jpg",
+    "tag": "Line version",
     "cap": "The study in line, with a red scarf.",
     "alt": "A black and white version of the horned man with a red scarf, holding up a phone beside a lamp post"
    },
    {
     "src": "assets/images/process/cv-0097/reference-03.jpg",
     "thumb": "assets/images/process/cv-0097/reference-03-thumb.jpg",
+    "tag": "Full length",
     "cap": "A full-length version.",
     "alt": "A line drawing of the horned, goat-legged man standing full length beside the lamp post"
    }
@@ -735,6 +830,7 @@
    {
     "src": "assets/images/process/cv-0098/reference-01.jpg",
     "thumb": "assets/images/process/cv-0098/reference-01-thumb.jpg",
+    "tag": "Composition drawing",
     "cap": "The artist's drawing for the composition.",
     "alt": "A pencil drawing on squared paper of a tree at the left, hills and a low building"
    }
@@ -745,6 +841,7 @@
    {
     "src": "assets/images/process/cv-0099/making-01.jpg",
     "thumb": "assets/images/process/cv-0099/making-01-thumb.jpg",
+    "tag": "Earlier stage",
     "cap": "An earlier stage, before the mushroom house.",
     "alt": "A forest clearing with a stream, red-capped mushrooms and two small blue figures"
    }
@@ -753,6 +850,7 @@
    {
     "src": "assets/images/process/cv-0099/reference-01.jpg",
     "thumb": "assets/images/process/cv-0099/reference-01-thumb.jpg",
+    "tag": "Found drawing",
     "cap": "A drawing credited to ninevsnine, found online.",
     "alt": "A pencil drawing of a small figure in a cap with a flower, holding a hand mirror"
    }
@@ -763,18 +861,21 @@
    {
     "src": "assets/images/process/cv-0109/making-01.jpg",
     "thumb": "assets/images/process/cv-0109/making-01-thumb.jpg",
+    "tag": "Blue drawing",
     "cap": "The drawing in blue, on the easel.",
     "alt": "A long panel drawn in blue with towers on stalks, standing on an easel"
    },
    {
     "src": "assets/images/process/cv-0109/making-02.jpg",
     "thumb": "assets/images/process/cv-0109/making-02-thumb.jpg",
+    "tag": "Drawing complete",
     "cap": "The blue drawing complete.",
     "alt": "The long panel of towers, platforms and flying cars drawn in blue"
    },
    {
     "src": "assets/images/process/cv-0109/making-03.jpg",
     "thumb": "assets/images/process/cv-0109/making-03-thumb.jpg",
+    "tag": "Sky painted",
     "cap": "A pink and violet sky behind the towers.",
     "alt": "The long panel with a pink and violet sky and the towers in white and blue"
    }
@@ -783,24 +884,28 @@
    {
     "src": "assets/images/process/cv-0109/reference-01.jpg",
     "thumb": "assets/images/process/cv-0109/reference-01-thumb.jpg",
+    "tag": "Skyline",
     "cap": "A skyline from The Jetsons, found online.",
     "alt": "Buildings on tall stalks against a blue sky, in a mid-century cartoon style"
    },
    {
     "src": "assets/images/process/cv-0109/reference-02.jpg",
     "thumb": "assets/images/process/cv-0109/reference-02-thumb.jpg",
+    "tag": "House",
     "cap": "A house from The Jetsons, found online.",
     "alt": "A terraced futuristic house on stilts above water"
    },
    {
     "src": "assets/images/process/cv-0109/reference-03.jpg",
     "thumb": "assets/images/process/cv-0109/reference-03-thumb.jpg",
+    "tag": "Concept drawing",
     "cap": "A concept drawing, found online.",
     "alt": "A sepia concept drawing of flying cars and towers"
    },
    {
     "src": "assets/images/process/cv-0109/reference-04.jpg",
     "thumb": "assets/images/process/cv-0109/reference-04-thumb.jpg",
+    "tag": "Shopping centre",
     "cap": "A shopping centre from The Jetsons, found online.",
     "alt": "Blue towers and a sign lettered Shopping Center and Parking"
    }
@@ -811,24 +916,28 @@
    {
     "src": "assets/images/process/cv-0114/making-01.jpg",
     "thumb": "assets/images/process/cv-0114/making-01-thumb.jpg",
+    "tag": "Pattern and face",
     "cap": "The pattern and the face laid in.",
     "alt": "A pale blue and white painting of a sleeping face inside rings and interlaced arcs"
    },
    {
     "src": "assets/images/process/cv-0114/making-02.jpg",
     "thumb": "assets/images/process/cv-0114/making-02-thumb.jpg",
+    "tag": "Blue ring",
     "cap": "The dark blue ring added.",
     "alt": "The face inside a strong dark blue ring, with dotted borders"
    },
    {
     "src": "assets/images/process/cv-0114/making-03.jpg",
     "thumb": "assets/images/process/cv-0114/making-03-thumb.jpg",
+    "tag": "Tears",
     "cap": "Tears on the face.",
     "alt": "The face with blue tears running from closed eyes, inside the dark blue ring"
    },
    {
     "src": "assets/images/process/cv-0114/making-04.jpg",
     "thumb": "assets/images/process/cv-0114/making-04-thumb.jpg",
+    "tag": "With the artist",
     "cap": "The artist with the painting.",
     "alt": "A man in a green shirt and patterned scarf standing in profile beside the painting on a wall"
    }
@@ -840,24 +949,28 @@
    {
     "src": "assets/images/process/cv-0115/making-01.jpg",
     "thumb": "assets/images/process/cv-0115/making-01-thumb.jpg",
+    "tag": "Both panels, early",
     "cap": "Both panels at an early stage.",
     "alt": "Two pale, lightly painted panels side by side on an orange cloth"
    },
    {
     "src": "assets/images/process/cv-0115/making-02.jpg",
     "thumb": "assets/images/process/cv-0115/making-02-thumb.jpg",
+    "tag": "Temple in white",
     "cap": "This panel with the temple still white.",
     "alt": "A white temple under a grey cloud and a dark blue sky"
    },
    {
     "src": "assets/images/process/cv-0115/making-03.jpg",
     "thumb": "assets/images/process/cv-0115/making-03-thumb.jpg",
+    "tag": "Temple in gold",
     "cap": "The temple in gold.",
     "alt": "A golden domed temple with columns before clouds, an obelisk and a large moon"
    },
    {
     "src": "assets/images/process/cv-0115/making-04.jpg",
     "thumb": "assets/images/process/cv-0115/making-04-thumb.jpg",
+    "tag": "Panels together",
     "cap": "The two panels together.",
     "alt": "The two panels side by side: a golden temple at left, towers, a swan and waterfalls at right"
    }
@@ -869,12 +982,14 @@
    {
     "src": "assets/images/process/cv-0116/making-01.jpg",
     "thumb": "assets/images/process/cv-0116/making-01-thumb.jpg",
+    "tag": "Early stage",
     "cap": "An early stage.",
     "alt": "Pale domes and towers under a grey cloud and a gold moon, lightly painted"
    },
    {
     "src": "assets/images/process/cv-0116/making-02.jpg",
     "thumb": "assets/images/process/cv-0116/making-02-thumb.jpg",
+    "tag": "Panels together",
     "cap": "The two panels together.",
     "alt": "The two panels side by side: a golden temple at left, towers, a swan and waterfalls at right"
    }
@@ -886,6 +1001,7 @@
    {
     "src": "assets/images/process/cv-0011/making-01.jpg",
     "thumb": "assets/images/process/cv-0011/making-01-thumb.jpg",
+    "tag": "Early stage",
     "cap": "An early stage.",
     "alt": "The portrait in profile with the green shirt painted and the background still pale"
    }
@@ -894,6 +1010,7 @@
    {
     "src": "assets/images/process/cv-0011/reference-01.jpg",
     "thumb": "assets/images/process/cv-0011/reference-01-thumb.jpg",
+    "tag": "Photograph",
     "cap": "The photograph the portrait follows.",
     "alt": "A man in a green shirt and patterned scarf standing in profile beside a blue and white painting"
    }
@@ -905,6 +1022,7 @@
    {
     "src": "assets/images/process/cv-0117/reference-01.jpg",
     "thumb": "assets/images/process/cv-0117/reference-01-thumb.jpg",
+    "tag": "Photograph",
     "cap": "The artist's eyes, photographed for the painting.",
     "alt": "A black and white photograph of a man's eyes and brow"
    }
@@ -915,12 +1033,14 @@
    {
     "src": "assets/images/process/cv-0119/making-01.jpg",
     "thumb": "assets/images/process/cv-0119/making-01-thumb.jpg",
+    "tag": "Grey beginning",
     "cap": "The beginning, in greys.",
     "alt": "A grey underpainting of the head and shoulders on a panel edged with green tape"
    },
    {
     "src": "assets/images/process/cv-0119/making-02.jpg",
     "thumb": "assets/images/process/cv-0119/making-02-thumb.jpg",
+    "tag": "Greys built up",
     "cap": "The greys built up.",
     "alt": "The grey portrait with more modelling in the face and chest"
    }
@@ -929,6 +1049,7 @@
    {
     "src": "assets/images/process/cv-0119/reference-01.jpg",
     "thumb": "assets/images/process/cv-0119/reference-01-thumb.jpg",
+    "tag": "Photograph, Berlin",
     "cap": "The photograph the portrait follows, Berlin.",
     "alt": "A black and white photograph of a shirtless man with a pendant, looking down to one side"
    }
@@ -940,12 +1061,14 @@
    {
     "src": "assets/images/process/cv-0142/reference-01.jpg",
     "thumb": "assets/images/process/cv-0142/reference-01-thumb.jpg",
+    "tag": "Generated study",
     "cap": "A study made with an image generator from the artist's prompt.",
     "alt": "A stone temple doorway glowing in a snowy wood under great roots, guarded by horned statues"
    },
    {
     "src": "assets/images/process/cv-0142/reference-02.jpg",
     "thumb": "assets/images/process/cv-0142/reference-02-thumb.jpg",
+    "tag": "Black and white",
     "cap": "The study in black and white.",
     "alt": "A black and white version of the temple doorway in the snow"
    }
@@ -956,6 +1079,7 @@
    {
     "src": "assets/images/process/cv-0147/making-01.jpg",
     "thumb": "assets/images/process/cv-0147/making-01-thumb.jpg",
+    "tag": "Earlier stage",
     "cap": "An earlier stage.",
     "alt": "A figure in blue standing in front of a row of lockers, lightly painted"
    }
@@ -968,6 +1092,7 @@
    {
     "src": "assets/images/process/cv-0155/reference-01.jpg",
     "thumb": "assets/images/process/cv-0155/reference-01-thumb.jpg",
+    "tag": "Line study",
     "cap": "A line study for the composition.",
     "alt": "A line drawing of a long-haired bearded man in an open vest leaning on a workbench"
    }
@@ -978,6 +1103,7 @@
    {
     "src": "assets/images/process/cv-0157/making-01.jpg",
     "thumb": "assets/images/process/cv-0157/making-01-thumb.jpg",
+    "tag": "Drawing on gold",
     "cap": "The drawing on its gold ground.",
     "alt": "A gold panel with dark foliage, a unicorn outlined in white and a pink disc at the corner"
    }
@@ -986,6 +1112,7 @@
    {
     "src": "assets/images/process/cv-0157/reference-01.jpg",
     "thumb": "assets/images/process/cv-0157/reference-01-thumb.jpg",
+    "tag": "Line reference",
     "cap": "A line drawing after the book's cover, found online.",
     "alt": "A line drawing of a unicorn standing among trees and vines"
    }
@@ -997,12 +1124,14 @@
    {
     "src": "assets/images/process/cv-0158/reference-01.jpg",
     "thumb": "assets/images/process/cv-0158/reference-01-thumb.jpg",
+    "tag": "Study image",
     "cap": "A study image of the two characters in their laboratory.",
     "alt": "Two puppet scientists in white coats behind steaming flasks, under a sign reading Muppet Labs"
    },
    {
     "src": "assets/images/process/cv-0158/reference-02.jpg",
     "thumb": "assets/images/process/cv-0158/reference-02-thumb.jpg",
+    "tag": "Line version",
     "cap": "The study in line.",
     "alt": "A line version of the two scientists and their flasks"
    }
@@ -1013,6 +1142,7 @@
    {
     "src": "assets/images/process/cv-0161/making-01.jpg",
     "thumb": "assets/images/process/cv-0161/making-01-thumb.jpg",
+    "tag": "Another stage",
     "cap": "Another stage.",
     "alt": "The painting with the wolf in red, the otter in pale blue shorts and the camel poster between them"
    }
@@ -1021,6 +1151,7 @@
    {
     "src": "assets/images/process/cv-0161/reference-01.jpg",
     "thumb": "assets/images/process/cv-0161/reference-01-thumb.jpg",
+    "tag": "Study image",
     "cap": "A study image for the composition.",
     "alt": "A wolf in a wrestling singlet and an otter in denim shorts outside a shop, with a camel in sunglasses on a poster between them"
    }
@@ -1031,12 +1162,14 @@
    {
     "src": "assets/images/process/cv-0163/making-01.jpg",
     "thumb": "assets/images/process/cv-0163/making-01-thumb.jpg",
+    "tag": "Underpainting",
     "cap": "The first underpainting.",
     "alt": "A pale underpainting of the two figures kissing"
    },
    {
     "src": "assets/images/process/cv-0163/making-02.jpg",
     "thumb": "assets/images/process/cv-0163/making-02-thumb.jpg",
+    "tag": "Blocked in",
     "cap": "The figures blocked in.",
     "alt": "The painting on a table with the two figures in flat colour against red and blue"
    }
@@ -1045,12 +1178,14 @@
    {
     "src": "assets/images/process/cv-0163/reference-01.jpg",
     "thumb": "assets/images/process/cv-0163/reference-01-thumb.jpg",
+    "tag": "Found illustration",
     "cap": "An illustration found online.",
     "alt": "A flat-colour illustration of two masked figures kissing, one in a dark cowl"
    },
    {
     "src": "assets/images/process/cv-0163/reference-02.jpg",
     "thumb": "assets/images/process/cv-0163/reference-02-thumb.jpg",
+    "tag": "Black and white",
     "cap": "The image in black and white, for the composition.",
     "alt": "A black and white version of the two masked figures kissing before tall buildings"
    }
@@ -1061,12 +1196,14 @@
    {
     "src": "assets/images/process/cv-0178/making-01.jpg",
     "thumb": "assets/images/process/cv-0178/making-01-thumb.jpg",
+    "tag": "Drawing",
     "cap": "The drawing on the panel.",
     "alt": "A line drawing of the enthroned figure under an arch on a tall white panel"
    },
    {
     "src": "assets/images/process/cv-0178/making-02.jpg",
     "thumb": "assets/images/process/cv-0178/making-02-thumb.jpg",
+    "tag": "Colour begun",
     "cap": "Colour begun, on the easel.",
     "alt": "The tall panel on an easel with a blue arch and the robed figure partly painted"
    }
@@ -1075,6 +1212,7 @@
    {
     "src": "assets/images/process/cv-0178/reference-01.jpg",
     "thumb": "assets/images/process/cv-0178/reference-01-thumb.jpg",
+    "tag": "Line study",
     "cap": "A line study for the card.",
     "alt": "An Art Nouveau tarot design in line of a bearded man enthroned in robes, lettered The High Priestess"
    }

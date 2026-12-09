@@ -6,7 +6,9 @@ Run from the top of the repository:   python3 tools/build_vault_data.py
 It reads
   index.html                 the cards of every work shown on the home page (title, label, status, images)
   tools/vault-codes.json     each shown work's catalogue codes: class, genre and theme only
-  tools/vault-process.json   the making and reference photos chosen for a work, with their captions
+  tools/vault-process.json   the pictures chosen for a work, each with a two- or three-word descriptor (tag), a caption
+                             and a description: its stages in the making (wip), its references (refs), and close
+                             views of the finished piece (detail)
 and writes
   assets/data/vault-works.js
 
@@ -67,7 +69,7 @@ for c in cards:
                       wip=bool(re.search(r'in progress', c['status'], re.I)), archive=c['archive'],
                       full=c['full'], thumb=c['thumb'], alt=c['alt'], w=c['w'], h=c['h'], fw=fw, fh=fh,
                       cls=code['class'], genre=code['genre'], subs=subs, arms=arms,
-                      process=p.get('wip', []), refs=p.get('refs', [])))
+                      process=p.get('wip', []), refs=p.get('refs', []), details=p.get('detail', [])))
 
 js = json.dumps(works, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 with open(path('assets', 'data', 'vault-works.js'), 'w', encoding='utf-8') as f:

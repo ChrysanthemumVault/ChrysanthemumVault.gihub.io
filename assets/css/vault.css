@@ -192,26 +192,61 @@ details.fwrap.arrow[open] summary::after{content:'  ↓'}
 .legend .w{background:var(--bg);border:1.5px solid #fff3cf;box-shadow:none}
 .legend .a{background:#b89a55;box-shadow:none;width:9px;height:9px}
 
-/* ───────── ONE WORK: the catalogue entry, charted as a solar system ───────── */
+/* ───────── ONE WORK: the catalogue entry, charted as a planetary system and shown as a hologram ───────── */
 .crumbs{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:14px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-dim);margin:4px 0 22px}
 .crumbs a{color:var(--gold-bright);text-decoration:none}
 .crumbs a:hover,.crumbs a:focus-visible{text-decoration:underline;text-underline-offset:4px;outline:none}
 .crumbs #star-crumb{color:var(--ivory)}
-#star-text .w-sub{margin-bottom:0}
-.system{position:relative;height:clamp(520px,56vw,700px);margin:14px 0 14px;border:1px solid var(--line-soft);background:radial-gradient(ellipse at 50% 55%,#10131a 0%,#07080b 78%);overflow:hidden}
-.system canvas,.system svg.leaders{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
-.system .lead{stroke:rgba(232,201,122,.72)}
-.system .lead,.system .tipdot,.system .tag{transition:opacity .45s}
-.system.unsettled .lead,.system.unsettled .tipdot,.system.unsettled .tag,.system .away,.body.away .tag{opacity:0}
-.body{all:unset;display:block;position:absolute;left:0;top:0;border-radius:50%;cursor:zoom-in;-webkit-tap-highlight-color:transparent}
-.body.away{pointer-events:none}
-.body:hover,.body:focus-visible{box-shadow:0 0 0 1px #fff3cf,0 0 22px rgba(255,243,207,.28)}
-.body:focus-visible{outline:2px solid #fff3cf;outline-offset:5px}
-.tag{position:absolute;white-space:nowrap;font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;text-transform:uppercase;line-height:1.15;text-shadow:0 0 5px #07080b,0 0 5px #07080b,0 0 2px #07080b}
-.tag .tn{display:block;font-size:16px;letter-spacing:.2em;color:var(--gold-bright);padding:0 3px 5px}
-.tag .ts{display:block;font-size:14px;letter-spacing:.2em;color:var(--ink-dim);padding:5px 3px 0}
-.body.main .tn{font-size:18px;color:var(--ivory)}
-.body:hover .tn,.body:focus-visible .tn{color:#fff3cf}
+/* the entry's number, title and label line share one strip, so the chart stands high on the screen */
+.crumbs{margin-bottom:12px}
+#star-text{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 20px;margin:0 0 2px}
+#star-text .w-id{margin:0;font-size:16px}
+#star-text .w-title{margin:0;font-size:clamp(26px,2.6vw,36px)}
+#star-text .w-sub{margin:0;flex:1 1 280px;font-size:19px}
+/* the chart and, joined to its foot, the strip that reads out a picture and the work's label */
+.sys{position:relative;margin:14px 0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#050608}
+.sys-view{position:relative;height:clamp(400px,min(42vw,calc(100vh - 400px)),600px);background:radial-gradient(ellipse at 50% 50%,#0e1118 0%,#050608 82%);overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:transform .34s cubic-bezier(.5,0,.2,1),opacity .3s ease}
+.sys-view.turning{cursor:grabbing}
+.sys-view.aim{cursor:zoom-in}
+.sys-view.going{transform:scale(1.7);opacity:0}
+.sys-view canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sys-tags{position:absolute;inset:0;pointer-events:none}
+.sys-tag{all:unset;box-sizing:border-box;position:absolute;left:0;top:0;pointer-events:auto;cursor:zoom-in;white-space:nowrap;padding:0 4px;font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;text-transform:uppercase;line-height:1.15;text-shadow:0 0 5px #050608,0 0 5px #050608,0 0 2px #050608;will-change:transform;-webkit-tap-highlight-color:transparent}
+.sys-tag .tn{display:block;font-size:15px;letter-spacing:.18em;color:var(--gold-bright);padding-bottom:5px;transition:color .2s}
+.sys-tag .ts{display:block;font-size:12.5px;letter-spacing:.16em;color:var(--ink-dim);padding-top:5px}
+.sys-tag.final .tn{font-size:17px;color:var(--ivory)}
+.sys-tag.on .tn,.sys-tag:hover .tn,.sys-tag:focus-visible .tn{color:#fff6d8;text-shadow:0 0 14px rgba(255,226,150,.75),0 0 4px #050608}
+.sys-tag.on .ts{color:var(--gold-bright)}
+.sys-tag:focus-visible{outline:1px solid var(--gold-bright);outline-offset:3px}
+.sys.dense .sys-tag:not(.final):not(.star) .ts{display:none}
+.sys.dense .sys-tag:not(.final) .tn{font-size:14px;letter-spacing:.14em}
+.sys-stamp{position:absolute;left:0;top:0;z-index:3;box-sizing:border-box;width:78px;height:98px;padding:3px;background:#050608;border:1px solid var(--gold);box-shadow:0 0 0 3px rgba(5,6,8,.85),0 0 18px rgba(232,201,122,.28);pointer-events:none;opacity:0;transition:opacity .18s}
+.sys-stamp.on{opacity:1}
+.sys-stamp img{display:block;width:100%;height:100%;object-fit:contain}
+.sys-corner{position:absolute;margin:0;font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;text-transform:uppercase;line-height:1.35;pointer-events:none;white-space:nowrap}
+.sys-corner.tl{left:22px;top:16px;font-size:17px;letter-spacing:.2em;color:var(--ivory)}
+.sys-corner.tl small{display:block;font-size:13px;letter-spacing:.2em;color:var(--ink-dim)}
+.sys-corner.tr{right:22px;top:18px;font-size:13px;letter-spacing:.2em;color:var(--ink-dim)}
+.sys-corner.br{right:22px;bottom:14px;font-size:13px;letter-spacing:.2em;color:var(--ink-dim)}
+.sys-reset{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:4;font-size:12.5px;padding:8px 14px;background:rgba(8,9,13,.85)}
+.sys-read{position:relative;z-index:2;display:grid;grid-template-columns:auto minmax(0,1.15fr) minmax(0,1.25fr) auto;gap:8px 26px;align-items:center;padding:14px 20px;border-top:1px solid var(--line);background:#0b0d11}
+.sys-shot{all:unset;box-sizing:border-box;display:block;cursor:zoom-in;width:86px;height:108px;padding:3px;border:1px solid var(--gold-dim);background:#050608}
+.sys-shot:hover,.sys-shot:focus-visible{border-color:#fff3cf}
+.sys-shot img{display:block;width:100%;height:100%;object-fit:contain}
+.sys-what{min-width:0}
+.sys-k{margin:0 0 5px;font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:15px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-bright)}
+.sys-d{margin:0;font-size:19px;line-height:1.3;color:var(--ivory)}
+.sys-s{margin:5px 0 0;font-size:16px;line-height:1.3;color:var(--ink-dim)}
+.sys-s:empty{display:none}
+.sys-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:9px 22px;margin:0;padding-left:26px;border-left:1px solid var(--line-soft)}
+.sys-stats div{min-width:0}
+.sys-stats dt{font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-dim)}
+.sys-stats dd{margin:0;font-size:16.5px;line-height:1.25;color:var(--ink)}
+.sys-act{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.sys-step{display:flex;align-items:center;gap:8px}
+.sys-step .btn{padding:8px 13px}
+.sys-pos{flex:1;min-width:6ch;text-align:center;font-size:16px;color:var(--ink-dim);white-space:nowrap}
+.sys-open{text-align:center;white-space:nowrap}
 #star-key{margin:0 0 20px}
 .entry-foot{margin:0 0 6px}
 .backlink{margin-left:auto;font-style:italic;color:var(--gold-bright);text-decoration:none;padding:10px 0}
@@ -247,6 +282,7 @@ dialog.zoom::backdrop{background:#050608}
 .zscroll img{margin:auto;display:block;max-width:100vw;max-height:100vh;cursor:zoom-in}
 .zscroll.full img{max-width:none;max-height:none;cursor:zoom-out}
 .zbar{position:fixed;top:14px;right:16px;display:flex;gap:10px;z-index:2}
+.zcap{position:fixed;left:18px;top:18px;right:250px;z-index:2;margin:0;font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:15px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-bright);text-shadow:0 0 6px #050608,0 0 6px #050608,0 0 2px #050608;pointer-events:none}
 .zbar .btn{background:rgba(8,9,13,.85)}
 
 /* ───────── THE GALLERY: the traditional way in ───────── */
@@ -285,16 +321,23 @@ footer{border-top:1px solid var(--line-soft);padding:26px clamp(16px,4vw,48px);c
   .armbar .armname{order:2;flex-basis:100%}
   .armbar .lede{order:3;flex-basis:100%;font-size:17px;line-height:1.35}
   .armbar .count{order:4}
-  /* the solar system stands still in rows, each name under its sphere */
-  .system .tipdot{display:none}
-  .system .tag{white-space:normal;text-align:center;width:116px}
-  .system .tag .tn{font-size:14px;letter-spacing:.12em;padding:0}
-  .system .tag .ts{font-size:13px;letter-spacing:.12em;padding:2px 0 0}
-  .body.main .tag{width:240px}
-  .body.moon .tag{width:116px}
-  .system.tight .body.moon .tag{width:84px}
-  .body.moon .tn{font-size:13px;letter-spacing:.06em}
-  .body.main .tn{font-size:15px}
+  #star-text{display:block;margin:0}
+  #star-text .w-id{margin:0 0 4px;font-size:14px}
+  #star-text .w-title{margin:0 0 6px;font-size:clamp(30px,3.4vw,44px)}
+  #star-text .w-sub{font-size:inherit}
+  /* the system stands still on a narrow screen, without names; the strip under it steps through the pictures */
+  .sys{border-radius:14px}
+  .sys-view{height:min(86vw,380px);cursor:default}
+  .sys-tags,.sys-stamp,.sys-corner.tr,.sys-corner.br{display:none}
+  .sys-corner.tl{left:14px;top:10px;font-size:15px}
+  .sys-corner.tl small{font-size:12px}
+  .sys-read{grid-template-columns:auto minmax(0,1fr);gap:14px 16px;padding:14px}
+  .sys-stats{grid-column:1/-1;order:4;grid-template-columns:repeat(2,minmax(0,1fr));padding:12px 0 0;border-left:0;border-top:1px solid var(--line-soft)}
+  .sys-act{grid-column:1/-1;order:3;flex-direction:row;flex-wrap:wrap;align-items:center}
+  .sys-step{flex:1 1 150px}
+  .sys-open{flex:1 1 150px}
+  .sys-d{font-size:18px}
+  .sys-k{font-size:14px;letter-spacing:.14em}
   .backlink{margin-left:0;width:100%}
 }
 @media(max-width:760px){
