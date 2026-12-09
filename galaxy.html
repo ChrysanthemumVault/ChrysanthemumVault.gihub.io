@@ -4,107 +4,12 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>The Galaxy · Chrysanthemum Vault</title>
-<meta name="description" content="The works of Karl S. Crismond as a chrysanthemum galaxy: each named petal is a theme, each star on its chart a work, and each work opens into a flower of its own."/>
-<link rel="canonical" href="https://chrysanthemumvault.com/galaxy.html"/>
-<link rel="icon" href="assets/images/favicon.png" type="image/png"/>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;1,400&family=Barlow+Semi+Condensed:wght@400;500&display=swap" rel="stylesheet"/>
-<link href="assets/css/vault.css" rel="stylesheet"/>
+<!-- The galaxy is now the home page. Links to an arm or a work made for this address still arrive at the same place. -->
+<link rel="canonical" href="https://chrysanthemumvault.com/"/>
+<meta name="robots" content="noindex"/>
+<script>location.replace('index.html'+(location.hash&&location.hash.charAt(1)==='/'?location.hash:''));</script>
+<noscript><meta http-equiv="refresh" content="0;url=index.html"/></noscript>
+<style>body{background:#0a0c0f;color:#ddc697;font:21px/1.5 Verdana,Arial,sans-serif;padding:40px}a{color:#e8c97a}</style>
 </head>
-<body>
-<header class="top">
-  <a class="brand" href="index.html">Chrysanthemum Vault</a>
-  <a class="nl" href="galaxy.html" aria-current="page">The Galaxy</a>
-  <a class="nl" href="gallery.html">The Gallery</a>
-  <a class="nl" href="early-works.html">Early Works</a>
-  <a class="nl" href="index.html#contact">Inquire</a>
-</header>
-
-<main>
-<!-- THE GALAXY: the bloom, with a label on twelve of its petals -->
-<section id="v-home" class="view">
-  <p class="eyebrow">The Vault</p>
-  <h1 tabindex="-1">The Chrysanthemum Galaxy</h1>
-  <p class="lede">Each petal that carries a name is an arm of the galaxy, and each arm is a theme. Choose a name to travel down it.</p>
-
-  <div class="stage unsettled" id="stage">
-    <canvas id="bloom" aria-hidden="true"></canvas>
-    <svg class="leaders" id="leaders" aria-hidden="true"></svg>
-    <div class="labels" id="labels"></div>
-    <button class="btn replay" id="replay" type="button">Replay the opening</button>
-  </div>
-  <div class="caption" id="caption" aria-live="polite">
-    <span><span class="cn" id="cap-name">Choose an arm</span><span class="cc" id="cap-count">Touch a star on the flower, or use the list below.</span></span>
-    <button class="btn solid" id="cap-enter" type="button" hidden>Enter</button>
-  </div>
-
-  <p class="hint">Every star on an arm's chart is a work by Karl S. Crismond, and every star opens into a flower of its own. To see the same works hung plainly, take <a href="gallery.html">the gallery</a>.</p>
-  <p class="eyebrow" style="margin-top:26px">The arms</p>
-  <ul class="arms" id="armlist"></ul>
-  <p class="eyebrow">Beyond the galaxy</p>
-  <div class="sat">
-    <a href="gallery.html"><span class="t">The Gallery</span><span class="c">The same works, plainly hung</span></a>
-    <a href="early-works.html"><span class="t">Early Works</span><span class="c">2007 to 2015</span></a>
-    <a href="eighteen-plus.html"><span class="t">18+ Room</span><span class="c">Adults only</span></a>
-  </div>
-</section>
-
-<!-- ONE ARM: a chart in galactic coordinates, each work a star on a stalk above or below the disc -->
-<section id="v-arm" hidden>
-  <a class="back" href="#/">← The Galaxy</a>
-  <p class="eyebrow code" id="arm-num"></p>
-  <h1 id="arm-name" tabindex="-1"></h1>
-  <p class="lede" id="arm-lede"></p>
-  <details class="fwrap arrow" id="arm-fwrap"><summary>Filter</summary><div class="filters" id="arm-filters"></div></details>
-  <p class="count" id="arm-count" aria-live="polite"></p>
-  <div class="field chart" id="armfield"></div>
-  <div class="caption armcap" id="arm-cap" aria-live="polite" hidden>
-    <span><span class="cn" id="arm-cap-name">Choose a star</span><span class="cc" id="arm-cap-id">Touch a star, or step along the arm with Next.</span></span>
-    <a class="btn solid" id="arm-cap-open" hidden>Open</a>
-  </div>
-  <div class="walk">
-    <button class="btn" id="walk-prev" type="button" aria-label="Previous star">← Prev</button>
-    <span class="pos" id="walk-pos" aria-live="polite"></span>
-    <button class="btn" id="walk-next" type="button" aria-label="Next star">Next →</button>
-    <a class="btn" id="arm-gallery" href="gallery.html">See this arm in the gallery</a>
-    <button class="btn" id="arm-reset" type="button" hidden>Reset the view</button>
-  </div>
-  <p class="legend"><span><i class="f"></i>Finished: above the plane</span><span><i class="w"></i>In progress: below the plane</span><span><i class="a"></i>Archive: not for sale, given, sold or lost</span></p>
-  <ul class="armlist" id="arm-list" hidden></ul>
-</section>
-
-<!-- ONE WORK: the catalogue entry. The star's own flower turns at the centre; the pictures behind the work stand round it -->
-<section id="v-star" hidden>
-  <a class="back" id="star-back" href="#/">← The galaxy</a>
-  <div class="entry unsettled" id="star-stage">
-    <canvas aria-hidden="true"></canvas>
-    <svg class="leaders" aria-hidden="true"></svg>
-    <div class="e-left">
-      <div id="star-text">
-        <p class="w-id" id="star-id"></p>
-        <h1 class="w-title" id="star-title" tabindex="-1"></h1>
-        <p class="w-sub" id="star-sub"></p>
-        <p class="hint" id="star-hint"></p>
-        <div class="row">
-          <a class="btn" id="star-prev">← Previous star</a>
-          <a class="btn" id="star-next">Next star →</a>
-          <a class="btn" id="star-gallery" href="gallery.html">See it in the gallery</a>
-        </div>
-      </div>
-      <div class="frames" id="star-left"></div>
-    </div>
-    <div class="e-right"><div class="frames" id="star-right"></div></div>
-  </div>
-  <div id="star-body"></div>
-</section>
-</main>
-
-<footer>© Karl S. Crismond · Chrysanthemum Vault · <a href="index.html">Home</a></footer>
-
-<script src="assets/data/vault-works.js"></script>
-<script src="assets/js/chrysanthemum-bloom.js"></script>
-<script src="assets/js/vault.js"></script>
-<script src="assets/js/vault-galaxy.js"></script>
-</body>
+<body><p>The galaxy is now the first page of <a href="index.html">Chrysanthemum Vault</a>.</p></body>
 </html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Chrysanthemum Vault — Fine Art, Marquetry, Curiosities & Commissions</title>
+<title>Chrysanthemum Vault</title>
 <meta name="description" content="Chrysanthemum Vault is a private gallery of fine art, marquetry, curiosities, jewelry, and archival works, with bespoke commissions undertaken by appointment. Est 2025."/>
 <link rel="canonical" href="https://chrysanthemumvault.com/"/>
 <meta name="theme-color" content="#0a0c0f"/>
@@ -17,6 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;1,400&family=Barlow+Semi+Condensed:wght@400;500&display=swap" rel="stylesheet"/>
+<link href="assets/css/vault.css" rel="stylesheet"/>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"Chrysanthemum Vault","url":"https://chrysanthemumvault.com/","email":"contact@chrysanthemumvault.com","foundingDate":"2025","description":"A private gallery of fine art, marquetry, curiosities, jewelry, and archival works, with bespoke commissions undertaken by appointment."}
 </script>
@@ -53,7 +54,7 @@ html,body{
   display:flex;align-items:center;justify-content:center;flex-shrink:0;
 }
 .logo-circle img{width:100%;height:100%;display:block}
-.logo-wordmark .top{
+.logo-wordmark .wm{
   display:block;font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:11.5px;
   letter-spacing:0.18em;color:var(--gold-bright);font-weight:400;line-height:1.3;
 }
@@ -112,173 +113,37 @@ html,body{
 }
 .mobile-menu a:hover{color:var(--gold-bright);background:rgba(201,161,51,0.05)}
 
-/* ════ PAGE ════ */
-.page{padding-top:78px;min-height:100vh;display:flex;flex-direction:column}
-
-/* Outer border frame */
-.outer-frame{
-  position:relative;
-  margin:13px 18px 18px;
-  border:1px solid rgba(201,161,51,0.32);
-  flex:1;display:flex;flex-direction:column;overflow:hidden;
-  min-height:calc(100vh - 78px - 31px);
-}
-/* corner ornaments */
-.outer-frame::before,.outer-frame::after,
-.fc::before,.fc::after{
-  content:'';position:absolute;width:20px;height:20px;
-  border-color:var(--gold);border-style:solid;z-index:20;
-}
-.outer-frame::before{top:-1px;left:-1px;border-width:2px 0 0 2px}
-.outer-frame::after {top:-1px;right:-1px;border-width:2px 2px 0 0}
-.fc::before{bottom:-1px;left:-1px;border-width:0 0 2px 2px}
-.fc::after {bottom:-1px;right:-1px;border-width:0 2px 2px 0}
-.fc{position:absolute;inset:0;pointer-events:none;z-index:20}
-
-/* ════ BACKGROUND CANVAS ════ */
-#bg-canvas{
-  position:absolute;inset:0;width:100%;height:100%;
-  pointer-events:none;z-index:0;
-}
-
-/* Faint arc lines bottom-left */
-.geo-arc{
-  position:absolute;bottom:0;left:0;
-  width:200px;height:260px;
-  pointer-events:none;z-index:1;opacity:0.15;
-}
-
-/* ════ HERO ════ */
-.hero{
-  position:relative;z-index:2;
-  flex:1;display:flex;flex-direction:column;align-items:center;
-}
-
-/* Flower: the bloom animation is drawn on a canvas that fills this stage */
-.flower-wrap{
-  position:relative;
-  width:100%;flex:1;
-  display:flex;justify-content:center;align-items:flex-end;
-  padding-top:28px;
-  min-height:calc(44vh + 28px);   /* the height the still image used to hold open */
-}
-.bloom{
-  position:absolute;inset:0;
-  width:100%;height:100%;
-  display:block;
-}
-.bloom-replay{
-  position:absolute;right:16px;bottom:12px;z-index:4;
-  min-height:40px;padding:0 14px;
-  font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:9px;letter-spacing:0.24em;
-  color:var(--gold);background:none;
-  border:1px solid rgba(201,161,51,0.35);
-  cursor:pointer;
-  opacity:0;visibility:hidden;
-  transition:opacity .8s,visibility .8s,color .25s,border-color .25s;
-}
-.bloom-replay.show{opacity:0.8;visibility:visible}
-.bloom-replay:hover,.bloom-replay:focus-visible{opacity:1;color:var(--gold-bright);border-color:rgba(201,161,51,0.75);outline:none}
-.flower-svg{
-  display:block;
-  width:min(680px,82vw);
-  max-height:44vh;
-  object-fit:contain;
-  animation:float 7s ease-in-out infinite;
-  filter:drop-shadow(0 0 50px rgba(201,161,51,0.22));
-}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
-
-/* ════ HORIZON ════ */
-.horizon{position:relative;z-index:3;width:100%}
-.h-line{
-  width:100%;height:1px;
-  background:linear-gradient(90deg,
-    transparent 0%,rgba(201,161,51,0.25) 12%,
-    rgba(232,201,122,0.85) 38%,#fff8d8 50%,
-    rgba(232,201,122,0.85) 62%,rgba(201,161,51,0.25) 88%,transparent 100%);
-  box-shadow:
-    0 0 6px 2px rgba(255,235,160,0.65),
-    0 0 24px 6px rgba(201,161,51,0.45),
-    0 0 70px 20px rgba(201,161,51,0.18);
-}
-.h-burst{
-  position:absolute;left:50%;top:0;
-  transform:translate(-50%,-50%);
-  width:5px;height:5px;background:#fff8c8;
-  clip-path:polygon(50% 0%,54% 46%,100% 50%,54% 54%,50% 100%,46% 54%,0% 50%,46% 46%);
-  box-shadow:0 0 10px 5px rgba(255,235,150,0.8),0 0 30px 14px rgba(201,161,51,0.6);
-}
-
-/* ════ TITLE ════ */
-.title{
-  position:relative;z-index:3;
-  font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-weight:400;
-  font-size:clamp(18px,3.2vw,42px);
-  letter-spacing:0.42em;color:#d4aa50;
-  text-align:center;padding:24px 20px 5px;
-  text-shadow:0 0 35px rgba(201,161,51,0.3);
-}
-.title-dot{
-  display:block;text-align:center;z-index:3;position:relative;
-  font-size:10px;color:var(--gold-dim);margin-bottom:6px;
-}
-
-/* ════ CATEGORIES ════ */
-.cats{
-  position:relative;z-index:3;width:100%;
-  display:grid;grid-template-columns:repeat(6,1fr);
-  border-top:1px solid rgba(201,161,51,0.28);
-}
+/* ════ CATEGORIES ════ the six rooms, small, across the banner */
+.cats{display:flex;align-items:stretch;gap:2px}
 .cat{
-  display:flex;flex-direction:column;align-items:center;
-  border-right:1px solid rgba(201,161,51,0.28);
-  text-decoration:none;cursor:pointer;
-  transition:background .3s;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  min-width:88px;padding:8px 8px 7px;
+  text-decoration:none;cursor:pointer;transition:background .3s;
 }
-.cat:last-child{border-right:none}
-.cat:hover{background:rgba(201,161,51,0.05)}
-
-/* connector line from border up to sparkle */
-.c-line{
-  width:1px;height:46px;
-  background:linear-gradient(180deg,transparent,rgba(201,161,51,0.45));
-}
-/* 4-pointed sparkle */
-.c-star{
-  width:10px;height:10px;margin-bottom:8px;flex-shrink:0;
-  fill:var(--gold-bright);
-}
-/* icon box */
+.cat:hover,.cat:focus-visible{background:rgba(201,161,51,0.07);outline:none}
 .c-box{
-  position:relative;width:84px;height:84px;
+  position:relative;width:38px;height:38px;
   border:1px solid rgba(201,161,51,0.38);
   display:flex;align-items:center;justify-content:center;
-  margin-bottom:13px;transition:border-color .3s,box-shadow .3s;
+  transition:border-color .3s,box-shadow .3s;
 }
 .c-box::before,.c-box::after{
-  content:'';position:absolute;width:11px;height:11px;
+  content:'';position:absolute;width:7px;height:7px;
   border-color:var(--gold);border-style:solid;
 }
 .c-box::before{top:-1px;left:-1px;border-width:2px 0 0 2px}
 .c-box::after{bottom:-1px;right:-1px;border-width:0 2px 2px 0}
-.cat:hover .c-box{border-color:rgba(201,161,51,0.75);box-shadow:0 0 18px rgba(201,161,51,0.18)}
-/* circle inside box */
-.c-ring{
-  position:absolute;width:58px;height:58px;border-radius:50%;
-  border:1px solid rgba(201,161,51,0.32);transition:border-color .3s;
-}
-.cat:hover .c-ring{border-color:rgba(201,161,51,0.6)}
+.cat:hover .c-box,.cat:focus-visible .c-box{border-color:rgba(201,161,51,0.75);box-shadow:0 0 14px rgba(201,161,51,0.18)}
 .c-icon{
-  width:33px;height:33px;stroke:var(--gold);fill:none;stroke-width:1.1;
+  width:23px;height:23px;stroke:var(--gold);fill:none;stroke-width:1.3;
   position:relative;z-index:1;transition:stroke .3s;
 }
-.cat:hover .c-icon{stroke:var(--gold-bright)}
+.cat:hover .c-icon,.cat:focus-visible .c-icon{stroke:var(--gold-bright)}
 .c-label{
-  font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:8.5px;letter-spacing:0.32em;
-  color:var(--gold);transition:color .3s;padding-bottom:24px;
+  font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:12px;letter-spacing:0.16em;line-height:1;
+  color:var(--gold);transition:color .3s;white-space:nowrap;
 }
-.cat:hover .c-label{color:var(--gold-bright)}
+.cat:hover .c-label,.cat:focus-visible .c-label{color:var(--gold-bright)}
 
 /* ════ MODAL ════ */
 .modal-bg{
@@ -435,31 +300,169 @@ html,body{
   *{transition-duration:.001ms!important}
 }
 
-@media(max-width:860px){
+/* ════ THE GALAXY ON THE HOME PAGE ════
+   assets/css/vault.css draws the galaxy. What follows fits it to this page: the banner stays
+   at the top of the window, the page itself scrolls, and the older sections keep their sizes. */
+html,body{height:auto;min-height:100%}
+html{overflow-x:visible}
+body{overflow:visible;overflow-x:clip;font-size:16px;line-height:normal;background:var(--bg)}
+.navbar{position:sticky;gap:18px}
+.nav-links a,.nav-inquire{white-space:nowrap}
+.nav-links li+li::before{margin:0 14px}
+a.logo-group{text-decoration:none}
+.eyebrow{text-transform:none;margin:0}
+.site-footer{color:var(--gold);font-size:16px;text-align:start}
+.mobile-menu{position:absolute;top:100%}
+main.gx,dialog.zoom{--gold-dim:#94783a;--ink-dim:#a8966a}
+main.gx{font-size:21px;line-height:1.5;color:var(--ink);padding-top:clamp(14px,2vw,24px);padding-bottom:56px}
+main.gx p{margin:0 0 8px}
+main.gx .hint{margin:0 0 18px}
+main.gx .count{margin:14px 0 18px}
+main.gx .eyebrow{display:block;font-size:14px;letter-spacing:.26em;color:var(--gold-dim);margin:0 0 8px}
+main.gx h1{margin:0 0 10px}
+main.gx ul.arms{margin:0 0 34px}
+main.gx figure{margin:0}
+/* the galaxy is the first thing seen: its heading is one short band, and the flower has the rest of the window */
+.gx-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 26px;margin:0 0 4px}
+.gx-head h1{font-size:clamp(22px,2.4vw,30px);margin:0}
+.gx-head .lede{flex:1 1 420px;max-width:none;margin:0;font-size:19px;color:var(--ink-dim)}
+#v-home .stage{height:clamp(440px,calc(100vh - 236px),860px)}
+#below[hidden]{display:none}
+
+@media(max-width:1679px){
   .nav-links{display:none}
   .nav-toggle{display:flex}
-  .navbar{padding:0 16px}
+}
+@media(max-width:1020px){
+  /* the icons take a row of their own under the mark */
+  .navbar{flex-wrap:wrap;height:auto;padding:0 16px;gap:0 14px}
+  .logo-group{height:66px}
+  .nav-right{margin-left:auto}
+  .cats{order:5;flex:0 0 100%;justify-content:space-between;border-top:1px solid rgba(201,161,51,0.2);gap:0}
+  .cat{flex:1 1 0;min-width:0;padding:7px 2px 7px}
+  #v-home .stage{height:clamp(420px,calc(100vh - 330px),760px)}
+}
+@media(max-width:900px){
+  #v-home .stage{height:min(56vh,94vw)}
 }
 @media(max-width:700px){
-  .cats{grid-template-columns:repeat(3,1fr)}
-  .cat:nth-child(3){border-right:none}
-  .cat:nth-child(n+4){border-top:1px solid rgba(201,161,51,0.28)}
+  .navbar{position:relative}
+  .c-box{width:32px;height:32px}
+  .c-icon{width:19px;height:19px}
+  .c-label{font-size:10px;letter-spacing:.02em}
+  .logo-group{height:60px}
+  .nav-inquire{padding:9px 14px}
+  .gx-head .lede{flex-basis:100%}
 }
 </style>
 </head>
 <body>
 
-<!-- ══ NAV ══ -->
-<nav class="navbar" aria-label="Primary">
-  <div class="logo-group">
+<!-- ══ BANNER ══ the mark, the six rooms of the catalogue as small icons, and the way to write -->
+<header class="navbar">
+  <a class="logo-group" href="#/" aria-label="Chrysanthemum Vault: the galaxy">
     <div class="logo-circle">
       <img src="assets/images/logo-mark.png" alt="" width="48" height="48" />
     </div>
     <div class="logo-wordmark">
-      <span class="top">CHRYSANTHEMUM<br>VAULT.COM</span>
+      <span class="wm">CHRYSANTHEMUM<br>VAULT.COM</span>
       <span class="est">EST 2025</span>
     </div>
-  </div>
+  </a>
+
+  <nav class="cats" aria-label="The catalogue">
+
+        <a class="cat" href="#gallery" data-gallery="all">
+          <div class="c-box">
+            <svg class="c-icon" viewBox="0 0 34 34" aria-hidden="true">
+              <rect x="6" y="4" width="22" height="16" rx="0.5"/>
+              <line x1="3"  y1="4"  x2="0.5" y2="22" stroke-width="1.1"/>
+              <line x1="31" y1="4"  x2="33.5" y2="22" stroke-width="1.1"/>
+              <line x1="17" y1="20" x2="17" y2="30" stroke-width="1.1"/>
+              <line x1="12" y1="30" x2="22" y2="30" stroke-width="1.1"/>
+            </svg>
+          </div>
+          <span class="c-label">PAINTINGS</span>
+        </a>
+
+        <a class="cat" href="#marquetry" data-modal="marquetry">
+          <div class="c-box">
+            <svg class="c-icon" viewBox="0 0 34 34" aria-hidden="true">
+              <rect x="4"  y="4"  width="11" height="11" rx="0.5"/>
+              <rect x="19" y="4"  width="11" height="11" rx="0.5"/>
+              <rect x="4"  y="19" width="11" height="11" rx="0.5"/>
+              <rect x="19" y="19" width="11" height="11" rx="0.5"/>
+              <line x1="7"  y1="9"  x2="12" y2="9"  stroke-width="0.85"/>
+              <line x1="22" y1="24" x2="27" y2="24" stroke-width="0.85"/>
+              <line x1="9"  y1="7"  x2="9"  y2="12" stroke-width="0.85"/>
+              <line x1="24" y1="22" x2="24" y2="27" stroke-width="0.85"/>
+            </svg>
+          </div>
+          <span class="c-label">MARQUETRY</span>
+        </a>
+
+        <a class="cat" href="#curiosities" data-modal="curiosities">
+          <div class="c-box">
+            <svg class="c-icon" viewBox="0 0 34 34" aria-hidden="true">
+              <circle cx="17" cy="14" r="10"/>
+              <ellipse cx="17" cy="14" rx="5" ry="10"/>
+              <line x1="7"  y1="14" x2="27" y2="14" stroke-width="0.9"/>
+              <line x1="8.5" y1="9"  x2="25.5" y2="9"  stroke-width="0.7"/>
+              <line x1="8.5" y1="19" x2="25.5" y2="19" stroke-width="0.7"/>
+              <line x1="17" y1="24" x2="17" y2="29" stroke-width="1.1"/>
+              <path d="M13 29 Q17 31.5 21 29" stroke-width="1.1"/>
+            </svg>
+          </div>
+          <span class="c-label">CURIOSITIES</span>
+        </a>
+
+        <a class="cat" href="#jewelry-gallery" data-jewel="designs">
+          <div class="c-box">
+            <svg class="c-icon" viewBox="0 0 34 34" aria-hidden="true">
+              <circle cx="17" cy="22" r="8"/>
+              <line x1="17" y1="14" x2="17" y2="30" stroke-width="0.85"/>
+              <line x1="9"  y1="22" x2="25" y2="22" stroke-width="0.85"/>
+              <line x1="11.3" y1="16.3" x2="22.7" y2="27.7" stroke-width="0.75"/>
+              <line x1="22.7" y1="16.3" x2="11.3" y2="27.7" stroke-width="0.75"/>
+              <path d="M14 14 Q17 7.5 20 14" stroke-width="1.1"/>
+              <line x1="17" y1="7.5" x2="17" y2="5" stroke-width="1.1"/>
+            </svg>
+          </div>
+          <span class="c-label">JEWELRY</span>
+        </a>
+
+        <a class="cat" href="#gallery" data-gallery="archive">
+          <div class="c-box">
+            <svg class="c-icon" viewBox="0 0 34 34" aria-hidden="true">
+              <rect x="5" y="4" width="18" height="26" rx="0.5"/>
+              <rect x="7" y="4" width="14" height="26" rx="0.5" stroke-width="0.7" opacity="0.55"/>
+              <line x1="9"  y1="11" x2="19" y2="11" stroke-width="1"/>
+              <line x1="9"  y1="15" x2="19" y2="15" stroke-width="1"/>
+              <line x1="9"  y1="19" x2="15" y2="19" stroke-width="1"/>
+              <rect x="23" y="6" width="4" height="22" rx="0.5" stroke-width="0.9" opacity="0.55"/>
+            </svg>
+          </div>
+          <span class="c-label">ARCHIVE</span>
+        </a>
+
+        <a class="cat" href="#commissions" data-modal="commissions">
+          <div class="c-box">
+            <svg class="c-icon" viewBox="0 0 34 34" aria-hidden="true">
+              <circle cx="17" cy="17" r="12"/>
+              <line x1="17" y1="5"  x2="17" y2="9"  stroke-width="1.1"/>
+              <line x1="17" y1="25" x2="17" y2="29" stroke-width="1.1"/>
+              <line x1="5"  y1="17" x2="9"  y2="17" stroke-width="1.1"/>
+              <line x1="25" y1="17" x2="29" y2="17" stroke-width="1.1"/>
+              <!-- compass arrow pointing up -->
+              <path d="M17 17 L19.5 8 L17 13Z" fill="rgba(201,161,51,0.38)" stroke-width="0.9"/>
+              <path d="M17 17 L14.5 26 L17 21Z" fill="rgba(201,161,51,0.15)" stroke-width="0.9"/>
+              <circle cx="17" cy="17" r="2.2" fill="rgba(201,161,51,0.5)"/>
+            </svg>
+          </div>
+          <span class="c-label">COMMISSIONS</span>
+        </a>
+
+      </nav>
 
   <ul class="nav-links">
     <li><a href="#vision" data-modal="vision">THE VISION</a></li>
@@ -474,166 +477,103 @@ html,body{
       <span></span><span></span><span></span>
     </button>
   </div>
-</nav>
 
-<div class="mobile-menu" id="mobile-menu">
-  <a href="#vision" data-modal="vision">THE VISION</a>
-  <a href="#alchemy" data-modal="alchemy">THE ALCHEMY</a>
-  <a href="#collection" data-modal="collection">THE COLLECTION</a>
-  <a href="#atelier" data-modal="atelier">THE ATELIER</a>
-</div>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#vision" data-modal="vision">THE VISION</a>
+    <a href="#alchemy" data-modal="alchemy">THE ALCHEMY</a>
+    <a href="#collection" data-modal="collection">THE COLLECTION</a>
+    <a href="#atelier" data-modal="atelier">THE ATELIER</a>
+    <a href="gallery.html">THE GALLERY</a>
+    <a href="early-works.html">EARLY WORKS</a>
+  </div>
+</header>
 
-<!-- ══ PAGE ══ -->
-<main class="page">
-<div class="outer-frame">
-  <div class="fc"></div>
-  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+<!-- ══ THE GALAXY ══ the bloom and its opening, the arms, and each work's entry -->
+<main class="gx">
+<!-- THE GALAXY: the bloom, with a label on twelve of its petals -->
+<section id="v-home" class="view">
+  <div class="gx-head">
+    <h1 tabindex="-1">The Chrysanthemum Galaxy</h1>
+    <p class="lede">The works of Karl S. Crismond. Each named petal is an arm of the galaxy, and each arm is a theme. Choose a name to travel down it.</p>
+  </div>
 
-  <!-- Faint geometry bottom-left -->
-  <svg class="geo-arc" viewBox="0 0 200 260" fill="none" aria-hidden="true">
-    <path d="M0 260 Q70 190 180 110" stroke="#c9a133" stroke-width="0.7"/>
-    <path d="M0 235 Q60 180 160 115" stroke="#c9a133" stroke-width="0.45"/>
-    <path d="M0 210 Q55 170 140 120" stroke="#c9a133" stroke-width="0.3"/>
-  </svg>
+  <div class="stage unsettled" id="stage" data-opening="play">
+    <canvas id="bloom" aria-hidden="true"></canvas>
+    <svg class="leaders" id="leaders" aria-hidden="true"></svg>
+    <div class="labels" id="labels"></div>
+    <button class="btn replay" id="replay" type="button">Replay the opening</button>
+  </div>
+  <div class="caption" id="caption" aria-live="polite">
+    <span><span class="cn" id="cap-name">Choose an arm</span><span class="cc" id="cap-count">Touch a star on the flower, or use the list below.</span></span>
+    <button class="btn solid" id="cap-enter" type="button" hidden>Enter</button>
+  </div>
 
-  <div class="hero">
+  <p class="hint">Every star on an arm's chart is a work by Karl S. Crismond, and every star opens into a flower of its own. To see the same works hung plainly, take <a href="gallery.html">the gallery</a>.</p>
+  <p class="eyebrow" style="margin-top:26px">The arms</p>
+  <ul class="arms" id="armlist"></ul>
+  <p class="eyebrow">Beyond the galaxy</p>
+  <div class="sat">
+    <a href="gallery.html"><span class="t">The Gallery</span><span class="c">The same works, plainly hung</span></a>
+    <a href="early-works.html"><span class="t">Early Works</span><span class="c">2007 to 2015</span></a>
+    <a href="eighteen-plus.html"><span class="t">18+ Room</span><span class="c">Adults only</span></a>
+  </div>
+</section>
 
-    <!-- ── FLOWER + ELLIPSES ── -->
-    <div class="flower-wrap">
-      <canvas class="bloom" id="bloom" role="img" aria-label="A point of light opens into a gold chrysanthemum, which settles into a slowly turning spiral galaxy"></canvas>
-      <button class="bloom-replay" id="bloom-replay" type="button">REPLAY</button>
-      <noscript><img class="flower-svg" src="assets/images/hero-flower.png" alt="A radiant gold chrysanthemum rising over a glowing horizon" width="1100" height="1100" /></noscript>
+<!-- ONE ARM: a chart in galactic coordinates, each work a star on a stalk above or below the disc -->
+<section id="v-arm" hidden>
+  <a class="back" href="#/">← The Galaxy</a>
+  <p class="eyebrow code" id="arm-num"></p>
+  <h1 id="arm-name" tabindex="-1"></h1>
+  <p class="lede" id="arm-lede"></p>
+  <details class="fwrap arrow" id="arm-fwrap"><summary>Filter</summary><div class="filters" id="arm-filters"></div></details>
+  <p class="count" id="arm-count" aria-live="polite"></p>
+  <div class="field chart" id="armfield"></div>
+  <div class="caption armcap" id="arm-cap" aria-live="polite" hidden>
+    <span><span class="cn" id="arm-cap-name">Choose a star</span><span class="cc" id="arm-cap-id">Touch a star, or step along the arm with Next.</span></span>
+    <a class="btn solid" id="arm-cap-open" hidden>Open</a>
+  </div>
+  <div class="walk">
+    <button class="btn" id="walk-prev" type="button" aria-label="Previous star">← Prev</button>
+    <span class="pos" id="walk-pos" aria-live="polite"></span>
+    <button class="btn" id="walk-next" type="button" aria-label="Next star">Next →</button>
+    <a class="btn" id="arm-gallery" href="gallery.html">See this arm in the gallery</a>
+    <button class="btn" id="arm-reset" type="button" hidden>Reset the view</button>
+  </div>
+  <p class="legend"><span><i class="f"></i>Finished: above the plane</span><span><i class="w"></i>In progress: below the plane</span><span><i class="a"></i>Archive: not for sale, given, sold or lost</span></p>
+  <ul class="armlist" id="arm-list" hidden></ul>
+</section>
+
+<!-- ONE WORK: the catalogue entry. The star's own flower turns at the centre; the pictures behind the work stand round it -->
+<section id="v-star" hidden>
+  <a class="back" id="star-back" href="#/">← The galaxy</a>
+  <div class="entry unsettled" id="star-stage">
+    <canvas aria-hidden="true"></canvas>
+    <svg class="leaders" aria-hidden="true"></svg>
+    <div class="e-left">
+      <div id="star-text">
+        <p class="w-id" id="star-id"></p>
+        <h1 class="w-title" id="star-title" tabindex="-1"></h1>
+        <p class="w-sub" id="star-sub"></p>
+        <p class="hint" id="star-hint"></p>
+        <div class="row">
+          <a class="btn" id="star-prev">← Previous star</a>
+          <a class="btn" id="star-next">Next star →</a>
+          <a class="btn" id="star-gallery" href="gallery.html">See it in the gallery</a>
+        </div>
+      </div>
+      <div class="frames" id="star-left"></div>
     </div>
-
-    <!-- ── HORIZON ── -->
-    <div class="horizon">
-      <div class="h-burst"></div>
-      <div class="h-line"></div>
-    </div>
-
-    <!-- ── TITLE ── -->
-    <h1 class="title">CHRYSANTHEMUM VAULT</h1>
-    <span class="title-dot">✦</span>
-
-    <!-- ── CATEGORY STRIP ── -->
-    <div class="cats">
-
-      <a class="cat" href="#gallery" data-gallery="all">
-        <div class="c-line"></div>
-        <svg class="c-star" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0L5.7 4.3L10 5L5.7 5.7L5 10L4.3 5.7L0 5L4.3 4.3Z"/></svg>
-        <div class="c-box">
-          <div class="c-ring"></div>
-          <svg class="c-icon" viewBox="0 0 34 34" aria-hidden="true">
-            <rect x="6" y="4" width="22" height="16" rx="0.5"/>
-            <line x1="3"  y1="4"  x2="0.5" y2="22" stroke-width="1.1"/>
-            <line x1="31" y1="4"  x2="33.5" y2="22" stroke-width="1.1"/>
-            <line x1="17" y1="20" x2="17" y2="30" stroke-width="1.1"/>
-            <line x1="12" y1="30" x2="22" y2="30" stroke-width="1.1"/>
-          </svg>
-        </div>
-        <span class="c-label">PAINTINGS</span>
-      </a>
-
-      <a class="cat" href="#marquetry" data-modal="marquetry">
-        <div class="c-line"></div>
-        <svg class="c-star" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0L5.7 4.3L10 5L5.7 5.7L5 10L4.3 5.7L0 5L4.3 4.3Z"/></svg>
-        <div class="c-box">
-          <div class="c-ring"></div>
-          <svg class="c-icon" viewBox="0 0 34 34" aria-hidden="true">
-            <rect x="4"  y="4"  width="11" height="11" rx="0.5"/>
-            <rect x="19" y="4"  width="11" height="11" rx="0.5"/>
-            <rect x="4"  y="19" width="11" height="11" rx="0.5"/>
-            <rect x="19" y="19" width="11" height="11" rx="0.5"/>
-            <line x1="7"  y1="9"  x2="12" y2="9"  stroke-width="0.85"/>
-            <line x1="22" y1="24" x2="27" y2="24" stroke-width="0.85"/>
-            <line x1="9"  y1="7"  x2="9"  y2="12" stroke-width="0.85"/>
-            <line x1="24" y1="22" x2="24" y2="27" stroke-width="0.85"/>
-          </svg>
-        </div>
-        <span class="c-label">MARQUETRY</span>
-      </a>
-
-      <a class="cat" href="#curiosities" data-modal="curiosities">
-        <div class="c-line"></div>
-        <svg class="c-star" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0L5.7 4.3L10 5L5.7 5.7L5 10L4.3 5.7L0 5L4.3 4.3Z"/></svg>
-        <div class="c-box">
-          <div class="c-ring"></div>
-          <svg class="c-icon" viewBox="0 0 34 34" aria-hidden="true">
-            <circle cx="17" cy="14" r="10"/>
-            <ellipse cx="17" cy="14" rx="5" ry="10"/>
-            <line x1="7"  y1="14" x2="27" y2="14" stroke-width="0.9"/>
-            <line x1="8.5" y1="9"  x2="25.5" y2="9"  stroke-width="0.7"/>
-            <line x1="8.5" y1="19" x2="25.5" y2="19" stroke-width="0.7"/>
-            <line x1="17" y1="24" x2="17" y2="29" stroke-width="1.1"/>
-            <path d="M13 29 Q17 31.5 21 29" stroke-width="1.1"/>
-          </svg>
-        </div>
-        <span class="c-label">CURIOSITIES</span>
-      </a>
-
-      <a class="cat" href="#jewelry-gallery" data-jewel="designs">
-        <div class="c-line"></div>
-        <svg class="c-star" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0L5.7 4.3L10 5L5.7 5.7L5 10L4.3 5.7L0 5L4.3 4.3Z"/></svg>
-        <div class="c-box">
-          <div class="c-ring"></div>
-          <svg class="c-icon" viewBox="0 0 34 34" aria-hidden="true">
-            <circle cx="17" cy="22" r="8"/>
-            <line x1="17" y1="14" x2="17" y2="30" stroke-width="0.85"/>
-            <line x1="9"  y1="22" x2="25" y2="22" stroke-width="0.85"/>
-            <line x1="11.3" y1="16.3" x2="22.7" y2="27.7" stroke-width="0.75"/>
-            <line x1="22.7" y1="16.3" x2="11.3" y2="27.7" stroke-width="0.75"/>
-            <path d="M14 14 Q17 7.5 20 14" stroke-width="1.1"/>
-            <line x1="17" y1="7.5" x2="17" y2="5" stroke-width="1.1"/>
-          </svg>
-        </div>
-        <span class="c-label">JEWELRY</span>
-      </a>
-
-      <a class="cat" href="#gallery" data-gallery="archive">
-        <div class="c-line"></div>
-        <svg class="c-star" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0L5.7 4.3L10 5L5.7 5.7L5 10L4.3 5.7L0 5L4.3 4.3Z"/></svg>
-        <div class="c-box">
-          <div class="c-ring"></div>
-          <svg class="c-icon" viewBox="0 0 34 34" aria-hidden="true">
-            <rect x="5" y="4" width="18" height="26" rx="0.5"/>
-            <rect x="7" y="4" width="14" height="26" rx="0.5" stroke-width="0.7" opacity="0.55"/>
-            <line x1="9"  y1="11" x2="19" y2="11" stroke-width="1"/>
-            <line x1="9"  y1="15" x2="19" y2="15" stroke-width="1"/>
-            <line x1="9"  y1="19" x2="15" y2="19" stroke-width="1"/>
-            <rect x="23" y="6" width="4" height="22" rx="0.5" stroke-width="0.9" opacity="0.55"/>
-          </svg>
-        </div>
-        <span class="c-label">ARCHIVE</span>
-      </a>
-
-      <a class="cat" href="#commissions" data-modal="commissions">
-        <div class="c-line"></div>
-        <svg class="c-star" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0L5.7 4.3L10 5L5.7 5.7L5 10L4.3 5.7L0 5L4.3 4.3Z"/></svg>
-        <div class="c-box">
-          <div class="c-ring"></div>
-          <svg class="c-icon" viewBox="0 0 34 34" aria-hidden="true">
-            <circle cx="17" cy="17" r="12"/>
-            <line x1="17" y1="5"  x2="17" y2="9"  stroke-width="1.1"/>
-            <line x1="17" y1="25" x2="17" y2="29" stroke-width="1.1"/>
-            <line x1="5"  y1="17" x2="9"  y2="17" stroke-width="1.1"/>
-            <line x1="25" y1="17" x2="29" y2="17" stroke-width="1.1"/>
-            <!-- compass arrow pointing up -->
-            <path d="M17 17 L19.5 8 L17 13Z" fill="rgba(201,161,51,0.38)" stroke-width="0.9"/>
-            <path d="M17 17 L14.5 26 L17 21Z" fill="rgba(201,161,51,0.15)" stroke-width="0.9"/>
-            <circle cx="17" cy="17" r="2.2" fill="rgba(201,161,51,0.5)"/>
-          </svg>
-        </div>
-        <span class="c-label">COMMISSIONS</span>
-      </a>
-
-    </div><!-- /cats -->
-  </div><!-- /hero -->
-</div><!-- /outer-frame -->
+    <div class="e-right"><div class="frames" id="star-right"></div></div>
+  </div>
+  <div id="star-body"></div>
+</section>
 </main>
 
-<!-- ══ BELOW-FOLD CONTENT (real page content — same copy the modals show,
-     always present, no JS required; nav links and category tiles land here
-     if a click is ever not intercepted by the modal script) ══ -->
+<div id="below">
+<!-- ══ BELOW THE GALAXY (real page content — same copy the modals show,
+     always present, no JS required; nav links and the banner's icons land here
+     if a click is ever not intercepted by the modal script). It is put away
+     while an arm or a single work is open. ══ -->
 <section class="pillars">
   <div class="below-wrap">
     <div class="pillars-grid">
@@ -2048,9 +1988,11 @@ html,body{
   </div>
 </section>
 
+</div><!-- /below -->
+
 <footer class="site-footer">
   <div class="below-wrap">
-    <a class="footer-mark" href="#">
+    <a class="footer-mark" href="#/">
       <img src="assets/images/logo-mark.png" alt="" width="22" height="22" />
       <span>Chrysanthemum Vault</span>
     </a>
@@ -2074,129 +2016,11 @@ html,body{
   </div>
 </div>
 
+<script src="assets/data/vault-works.js"></script>
 <script src="assets/js/chrysanthemum-bloom.js"></script>
+<script src="assets/js/vault.js"></script>
+<script src="assets/js/vault-galaxy.js"></script>
 <script>
-/* ── HERO BLOOM ── the animated chrysanthemum (assets/js/chrysanthemum-bloom.js).
-   It sizes itself to .flower-wrap, pauses when hidden or scrolled away, and shows a
-   still for visitors who ask for reduced motion. */
-(function(){
-  var stage=document.getElementById('bloom');
-  if(!stage) return;
-  if(window.ChrysanthemumBloom){
-    window.vaultBloom=ChrysanthemumBloom.mount(stage,{replay:document.getElementById('bloom-replay')});
-  } else {
-    /* script unavailable: show the still flower instead */
-    var img=new Image();
-    img.className='flower-svg';
-    img.src='assets/images/hero-flower.png';
-    img.alt='A radiant gold chrysanthemum rising over a glowing horizon';
-    stage.parentNode.replaceChild(img,stage);
-  }
-})();
-</script>
-<script>
-/* ── STARFIELD + NOISE BACKGROUND ── */
-(function(){
-  const canvas = document.getElementById('bg-canvas');
-  const ctx = canvas.getContext('2d');
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let W,H,stars=[];
-  const noiseCanvas = document.createElement('canvas');
-
-  function resize(){
-    const parent = canvas.parentElement;
-    W = canvas.width  = parent.offsetWidth;
-    H = canvas.height = parent.offsetHeight;
-    buildStars();
-    buildNoise();
-  }
-
-  function buildStars(){
-    stars=[];
-    const n = Math.max(120, Math.floor(W*H/2800));
-    for(let i=0;i<n;i++){
-      stars.push({
-        x:Math.random()*W, y:Math.random()*H,
-        r:Math.random()*1.5+0.2,
-        phase:Math.random()*Math.PI*2,
-        speed:Math.random()*0.007+0.002,
-        gold:Math.random()>0.52,
-        big:Math.random()>0.85
-      });
-    }
-  }
-
-  /* Film-grain noise pre-rendered ONCE per resize (was regenerated every
-     frame before — a constant CPU/battery drain). */
-  function buildNoise(){
-    if(!W||!H) return;
-    noiseCanvas.width=W; noiseCanvas.height=H;
-    const nctx=noiseCanvas.getContext('2d');
-    const id=nctx.createImageData(W,H);
-    const d=id.data;
-    for(let i=0;i<d.length;i+=4){
-      const v=Math.random()*14|0;
-      d[i]=d[i+1]=d[i+2]=v;
-      d[i+3]=Math.random()>0.97?28:6;
-    }
-    nctx.putImageData(id,0,0);
-  }
-
-  let t=0;
-  function drawFrame(){
-    ctx.clearRect(0,0,W,H);
-    ctx.drawImage(noiseCanvas,0,0);
-
-    /* Nebula glow — warm centre */
-    const ng=ctx.createRadialGradient(W*.47,H*.38,0,W*.47,H*.38,W*.5);
-    ng.addColorStop(0,'rgba(90,65,18,0.11)');
-    ng.addColorStop(0.5,'rgba(45,30,6,0.06)');
-    ng.addColorStop(1,'transparent');
-    ctx.fillStyle=ng; ctx.fillRect(0,0,W,H);
-
-    /* Stars */
-    stars.forEach(s=>{
-      const a=0.2+0.8*(0.5+0.5*Math.sin(t*s.speed+s.phase));
-      ctx.save(); ctx.globalAlpha=a;
-      if(s.big){
-        /* 4-pointed sparkle */
-        ctx.fillStyle=s.gold?'#e8c97a':'#fff8ef';
-        const d=s.r*5.5;
-        ctx.beginPath();
-        ctx.moveTo(s.x,s.y-d);
-        ctx.lineTo(s.x+0.55,s.y-0.55);
-        ctx.lineTo(s.x+d,s.y);
-        ctx.lineTo(s.x+0.55,s.y+0.55);
-        ctx.lineTo(s.x,s.y+d);
-        ctx.lineTo(s.x-0.55,s.y+0.55);
-        ctx.lineTo(s.x-d,s.y);
-        ctx.lineTo(s.x-0.55,s.y-0.55);
-        ctx.closePath(); ctx.fill();
-      } else {
-        ctx.fillStyle=s.gold?'rgba(201,161,51,0.85)':'rgba(255,245,225,0.65)';
-        ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();
-      }
-      ctx.restore();
-    });
-  }
-
-  function animate(){
-    drawFrame();
-    t+=0.016;
-    requestAnimationFrame(animate);
-  }
-
-  new ResizeObserver(()=>{resize();if(reduceMotion)drawFrame();}).observe(canvas.parentElement);
-  resize();
-  if(reduceMotion){
-    /* Respect reduced-motion: render one static frame, no animation loop. */
-    t=Math.PI/2;
-    drawFrame();
-  } else {
-    animate();
-  }
-})();
-
 /* ── MODAL CONTENT ── */
 const C={
   vision:{t:'THE VISION',b:'<p>Chrysanthemum Vault is where one artist keeps everything he makes: paintings, boxes, jewelry and odd objects. Come in, wander, and stay as long as you like. Nothing here is in a hurry.</p>'},
@@ -2242,6 +2066,8 @@ function openArt(a){
   modalBg.classList.add('open');
   closeBtn.focus();
 }
+/* the sections below belong to the galaxy's first page; an arm or a work is left before going to one */
+function toGalaxy(){if(window.VaultGalaxy)VaultGalaxy.home();}
 /* Gallery views: Paintings shows every piece; Archive shows the not-for-sale and private-collection pieces */
 const galleryEl=document.querySelector('.gallery');
 const galleryIntro=document.getElementById('gallery-intro');
@@ -2253,7 +2079,7 @@ function setGallery(v){
 document.querySelectorAll('[data-gallery]').forEach(el=>{
   el.addEventListener('click',e=>{
     setGallery(el.dataset.gallery);
-    if(el.tagName==='A'){e.preventDefault();document.getElementById('gallery').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
+    if(el.tagName==='A'){e.preventDefault();toGalaxy();document.getElementById('gallery').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
   });
 });
 /* Jewelry views: Designs or Loose Gemstones (both stay visible without JS) */
@@ -2267,7 +2093,7 @@ setJewel('designs');
 document.querySelectorAll('[data-jewel]').forEach(el=>{
   el.addEventListener('click',e=>{
     setJewel(el.dataset.jewel);
-    if(el.tagName==='A'){e.preventDefault();document.getElementById('jewelry-gallery').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
+    if(el.tagName==='A'){e.preventDefault();toGalaxy();document.getElementById('jewelry-gallery').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
   });
 });
 document.querySelectorAll('[data-art]').forEach(a=>{

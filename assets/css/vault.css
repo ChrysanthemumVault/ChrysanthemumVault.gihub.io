@@ -1,4 +1,4 @@
-/* Chrysanthemum Vault: styles shared by the galaxy (galaxy.html) and the gallery (gallery.html). */
+/* Chrysanthemum Vault: styles shared by the galaxy (on the home page, index.html) and the gallery (gallery.html). */
 :root{
   --gold:#c9a133;--gold-bright:#e8c97a;--gold-dim:#94783a;
   --bg:#0a0c0f;--panel:#0f1115;--tile:#121418;
@@ -100,7 +100,7 @@ details.fwrap summary:hover,details.fwrap summary:focus-visible{border-color:var
 .eyebrow.code{font-size:22px;letter-spacing:.2em;color:var(--gold);margin-bottom:2px}
 details.fwrap.arrow summary::after{content:'  →'}
 details.fwrap.arrow[open] summary::after{content:'  ↓'}
-.field{position:relative;margin:14px 0 0;min-height:300px;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:transform .5s cubic-bezier(.5,0,.2,1),opacity .42s ease}
+.field{position:relative;margin:14px 0 0;min-height:300px;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:transform .5s cubic-bezier(.5,0,.2,1),opacity .42s ease}
 .field.leaving{transform:scale(2.6);opacity:0}
 .field.tilting{cursor:grabbing}
 .field.tilting .slab,.field.tilting .pthit{pointer-events:none}

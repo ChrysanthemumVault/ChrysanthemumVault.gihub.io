@@ -13,10 +13,12 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const narrow=()=>matchMedia('(max-width:900px)').matches;
 const f=n=>n.toFixed(1);
 const views={home:$('v-home'),arm:$('v-arm'),star:$('v-star')};
+const below=$('below'),homeTitle=document.title;   // on the home page, the older sections that follow the galaxy
 let current=null;
 
 function show(name){
   for(const k in views)views[k].hidden=(k!==name);
+  if(below)below.hidden=(name!=='home');
   if(current!==name){views[name].classList.remove('view');void views[name].offsetWidth;views[name].classList.add('view');}
   current=name;
 }
@@ -155,7 +157,14 @@ function buildHome(){
     ul.appendChild(el('li',{},el('a',{href:'#/arm/'+t.key},[el('span',{class:'n'},t.num?V.code(t.num):'·'),el('span',{class:'t'},t.name),el('span',{class:'c'},plural(V.inArm(t.key).length,'work'))])));
   });
   if(!window.ChrysanthemumBloom){stage.hidden=true;$('caption').hidden=true;return;}
-  home=labelled(stage,{mount:{startAt:29,replay:$('replay')},tapFirst:true,onActive:e=>{
+  /* Where the page asks for it (the home page), the opening plays in full the first time the
+     galaxy is seen in a visit; after that, and on a page that opens on an arm or a work, the
+     flower is found already open. Replay shows it again. */
+  let seen=true;
+  if(stage.dataset.opening==='play'&&!/^#\/(arm|star)\//.test(location.hash)){
+    try{seen=!!sessionStorage.getItem('vault-opened');sessionStorage.setItem('vault-opened','1');}catch(e){seen=false;}
+  }
+  home=labelled(stage,{mount:seen?{startAt:29,replay:$('replay')}:{replay:$('replay')},tapFirst:true,onActive:e=>{
     $('cap-name').textContent=e?e.d.name:'Choose an arm';
     $('cap-count').textContent=e?e.d.count:'Touch a star on the flower, or use the list below.';
     $('cap-enter').hidden=!e;
@@ -174,7 +183,7 @@ function enter(e){
   setTimeout(()=>{location.hash='#/arm/'+e.d.id;},540);
 }
 function showHome(){
-  show('home');document.title='The Galaxy · Chrysanthemum Vault';
+  show('home');document.title=homeTitle;
   if(home)home.clearActive();
   requestAnimationFrame(()=>requestAnimationFrame(()=>stage.classList.remove('zoom')));
 }
@@ -392,8 +401,9 @@ function buildField(){
   /* once the stars have arrived they stay: coming back to the arm does not replay their entrance */
   setTimeout(()=>{if(arm&&arm.key===key)host.classList.add('still');},Math.min(n,26)*42+1500);
 }
-/* Taking hold of the chart. With a mouse, press and pull. Under a finger a quick stroke still
-   scrolls the page; resting the finger on the chart for a moment takes hold of it instead. */
+/* Taking hold of the chart. With a mouse, press and pull. Under a finger a stroke up or down
+   still scrolls the page; a stroke across the chart takes hold of it at once, and so does
+   resting the finger on it for a moment, after which it can be tipped forward and back too. */
 (function(){
   const host=$('armfield');let drag=null,timer=0,let_go=0;
   host.addEventListener('pointerdown',ev=>{
@@ -407,7 +417,12 @@ function buildField(){
     if(!drag||ev.pointerId!==drag.id)return;
     const dx=ev.clientX-drag.x,dy=ev.clientY-drag.y;
     if(!drag.on){
-      if(!drag.held){if(Math.hypot(dx,dy)>9){clearTimeout(timer);drag=null;}return;}      // a stroke: the page scrolls
+      if(!drag.held){
+        if(Math.hypot(dx,dy)<=9)return;
+        clearTimeout(timer);
+        if(Math.abs(dx)<1.3*Math.abs(dy)){drag=null;return;}                              // a stroke up or down: the page scrolls
+        drag.held=true;                                                                  // a stroke across: the chart turns
+      }
       if(Math.hypot(dx,dy)<4)return;
       drag.on=true;host.classList.add('tilting');
       try{host.setPointerCapture(ev.pointerId);}catch(e){}
@@ -542,7 +557,7 @@ function applyFilters(){
   });
   if(arm.lit!=null&&!arm.stars[arm.lit].ok)dark();
   const n=arm.ws.length,m=arm.order.length;
-  $('arm-count').textContent=m===n?plural(n,'work')+' on this arm. Finished works stand above the plane; works in progress hang below it. '+(matchMedia('(pointer:coarse)').matches?'Rest a finger on the chart, then drag, to tilt it.':'Press on the chart and drag to tilt it.'):'Showing '+m+' of '+plural(n,'work')+'. The others are dimmed.';
+  $('arm-count').textContent=m===n?plural(n,'work')+' on this arm. Finished works stand above the plane; works in progress hang below it. '+(matchMedia('(pointer:coarse)').matches?'Swipe across the chart to turn it; rest a finger on it, then drag, to tip it any way.':'Press on the chart and drag to tilt it.'):'Showing '+m+' of '+plural(n,'work')+'. The others are dimmed.';
   $('walk-prev').disabled=$('walk-next').disabled=!m;
   pos();
 }
@@ -688,7 +703,9 @@ function setNav(a,w,armKey){
 /* ───────── ROUTES ───────── */
 function route(){
   const h=location.hash.replace(/^#\/?/,''),cut=h.indexOf('?'),path=(cut<0?h:h.slice(0,cut)).split('/').filter(Boolean).map(decodeURIComponent),q=new URLSearchParams(cut<0?'':h.slice(cut+1));
-  const was=current,wasArm=arm;
+  const was=current,wasArm=arm,raw=location.hash;
+  let anchor=null;
+  if(raw.length>1&&raw.charAt(1)!=='/'){try{anchor=document.getElementById(decodeURIComponent(raw.slice(1)));}catch(e){}}
   if(path[0]==='arm'&&path[1])showArm(path[1]);
   else if(path[0]==='star'&&path[1])showStar(path[1],q);
   else showHome();
@@ -701,6 +718,7 @@ function route(){
       const s=arm.stars.filter(x=>x.w===arm.left)[0];if(s&&s.ok){if(s.a)s.a.focus({preventScroll:true});light(s.i);}
       return;
     }
+    if(anchor&&current==='home'){try{anchor.scrollIntoView({behavior:'instant'});}catch(e){anchor.scrollIntoView();}return;}   // a place lower on the home page was asked for
     jump(0);
     const h1=views[current].querySelector('h1');
     if(h1&&!views[current].contains(document.activeElement))h1.focus({preventScroll:true});
@@ -711,6 +729,8 @@ $('walk-next').addEventListener('click',()=>step(1));
 let rz=0;
 addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(current==='arm'&&arm&&arm.width!==$('armfield').clientWidth){buildField();applyFilters();}},220);});
 buildHome();
+/* for the home page's own links: leave an arm or a work and stand on the galaxy's first page */
+window.VaultGalaxy={home:function(){if(current&&current!=='home'){history.pushState(null,'','#/');route();}}};
 addEventListener('hashchange',route);
 route();
 })();

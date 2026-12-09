@@ -86,7 +86,7 @@ function showObject(key){
     el('h1',{class:'w-title',tabindex:'-1'},w.title),
     el('p',{class:'w-sub'},[w.date||(w.wip?'In progress':'Undated'),V.CLS[w.cls]].filter(Boolean).join(' · ')),
     V.tomb(w,true),
-    el('p',{class:'row',style:'margin-top:26px'},[el('a',{class:'btn',href:'index.html#contact'},'Inquire about this work'),el('a',{class:'btn',href:'galaxy.html#/star/'+w.key},'See it in the galaxy')])
+    el('p',{class:'row',style:'margin-top:26px'},[el('a',{class:'btn',href:'index.html#contact'},'Inquire about this work'),el('a',{class:'btn',href:'index.html#/star/'+w.key},'See it in the galaxy')])
   ]);
   host.appendChild(el('div',{class:'object'},[el('div',{},V.plate(w)),side]));
   V.sections(w).forEach(s=>{
