@@ -32,14 +32,14 @@ var T = {
   flash:2.3,            // the collapse flares: one bright spark
   sphere:[2.45,4.7],    // the sphere is thrown out of the flash
   lattice:[2.9,5],      // Fibonacci lines draw across the sphere while it is still settling
-  unfold:4.5,           // outermost ring begins to stir under the last lines as they land: from here on, the slow time-lapse
-  stagger:4.5,           // how far the innermost ring lags behind the outermost
-  dur:11,               // time one outer floret takes to grow out, hinge down and uncurl
+  unfold:3.6,           // the outermost ring begins to open while the lines are still drawing across the sphere, as an iris does
+  stagger:1.8,          // how far the innermost ring lags behind the outermost
+  dur:6,                // time one outer floret takes to grow out, hinge down and uncurl
   core:.72,             // the very centre florets, short and only half opening, take this share of that time
   gate:.12,             // share of florets that must be fully open before any stippling starts
-  fillDur:2.8,          // time the dust takes to travel up one floret; it sets out when the floret is four fifths unfurled, behind the part already settled
-  tilt:[17.1,23.1],     // the lean into a three-quarter view begins as the core is finishing, while its dust is still travelling
-  end:24.1
+  fillDur:2,          // time the dust takes to travel up one floret; it sets out when the floret is four fifths unfurled, behind the part already settled
+  tilt:[10,14],     // the lean into a three-quarter view begins as the core is finishing, while its dust is still travelling
+  end:15
 };
 /* Each stage runs at its own pace; what the numbers above control is the wait between stages.
    The outer ring is fully open at unfold + dur, the core follows within about three seconds (OPEN,
@@ -438,7 +438,7 @@ function draw(t){
     vis=clamp(raw*12);
     C=cache[i];
     if(raw>=1){if(!C)C=cache[i]={P:petal3(i,1,Rs,Rmax)};P=C.P;}
-    else P=petal3(i,raw,Rs,Rmax);
+    else P=petal3(i,1-Math.pow(1-raw,1.6),Rs,Rmax);   // it moves from its first moment and relaxes as it comes to rest
     V=view(P);
     var fs=fillStart(i), sf=raw>=.8?smooth(seg(t,fs,fs+T.fillDur)):0;   // how far the stipple has travelled up this floret
     var wireA=vis*(.5+.4*P.lift+.12*(1-raw));        // florets standing nearer the eye read brighter
@@ -490,12 +490,12 @@ function draw(t){
     }
   }
 
-  /* fine particles streaming out from the centre along each floret as it is dusted */
-  if(pFill>0&&t<FILL_END+4){
+  /* fine particles streaming out from the centre along each floret, from the moment it begins to open and again as it is dusted */
+  if(t>T.unfold-.3&&t<FILL_END+4){
     ctx.globalCompositeOperation='lighter';
     var mn=Math.round(motes.length*clamp(.3+.7*kDust)), msc=.55+.45*lw;
     for(i=0;i<mn;i++){
-      var m=motes[i], pr=(t-fillStart(m.i)-m.d+.6)/m.dur;
+      var m=motes[i], pr=(t-(i%2?fillStart(m.i)-.6:petalStart(m.i)-.3)-m.d*(i%2?1:.7))/m.dur;   // half set out as the floret begins to open, half with its dust
       if(pr<=0||pr>=1)continue;
       var mu=m.i<INNER?0:(m.i-INNER)/(N-INNER-1);
       var mlen=m.i<INNER?Rs*2:Rs*.6+Rmax*(.52+.5*Math.pow(mu,.7));
