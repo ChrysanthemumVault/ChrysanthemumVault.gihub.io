@@ -18,6 +18,7 @@
                    back to the ordinary pace as the bloom settles. `spark`, if given, is the pace
                    kept until the florets begin to open, so the flash can still be seen
      turn(a)       set the flower a radians further round, so two blooms need not sit alike
+     opened()      true once the outer florets are fully out; names can hang on them from then
      centre(), size(), time(), settled(), count */
 (function(root){
 'use strict';
@@ -323,7 +324,7 @@ function plotDots(lean){
 }
 function petalStart(i){return T.unfold+(1-i/(N-1))*T.stagger}   // outer rings first, each inner ring lagging
 function durOf(i){return i<INNER?T.dur*lerp(T.core,1,i/(INNER-1)):T.dur}   // the short centre florets finish sooner
-var OPEN=0;(function(){for(var i=0;i<N;i++)OPEN=Math.max(OPEN,petalStart(i)+durOf(i));})();   // the moment the last floret is open
+var OPEN=0,OUTER_OPEN=0;(function(){for(var i=0;i<N;i++){var e=petalStart(i)+durOf(i);OPEN=Math.max(OPEN,e);if(i>=INNER)OUTER_OPEN=Math.max(OUTER_OPEN,e);}})();   // the moment the last floret is open
 /* Stippling follows the bloom: a floret is dusted once it has finished opening, but nothing
    starts until the first share of florets is open, and those first ones begin together. */
 var GATE=T.unfold+T.dur+T.gate*T.stagger+.3, FILL_END=OPEN+.3+T.fillDur;
@@ -576,6 +577,8 @@ var api={
   hold:function(on){holdTo=on?0:1},
   time:function(){return tDrawn},
   settled:function(){return tDrawn>=T.tilt[1]},
+  opened:function(){return tDrawn>=OUTER_OPEN},            // the outer florets are fully out, though the flower may still be leaning over
+
   centre:function(){return [cx,cy]},
   size:function(){return S},
   floret:function(i){var a=(i*GOLDEN)%(2*Math.PI);return {angle:a,outer:i>=INNER,stray:i>=INNER&&hz(i,7)<.125}},
