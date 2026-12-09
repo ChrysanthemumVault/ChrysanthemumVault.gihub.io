@@ -1,0 +1,128 @@
+{
+ "CV-0010": {
+  "wip": [
+   {
+    "src": "assets/images/process/cv-0010/making-01.jpg",
+    "thumb": "assets/images/process/cv-0010/making-01-thumb.jpg",
+    "cap": "The drawing on canvas: the figures in outline, the van still green.",
+    "alt": "The painting at an early stage, the two figures outlined in blue in front of a green van"
+   },
+   {
+    "src": "assets/images/process/cv-0010/making-02.jpg",
+    "thumb": "assets/images/process/cv-0010/making-02-thumb.jpg",
+    "cap": "Colour reaches the figures.",
+    "alt": "The painting with colour begun on the two figures: an arm, a beard, brown hair"
+   },
+   {
+    "src": "assets/images/process/cv-0010/making-03.jpg",
+    "thumb": "assets/images/process/cv-0010/making-03-thumb.jpg",
+    "cap": "The van turns from green to blue, and the lettering is sketched in.",
+    "alt": "The painting with the van repainted blue and faint lettering sketched on its side"
+   },
+   {
+    "src": "assets/images/process/cv-0010/making-04.jpg",
+    "thumb": "assets/images/process/cv-0010/making-04-thumb.jpg",
+    "cap": "The lettering on the van is painted.",
+    "alt": "The painting with the words The Mystery Machine painted on the side of the van"
+   }
+  ],
+  "refs": [
+   {
+    "src": "assets/images/process/cv-0010/reference-01.jpg",
+    "thumb": "assets/images/process/cv-0010/reference-01-thumb.jpg",
+    "cap": "Illustration signed Tom Taylor, found online.",
+    "alt": "A cartoon illustration of two bearded men with their arms round each other, one blond in a white shirt and orange neckerchief, one in a green vest"
+   },
+   {
+    "src": "assets/images/process/cv-0010/reference-02.jpg",
+    "thumb": "assets/images/process/cv-0010/reference-02-thumb.jpg",
+    "cap": "Line drawing signed Chris Wahl, found online.",
+    "alt": "A line drawing of a shirtless, tattooed man smoking"
+   },
+   {
+    "src": "assets/images/process/cv-0010/reference-03.jpg",
+    "thumb": "assets/images/process/cv-0010/reference-03-thumb.jpg",
+    "cap": "The same drawing in colour, marked Belial-92.",
+    "alt": "The same drawing of a shirtless, tattooed man smoking, in colour"
+   }
+  ]
+ },
+ "CV-0042": {
+  "wip": [
+   {
+    "src": "assets/images/process/cv-0042/making-01.jpg",
+    "thumb": "assets/images/process/cv-0042/making-01-thumb.jpg",
+    "cap": "The figures painted, on a white disc.",
+    "alt": "The painting with both figures finished against a plain white disc on a purple ground"
+   },
+   {
+    "src": "assets/images/process/cv-0042/making-02.jpg",
+    "thumb": "assets/images/process/cv-0042/making-02-thumb.jpg",
+    "cap": "The disc painted dark, before the gold leaf.",
+    "alt": "The painting with the disc behind the figures painted dark brown"
+   }
+  ],
+  "refs": [
+   {
+    "src": "assets/images/process/cv-0042/reference-01.jpg",
+    "thumb": "assets/images/process/cv-0042/reference-01-thumb.jpg",
+    "cap": "Colour reference: a photograph of the Sesame Street characters.",
+    "alt": "A photograph of the puppets Ernie and Bert side by side"
+   },
+   {
+    "src": "assets/images/process/cv-0042/reference-02.jpg",
+    "thumb": "assets/images/process/cv-0042/reference-02-thumb.jpg",
+    "cap": "Line reference: a colouring page found online.",
+    "alt": "A colouring-page line drawing of Ernie and Bert with their arms round each other"
+   }
+  ]
+ },
+ "CV-0118": {
+  "wip": [
+   {
+    "src": "assets/images/process/cv-0118/making-01.jpg",
+    "thumb": "assets/images/process/cv-0118/making-01-thumb.jpg",
+    "cap": "The first gold lines, on a black ground.",
+    "alt": "The painting at the start: the robot drawn in gold lines on a black canvas"
+   },
+   {
+    "src": "assets/images/process/cv-0118/making-02.jpg",
+    "thumb": "assets/images/process/cv-0118/making-02-thumb.jpg",
+    "cap": "The ground painted pale grey around the figure.",
+    "alt": "The painting with the background round the robot painted pale grey"
+   }
+  ],
+  "refs": [
+   {
+    "src": "assets/images/process/cv-0118/reference-01.jpg",
+    "thumb": "assets/images/process/cv-0118/reference-01-thumb.jpg",
+    "cap": "Line reference: a colouring page found online.",
+    "alt": "A colouring-page line drawing of the robot C-3PO, head and shoulders"
+   },
+   {
+    "src": "assets/images/process/cv-0118/reference-02.jpg",
+    "thumb": "assets/images/process/cv-0118/reference-02-thumb.jpg",
+    "cap": "Cloud City concept painting by Ralph McQuarrie.",
+    "alt": "A concept painting of a landing platform and a round tower at sunset"
+   }
+  ]
+ },
+ "CV-0003": {
+  "wip": [
+   {
+    "src": "assets/images/process/cv-0003/making-01.jpg",
+    "thumb": "assets/images/process/cv-0003/making-01-thumb.jpg",
+    "cap": "An early stage: trunk and branches laid in over the greens.",
+    "alt": "The painting at an early stage, the trunk and branches in brown outline over green"
+   }
+  ],
+  "refs": [
+   {
+    "src": "assets/images/process/cv-0003/reference-01.jpg",
+    "thumb": "assets/images/process/cv-0003/reference-01-thumb.jpg",
+    "cap": "Reference photograph of a sycamore.",
+    "alt": "A photograph looking up into the branches of a sycamore tree"
+   }
+  ]
+ }
+}

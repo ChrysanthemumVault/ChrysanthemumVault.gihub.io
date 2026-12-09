@@ -5,7 +5,20 @@
    Use:  ChrysanthemumBloom.mount(canvasElement, { replay: buttonElement })
    The canvas is transparent and sizes itself to its own box, so the page behind shows through.
    Options: standalone (true = paint its own night sky), replay (a button shown when it settles),
-            rest (false = keep turning on touch devices too). */
+            rest (false = keep turning on touch devices too),
+            startAt (seconds into the timeline to begin from; the Replay button still starts at 0),
+            scale (the flower's size as a share of its box, for a bloom that needs room round it).
+   For pages that hang labels on the flower, the returned object also offers:
+     onFrame(fn)   fn(api) after every frame drawn, stills included
+     hold(true)    ease the turning to a stop; hold(false) lets it turn again
+     tip(i)        where floret i's outermost point is on the canvas right now, in CSS pixels
+     shape(i)      that floret's outline on the canvas, as a list of points
+     floret(i)     {angle, outer, stray} for choosing which florets to use
+     play(t,speed,spark) begin again from t seconds, running the opening `speed` times faster, easing
+                   back to the ordinary pace as the bloom settles. `spark`, if given, is the pace
+                   kept until the florets begin to open, so the flash can still be seen
+     turn(a)       set the flower a radians further round, so two blooms need not sit alike
+     centre(), size(), time(), settled(), count */
 (function(root){
 'use strict';
 function mount(cv,opt){
@@ -45,6 +58,7 @@ var btn = opt.replay||null, standalone = !!opt.standalone;
 var W=0,H=0,S=0,cx=0,cy=0,dpr=1,maxDpr=2,cache=[];
 var kDust=1,lw=1;                          // this screen's share of the dust, and its line weight
 var cs=1,sn=0,cT=1,sT=0,persp=1;          // this frame's view: spin, tilt, eye distance
+var hooks=[],spinOff=0,holdVel=1,holdTo=1,leanNow=0,tDrawn=0,fast=1,burst=1;   // for pages that hang labels on the flower
 
 /* ---------- helpers ---------- */
 function clamp(x){return x<0?0:x>1?1:x}
@@ -101,7 +115,7 @@ var TONE=['rgb(150,88,18)','rgb(226,172,58)','rgb(255,236,176)','rgb(255,252,240
 var REF=1050;                                // flower size, in device pixels, at which the dust count is 1
 function resize(){
   W=cv.clientWidth;H=cv.clientHeight;
-  S=Math.min(W,H);cx=W/2;cy=H/2;cache=[];
+  S=Math.min(W,H)*(opt.scale>0?opt.scale:1);cx=W/2;cy=H/2;cache=[];
   if(!W||!H)return;
   dpr=Math.min(root.devicePixelRatio||1,maxDpr,S<600?2:1.5);
   /* A small flower on an ordinary (non-retina) screen is drawn oversized and scaled down by the
@@ -330,7 +344,8 @@ function draw(t){
   var front=pFill*Rmax*1.55;                          // the dust arms behind spread at the same pace
   var done=seg(t,FILL_END-1,FILL_END+2);
   var pTilt=ease(seg(t,T.tilt[0],T.tilt[1]));
-  var spin=spinAt(t), tilt=TILT*pTilt;
+  var spin=spinAt(t)+spinOff, tilt=TILT*pTilt;
+  leanNow=LEAN*pTilt;tDrawn=t;
   cs=Math.cos(spin);sn=Math.sin(spin);cT=Math.cos(tilt);sT=Math.sin(tilt);persp=S*1.5;
 
   ctx.save();ctx.translate(cx,cy);
@@ -492,6 +507,7 @@ function draw(t){
   }
   ctx.restore();
   ctx.restore();
+  for(i=0;i<hooks.length;i++)hooks[i](api);
 }
 
 /* ---------- run ----------
@@ -507,13 +523,21 @@ function spinAt(t){
   var u=Math.min(t-REST_AT,REST_OVER);
   return -.9+SPIN*(REST_AT+u-u*u/(2*REST_OVER));
 }
+function spinRate(t){return (!coarse||t<=REST_AT)?SPIN:SPIN*(1-Math.min(t-REST_AT,REST_OVER)/REST_OVER)}
 function frame(now){
   raf=0;
   if(!running)return;
   var gap=last?now-last:0;
   if(gap>45&&gap<500){if(++slow>40&&maxDpr>1){maxDpr=1;slow=0;resize();}}   // ease off on slower machines
   else if(slow>0)slow--;
-  last=now;tNow+=Math.min(gap/1000,.1);
+  last=now;var dt=Math.min(gap/1000,.1);
+  if(fast>1&&tNow<T.end){                              // a hurried opening: quick at first, easing to the ordinary pace
+    var left=clamp((T.end-tNow)/5),rate=1+(fast-1)*smooth(left);
+    if(tNow<T.unfold&&rate>burst)rate=burst;           // the spark and the sphere thrown from it are given long enough to be seen
+    tNow+=dt*rate;spinOff-=SPIN*dt*(rate-1)*.82;       // the flower itself turns only a little faster while it hurries
+  }else tNow+=dt;
+  if(holdVel!==holdTo){holdVel+=(holdTo-holdVel)*Math.min(1,dt*3.2);if(Math.abs(holdTo-holdVel)<.004)holdVel=holdTo;}
+  if(holdVel<1)spinOff-=spinRate(tNow)*dt*(1-holdVel);     // a held flower loses exactly the turn it would have made
   draw(tNow);
   if(btn&&tNow>T.end+1)btn.classList.add('show');
   if(coarse&&tNow>REST_AT+REST_OVER){running=false;rested=true;return;}
@@ -525,7 +549,7 @@ function wake(){
   if(should&&!running){running=true;last=0;if(!raf)raf=root.requestAnimationFrame(frame);}
   else if(!should)running=false;
 }
-function start(){still=false;rested=false;running=false;tNow=0;last=0;slow=0;if(btn)btn.classList.remove('show');wake();}
+function start(from){still=false;rested=false;running=false;tNow=from>0?from:0;last=0;slow=0;if(btn)btn.classList.remove('show');wake();}
 function showStill(t){running=false;still=t;draw(t);if(btn)btn.classList.add('show');}
 function refit(){
   if(cv.clientWidth===W&&cv.clientHeight===H)return;
@@ -537,12 +561,41 @@ if(root.ResizeObserver)new root.ResizeObserver(refit).observe(cv);
 else root.addEventListener('resize',refit);
 document.addEventListener('visibilitychange',function(){tabVisible=!document.hidden;wake();});
 if(root.IntersectionObserver)new root.IntersectionObserver(function(es){onScreen=es[es.length-1].isIntersecting;wake();},{threshold:.02}).observe(cv);
-if(btn)btn.addEventListener('click',start);
+if(btn)btn.addEventListener('click',function(){fast=1;start(0)});
+
+/* ---------- for pages that hang labels on the flower ---------- */
+function settledP(i){var C=cache[i];if(!C)C=cache[i]={P:petal3(i,1,S*.1,S*.4)};return C;}
+function onCanvas(p){var q=px(p),cl=Math.cos(leanNow),sl=Math.sin(leanNow);return [cx+q[0]*cl-q[1]*sl,cy+q[0]*sl+q[1]*cl];}
+var api={
+  replay:function(){fast=1;start(0)},
+  play:function(t,speed,spark){fast=speed>1?speed:1;burst=spark>=1?spark:fast;start(t)},
+  turn:function(a){spinOff=a},
+  seek:function(t,keep){if(!keep)resize();showStill(t);},
+  length:T.end, count:N,
+  onFrame:function(fn){hooks.push(fn)},
+  hold:function(on){holdTo=on?0:1},
+  time:function(){return tDrawn},
+  settled:function(){return tDrawn>=T.tilt[1]},
+  centre:function(){return [cx,cy]},
+  size:function(){return S},
+  floret:function(i){var a=(i*GOLDEN)%(2*Math.PI);return {angle:a,outer:i>=INNER,stray:i>=INNER&&hz(i,7)<.125}},
+  tip:function(i){
+    var C=settledP(i),c=C.P.c,j;
+    if(C.far==null){var best=-1;C.far=K;for(j=0;j<=K;j++){var d=Math.hypot(c[j][0],c[j][1]);if(d>best){best=d;C.far=j;}}}
+    return onCanvas(c[C.far]);
+  },
+  shape:function(i){
+    var P=settledP(i).P,out=[],j;
+    for(j=0;j<=K;j++)out.push(onCanvas(P.L[j]));
+    for(j=K;j>=0;j--)out.push(onCanvas(P.R[j]));
+    return out;
+  }
+};
 
 resize();
 if(root.matchMedia&&root.matchMedia('(prefers-reduced-motion:reduce)').matches)showStill(T.end+2);   // a still for those who ask for less motion
-else start();
-return {replay:start,seek:function(t,keep){if(!keep)resize();showStill(t);},length:T.end};
+else start(opt.startAt);
+return api;
 }
 root.ChrysanthemumBloom={mount:mount};
 })(window);
