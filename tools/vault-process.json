@@ -880,5 +880,204 @@
    }
   ],
   "refs": []
+ },
+ "CV-0011": {
+  "wip": [
+   {
+    "src": "assets/images/process/cv-0011/making-01.jpg",
+    "thumb": "assets/images/process/cv-0011/making-01-thumb.jpg",
+    "cap": "An early stage.",
+    "alt": "The portrait in profile with the green shirt painted and the background still pale"
+   }
+  ],
+  "refs": [
+   {
+    "src": "assets/images/process/cv-0011/reference-01.jpg",
+    "thumb": "assets/images/process/cv-0011/reference-01-thumb.jpg",
+    "cap": "The photograph the portrait follows.",
+    "alt": "A man in a green shirt and patterned scarf standing in profile beside a blue and white painting"
+   }
+  ]
+ },
+ "CV-0117": {
+  "wip": [],
+  "refs": [
+   {
+    "src": "assets/images/process/cv-0117/reference-01.jpg",
+    "thumb": "assets/images/process/cv-0117/reference-01-thumb.jpg",
+    "cap": "The artist's eyes, photographed for the painting.",
+    "alt": "A black and white photograph of a man's eyes and brow"
+   }
+  ]
+ },
+ "CV-0119": {
+  "wip": [
+   {
+    "src": "assets/images/process/cv-0119/making-01.jpg",
+    "thumb": "assets/images/process/cv-0119/making-01-thumb.jpg",
+    "cap": "The beginning, in greys.",
+    "alt": "A grey underpainting of the head and shoulders on a panel edged with green tape"
+   },
+   {
+    "src": "assets/images/process/cv-0119/making-02.jpg",
+    "thumb": "assets/images/process/cv-0119/making-02-thumb.jpg",
+    "cap": "The greys built up.",
+    "alt": "The grey portrait with more modelling in the face and chest"
+   }
+  ],
+  "refs": [
+   {
+    "src": "assets/images/process/cv-0119/reference-01.jpg",
+    "thumb": "assets/images/process/cv-0119/reference-01-thumb.jpg",
+    "cap": "The photograph the portrait follows, Berlin.",
+    "alt": "A black and white photograph of a shirtless man with a pendant, looking down to one side"
+   }
+  ]
+ },
+ "CV-0142": {
+  "wip": [],
+  "refs": [
+   {
+    "src": "assets/images/process/cv-0142/reference-01.jpg",
+    "thumb": "assets/images/process/cv-0142/reference-01-thumb.jpg",
+    "cap": "A study made with an image generator from the artist's prompt.",
+    "alt": "A stone temple doorway glowing in a snowy wood under great roots, guarded by horned statues"
+   },
+   {
+    "src": "assets/images/process/cv-0142/reference-02.jpg",
+    "thumb": "assets/images/process/cv-0142/reference-02-thumb.jpg",
+    "cap": "The study in black and white.",
+    "alt": "A black and white version of the temple doorway in the snow"
+   }
+  ]
+ },
+ "CV-0147": {
+  "wip": [
+   {
+    "src": "assets/images/process/cv-0147/making-01.jpg",
+    "thumb": "assets/images/process/cv-0147/making-01-thumb.jpg",
+    "cap": "An earlier stage.",
+    "alt": "A figure in blue standing in front of a row of lockers, lightly painted"
+   }
+  ],
+  "refs": []
+ },
+ "CV-0155": {
+  "wip": [],
+  "refs": [
+   {
+    "src": "assets/images/process/cv-0155/reference-01.jpg",
+    "thumb": "assets/images/process/cv-0155/reference-01-thumb.jpg",
+    "cap": "A line study for the composition.",
+    "alt": "A line drawing of a long-haired bearded man in an open vest leaning on a workbench"
+   }
+  ]
+ },
+ "CV-0157": {
+  "wip": [
+   {
+    "src": "assets/images/process/cv-0157/making-01.jpg",
+    "thumb": "assets/images/process/cv-0157/making-01-thumb.jpg",
+    "cap": "The drawing on its gold ground.",
+    "alt": "A gold panel with dark foliage, a unicorn outlined in white and a pink disc at the corner"
+   }
+  ],
+  "refs": [
+   {
+    "src": "assets/images/process/cv-0157/reference-01.jpg",
+    "thumb": "assets/images/process/cv-0157/reference-01-thumb.jpg",
+    "cap": "A line drawing after the book's cover, found online.",
+    "alt": "A line drawing of a unicorn standing among trees and vines"
+   }
+  ]
+ },
+ "CV-0158": {
+  "wip": [],
+  "refs": [
+   {
+    "src": "assets/images/process/cv-0158/reference-01.jpg",
+    "thumb": "assets/images/process/cv-0158/reference-01-thumb.jpg",
+    "cap": "A study image of the two characters in their laboratory.",
+    "alt": "Two puppet scientists in white coats behind steaming flasks, under a sign reading Muppet Labs"
+   },
+   {
+    "src": "assets/images/process/cv-0158/reference-02.jpg",
+    "thumb": "assets/images/process/cv-0158/reference-02-thumb.jpg",
+    "cap": "The study in line.",
+    "alt": "A line version of the two scientists and their flasks"
+   }
+  ]
+ },
+ "CV-0161": {
+  "wip": [
+   {
+    "src": "assets/images/process/cv-0161/making-01.jpg",
+    "thumb": "assets/images/process/cv-0161/making-01-thumb.jpg",
+    "cap": "Another stage.",
+    "alt": "The painting with the wolf in red, the otter in pale blue shorts and the camel poster between them"
+   }
+  ],
+  "refs": [
+   {
+    "src": "assets/images/process/cv-0161/reference-01.jpg",
+    "thumb": "assets/images/process/cv-0161/reference-01-thumb.jpg",
+    "cap": "A study image for the composition.",
+    "alt": "A wolf in a wrestling singlet and an otter in denim shorts outside a shop, with a camel in sunglasses on a poster between them"
+   }
+  ]
+ },
+ "CV-0163": {
+  "wip": [
+   {
+    "src": "assets/images/process/cv-0163/making-01.jpg",
+    "thumb": "assets/images/process/cv-0163/making-01-thumb.jpg",
+    "cap": "The first underpainting.",
+    "alt": "A pale underpainting of the two figures kissing"
+   },
+   {
+    "src": "assets/images/process/cv-0163/making-02.jpg",
+    "thumb": "assets/images/process/cv-0163/making-02-thumb.jpg",
+    "cap": "The figures blocked in.",
+    "alt": "The painting on a table with the two figures in flat colour against red and blue"
+   }
+  ],
+  "refs": [
+   {
+    "src": "assets/images/process/cv-0163/reference-01.jpg",
+    "thumb": "assets/images/process/cv-0163/reference-01-thumb.jpg",
+    "cap": "An illustration found online.",
+    "alt": "A flat-colour illustration of two masked figures kissing, one in a dark cowl"
+   },
+   {
+    "src": "assets/images/process/cv-0163/reference-02.jpg",
+    "thumb": "assets/images/process/cv-0163/reference-02-thumb.jpg",
+    "cap": "The image in black and white, for the composition.",
+    "alt": "A black and white version of the two masked figures kissing before tall buildings"
+   }
+  ]
+ },
+ "CV-0178": {
+  "wip": [
+   {
+    "src": "assets/images/process/cv-0178/making-01.jpg",
+    "thumb": "assets/images/process/cv-0178/making-01-thumb.jpg",
+    "cap": "The drawing on the panel.",
+    "alt": "A line drawing of the enthroned figure under an arch on a tall white panel"
+   },
+   {
+    "src": "assets/images/process/cv-0178/making-02.jpg",
+    "thumb": "assets/images/process/cv-0178/making-02-thumb.jpg",
+    "cap": "Colour begun, on the easel.",
+    "alt": "The tall panel on an easel with a blue arch and the robed figure partly painted"
+   }
+  ],
+  "refs": [
+   {
+    "src": "assets/images/process/cv-0178/reference-01.jpg",
+    "thumb": "assets/images/process/cv-0178/reference-01-thumb.jpg",
+    "cap": "A line study for the card.",
+    "alt": "An Art Nouveau tarot design in line of a bearded man enthroned in robes, lettered The High Priestess"
+   }
+  ]
  }
 }
