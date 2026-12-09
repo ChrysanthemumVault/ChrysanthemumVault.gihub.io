@@ -587,16 +587,17 @@ function choose(s){
 }
 
 /* ───────── ONE WORK: THE CATALOGUE ENTRY ─────────
-   The star opens into a flower of its own, turning at the centre of the page, and nothing on
-   it is a button to somewhere else. The pictures behind the work (its references, its stages
-   in progress) stand in frames either side, each on an elbow line that follows a petal, and a
-   seventh line runs from the flower's heart to the work itself. Every frame opens its picture
-   for a close look. Below, the whole entry is set out in order: the work, its making, its
-   references, its label, and the themes it belongs to. */
+   Laid out as a plate in a catalogue. The entry's number, title and label line stand at the
+   top left. The work itself hangs at the centre, and beneath it the star's own flower turns,
+   small. The pictures behind the work (its references, its stages in progress) stand in
+   frames down either side, each on an elbow arm that follows a petal as the flower turns, and
+   a seventh line runs from the flower's heart up to the work. Nothing on the flower is a
+   button to somewhere else: every frame opens its picture for a close look. Below, the whole
+   entry is set out in order. */
 function framed(stage){
   const overlay=stage.querySelector('svg.leaders'),canvas=stage.querySelector('canvas');
-  const bloom=ChrysanthemumBloom.mount(canvas,{startAt:29,scale:narrow()?.92:.7});
-  const cand=[];let ents=[];
+  const bloom=ChrysanthemumBloom.mount(canvas,{startAt:29,scale:.96});
+  const cand=[];let ents=[],ox=0,oy=0;
   for(let i=bloom.count-40;i<bloom.count;i++){const fl=bloom.floret(i);if(fl.outer&&!fl.stray)cand.push(i);}
   /* entries: {fig, heart}. fig is the framed picture; heart marks the work itself */
   function set(list){
@@ -607,15 +608,16 @@ function framed(stage){
     });
     measure();
   }
-  /* where each line leaves its frame: the middle of the edge that faces the flower */
-  let off=0;
+  /* where each line leaves its frame: the middle of the edge that faces the flower, and for the work the foot of its frame */
   function measure(){
-    off=narrow()?0:Math.max(0,Math.min(110,(stage.offsetHeight-canvas.offsetHeight)/2));
-    canvas.style.top=narrow()?'':off+'px';
-    const g=stage.getBoundingClientRect(),mid=g.width/2;
+    const g=stage.getBoundingClientRect(),cr=canvas.getBoundingClientRect(),mid=g.width/2;
+    ox=cr.left-g.left;oy=cr.top-g.top;
     ents.forEach(e=>{
       const r=e.d.fig.firstChild.getBoundingClientRect(),left=r.left+r.width/2-g.left<mid;
-      e.at=r.width?[(left?r.right:r.left)-g.left,r.top+r.height/2-g.top,left?1:-1]:null;
+      if(!r.width)e.at=null;
+      else if(e.d.heart)e.at=[r.left+r.width/2-g.left,e.d.fig.getBoundingClientRect().bottom+8-g.top,0];   // below its caption, so the line crosses no words
+      else e.at=[(left?r.right:r.left)-g.left,r.top+r.height/2-g.top,left?1:-1];
+      e.p=null;
     });
     layout(bloom);
   }
@@ -624,21 +626,21 @@ function framed(stage){
     const ok=api.opened();
     stage.classList.toggle('unsettled',!ok);
     if(!ok||!ents.length||narrow())return;
-    const c0=api.centre(),c=[c0[0],c0[1]+off],tips=cand.map(i=>{const p=api.tip(i);return [p[0],p[1]+off];}),taken={},low={};
-    /* each side is taken from the top down, and each line goes to the nearest petal below the
-       one before it, so the lines never cross; as the flower turns a line passes from petal to petal */
+    const c0=api.centre(),c=[c0[0]+ox,c0[1]+oy],tips=cand.map(i=>{const p=api.tip(i);return [p[0]+ox,p[1]+oy];}),taken={},low={};
+    /* each side is taken from the top down, and each arm goes to the nearest petal below the
+       one before it, so the arms never cross; as the flower turns an arm passes from petal to petal */
     ents.slice().sort((a,b)=>(a.at?a.at[1]:0)-(b.at?b.at[1]:0)).forEach(e=>{
       if(!e.at)return;
       const ax=e.at[0],ay=e.at[1],side=e.at[2],kx=ax+side*34;
       let t=c;
-      if(!e.d.heart){
+      if(side){
         let bd=1e9,bi=-1;const floor=low[side]==null?-1e9:low[side]+5;
         tips.forEach((p,i)=>{if(taken[i]||(p[0]-c[0])*side>0||p[1]<floor)return;const d=Math.hypot(p[0]-kx,(p[1]-ay)*1.2);if(d<bd){bd=d;bi=i;}});
         if(bi<0)tips.forEach((p,i)=>{if(taken[i])return;const d=Math.hypot(p[0]-kx,p[1]-ay);if(d<bd){bd=d;bi=i;}});
         if(bi>=0){taken[bi]=1;t=tips[bi];low[side]=t[1];}
       }
       if(!e.p)e.p=[t[0],t[1]];else{e.p[0]+=(t[0]-e.p[0])*.14;e.p[1]+=(t[1]-e.p[1])*.14;}
-      e.path.setAttribute('d','M'+f(ax)+','+f(ay)+' H'+f(kx)+' L'+f(e.p[0])+','+f(e.p[1]));
+      e.path.setAttribute('d','M'+f(ax)+','+f(ay)+(side?' H'+f(kx):'')+' L'+f(e.p[0])+','+f(e.p[1]));
       e.dot.setAttribute('cx',f(e.p[0]));e.dot.setAttribute('cy',f(e.p[1]));
     });
   }
@@ -656,37 +658,36 @@ function showStar(key,q){
   let armKey=q.get('arm');
   if(!armKey||w.arms.indexOf(armKey)<0)armKey=(arm&&w.arms.indexOf(arm.key)>=0)?arm.key:w.arms[0];
   document.title=w.title+' · Chrysanthemum Vault';
-  const same=star&&star.w===w;
+  const same=star&&star.w===w,armName=T[armKey].name.replace(' ',' ');
   star={w:w,armKey:armKey};
-  $('star-back').textContent='← The '+T[armKey].name.replace(' ',' ')+' arm';$('star-back').href='#/arm/'+armKey;
+  /* the way back: The Galaxy / the arm / this work */
+  $('star-back').textContent=armName;$('star-back').href='#/arm/'+armKey;$('star-crumb').textContent=w.title;
+  $('star-back2').textContent='← Back along the '+armName+' arm';$('star-back2').href='#/arm/'+armKey;
   $('star-id').textContent=w.id;$('star-title').textContent=w.title;
-  $('star-sub').textContent=[w.date||(w.wip?'':'Undated'),V.CLS[w.cls],w.status].filter(Boolean).join(' · ');
+  $('star-sub').textContent=[w.label,w.date||(w.wip?'In progress':'Undated')].filter(Boolean).join(' · ');
   $('star-gallery').href='gallery.html#/object/'+w.key;
   /* neighbours on this arm, in the order the arm is walked */
   const list=(arm&&arm.key===armKey&&arm.order.length)?arm.order.map(i=>arm.stars[i].w):V.inArm(armKey);
   const at=list.indexOf(w);
   setNav($('star-prev'),at>0?list[at-1]:null,armKey);setNav($('star-next'),at>=0&&at<list.length-1?list[at+1]:null,armKey);
   if(same)return;
-  /* the frames: the work itself, then the pictures behind it, references first and then the making */
-  const left=$('star-left'),right=$('star-right'),body=$('star-body'),stage=$('star-stage');
-  left.textContent='';right.textContent='';body.textContent='';
+  const left=$('star-left'),right=$('star-right'),mid=$('star-main'),body=$('star-body'),stage=$('star-stage');
+  left.textContent='';right.textContent='';mid.textContent='';body.textContent='';
   const frame=(p,name,sub,main)=>{
     const b=el('button',{type:'button',class:'frame'+(main?' main':''),'aria-label':name+': look closer',style:main?'--w:'+w.w+';--h:'+w.h:null},el('img',{src:main?w.full:(p.thumb||p.src),alt:p.alt||'',loading:main?null:'lazy'}));
     b.addEventListener('click',()=>V.zoom(main?w.full:p.src,p.alt));
     return el('figure',{class:'fr'+(main?' main':'')},[b,el('figcaption',{},[el('span',{class:'fn'},name),sub?el('span',{class:'fs'},sub):null])]);
   };
+  /* the work at the centre; then the pictures behind it, references first and then the making,
+     down the left side and then down the right, three to a side when there are six */
   const main=frame(w,w.wip?'As it stands':'The finished work',w.id,true),ents=[{fig:main,heart:true}];
-  right.appendChild(main);
-  /* six frames stand round the flower at most: references and stages share them evenly, and
-     every picture is in the sections below */
+  mid.appendChild(main);
+  /* six frames stand round the flower at most, three to a side: references and stages share
+     them evenly, and every picture is in the sections below */
   const nr=Math.min(w.refs.length,Math.max(3,6-w.process.length)),np=Math.min(w.process.length,6-nr);
   const pics=w.refs.slice(0,nr).map((p,i)=>[p,'Reference'+(w.refs.length>1?' '+ROMAN[i]:'')]).concat(w.process.slice(0,np).map((p,i)=>[p,'In progress'+(w.process.length>1?' '+ROMAN[i]:'')]));
-  $('star-hint').textContent='This star has opened into a flower of its own. '+(pics.length
-    ?'Lines from its petals lead to the pictures behind the work, and a line from its heart to the work itself. Choose any picture to look closer.'
-    :'A line from its heart leads to the work itself. Choose the picture to look closer.');
-  /* each picture goes to whichever side is the shorter so far */
-  let hl=$('star-text').offsetHeight+30,hr=Math.min(430,300*w.h/w.w)+86;
-  pics.forEach(x=>{const fig=frame(x[0],x[1],null,false);if(hl<=hr){left.appendChild(fig);hl+=190;}else{right.appendChild(fig);hr+=190;}ents.push({fig:fig});});
+  const half=Math.ceil(pics.length/2);
+  pics.forEach((x,i)=>{const fig=frame(x[0],x[1],null,false);(i<half?left:right).appendChild(fig);ents.push({fig:fig});});
   /* the entry in full, in order; nothing is folded away */
   V.sections(w).forEach(s=>{body.appendChild(el('h2',{class:'sec'},s.title));body.appendChild(V.section(w,s.id,k=>'#/arm/'+k));});
   if(window.ChrysanthemumBloom){
