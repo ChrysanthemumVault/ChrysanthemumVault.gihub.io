@@ -270,7 +270,7 @@ footer{border-top:1px solid var(--line-soft);padding:26px clamp(16px,4vw,48px);c
   .body.main .tag{width:240px}
   .body.moon .tag{width:116px}
   .system.tight .body.moon .tag{width:84px}
-  .body.moon .tn{font-size:13px}
+  .body.moon .tn{font-size:13px;letter-spacing:.06em}
   .body.main .tn{font-size:15px}
   .backlink{margin-left:0;width:100%}
 }
