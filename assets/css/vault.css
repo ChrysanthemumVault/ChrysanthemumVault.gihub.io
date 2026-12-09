@@ -71,7 +71,7 @@ details.fwrap summary:hover,details.fwrap summary:focus-visible{border-color:var
 .openpetal.on{opacity:1}
 .stage.unsettled .openpetal{opacity:0}
 .tipray.sel{opacity:1;stroke-width:1.5}
-.ent{position:absolute;left:0;top:0;width:min-content;background:none;border:0;padding:4px 6px;margin:0;cursor:pointer;text-align:center;color:inherit;font:inherit;line-height:1.15;transition:opacity .4s;will-change:transform}
+.ent{position:absolute;left:0;top:0;width:min-content;background:none;border:0;padding:4px 6px;margin:0;cursor:pointer;text-align:center;color:inherit;font:inherit;line-height:1.15;transition:opacity .28s;will-change:transform}
 .ent .en{display:block;font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-bright);transition:color .2s,text-shadow .2s}
 .ent .en{padding-bottom:5px}
 .ent .ec{display:block;font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:12.5px;letter-spacing:.2em;color:var(--ink-dim);padding-top:6px;white-space:nowrap}
@@ -79,6 +79,7 @@ details.fwrap summary:hover,details.fwrap summary:focus-visible{border-color:var
 .ent.on .en,.ent:hover .en{color:#fff6d8;text-shadow:0 0 14px rgba(255,226,150,.75)}
 .stage.dimmed .ent:not(.on),.stage.dimmed .lead:not(.on),.stage.dimmed .tipray:not(.on){opacity:.42}
 .lead.on{stroke:#fff3cf;stroke-width:1.3}
+.stage.nameless .ent{opacity:0;pointer-events:none}
 .stage.unsettled .ent,.stage.unsettled .lead,.stage.unsettled .tipdot,.stage.unsettled .tipray{opacity:0;pointer-events:none}
 .replay{position:absolute;right:0;bottom:-6px;opacity:0;visibility:hidden;transition:opacity .5s;font-size:12px;padding:9px 13px;border-color:var(--line-soft);color:var(--ink-dim)}
 .replay.show{opacity:.8;visibility:visible}
@@ -116,14 +117,14 @@ details.fwrap.arrow[open] summary::after{content:'  ↓'}
 .field .grid{animation:gridin .9s ease backwards}
 @keyframes gridin{from{opacity:0}to{opacity:1}}
 /* a stalk from each star's place on the disc: solid above the plane, dotted below it */
-.stalk{fill:none;stroke:rgba(232,201,122,.62);stroke-width:1;transform-box:fill-box;transform-origin:50% 100%;transition:stroke .2s,opacity .3s;animation:rise .6s cubic-bezier(.2,.8,.3,1) backwards;animation-delay:calc(var(--i)*42ms + 200ms)}
+.stalk{fill:none;stroke:rgba(232,201,122,.62);stroke-width:1;transform-box:fill-box;transform-origin:50% 100%;transition:stroke .2s,opacity .3s;animation:rise .6s cubic-bezier(.2,.8,.3,1) backwards;animation-delay:calc(var(--i)*16ms + 80ms)}
 .stalk.below{stroke-dasharray:1.6 4.4;stroke-linecap:round;stroke-width:1.5;transform-origin:50% 0}
 .stalk.on,.stalk.hov{stroke:#fff3cf}
 @keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
-.foot{fill:var(--bg);stroke:rgba(232,201,122,.75);stroke-width:1;transition:opacity .3s;animation:labin .4s ease backwards;animation-delay:calc(var(--i)*42ms + 200ms)}
+.foot{fill:var(--bg);stroke:rgba(232,201,122,.75);stroke-width:1;transition:opacity .3s;animation:labin .4s ease backwards;animation-delay:calc(var(--i)*16ms + 80ms)}
 .foot.on{stroke:#fff3cf}
 .pthit{fill:transparent;pointer-events:auto;cursor:pointer}
-.pt{transform-box:fill-box;transform-origin:center;transition:transform .25s,opacity .3s;animation:ptin .7s cubic-bezier(.2,.9,.3,1.3) backwards;animation-delay:calc(var(--i)*42ms + 620ms)}
+.pt{transform-box:fill-box;transform-origin:center;transition:transform .25s,opacity .3s;animation:ptin .7s cubic-bezier(.2,.9,.3,1.3) backwards;animation-delay:calc(var(--i)*16ms + 300ms)}
 .pt .halo{animation:twinkle 4.8s ease-in-out infinite;animation-delay:var(--tw)}
 .pt .core{fill:#fff6d8}
 .pt .ray{stroke:#fff3cf;stroke-width:1;opacity:.8}
@@ -134,10 +135,10 @@ details.fwrap.arrow[open] summary::after{content:'  ↓'}
 @keyframes ptin{from{opacity:0;transform:scale(.1)}to{opacity:1;transform:scale(1)}}
 @keyframes twinkle{0%,100%{opacity:.5}50%{opacity:1}}
 /* the elbow line, and the name on it: the title over the line, the catalogue number under it */
-.lead2{fill:none;stroke:rgba(232,201,122,.55);stroke-width:1;stroke-dasharray:var(--len);transition:stroke .2s,opacity .3s;animation:draw .55s ease backwards;animation-delay:calc(var(--i)*42ms + 760ms)}
+.lead2{fill:none;stroke:rgba(232,201,122,.55);stroke-width:1;stroke-dasharray:var(--len);transition:stroke .2s,opacity .3s;animation:draw .55s ease backwards;animation-delay:calc(var(--i)*16ms + 420ms)}
 .lead2.on,.lead2.hov{stroke:#fff3cf;stroke-width:1.3}
 @keyframes draw{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:0}}
-.slab{position:absolute;left:0;top:0;display:block;width:max-content;-webkit-user-drag:none;text-decoration:none;line-height:1.14;color:var(--ivory);background:rgba(13,15,20,.74);box-shadow:0 0 12px 7px rgba(13,15,20,.74);transition:opacity .3s;animation:labin .6s ease backwards;animation-delay:calc(var(--i)*42ms + 860ms)}
+.slab{position:absolute;left:0;top:0;display:block;width:max-content;-webkit-user-drag:none;text-decoration:none;line-height:1.14;color:var(--ivory);background:rgba(13,15,20,.74);box-shadow:0 0 12px 7px rgba(13,15,20,.74);transition:opacity .3s;animation:labin .3s ease backwards;animation-delay:calc(var(--i)*16ms + 560ms)}
 .slab .stt{display:block;font-size:19px;padding:0 5px 4px;color:var(--ivory);border-bottom:1px solid rgba(232,201,122,.55);transition:color .2s,text-shadow .2s,border-color .2s}
 .slab .sid{display:block;font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:13.5px;letter-spacing:.2em;color:#bf9d50;padding:5px 5px 2px}
 .slab.left{text-align:right}
