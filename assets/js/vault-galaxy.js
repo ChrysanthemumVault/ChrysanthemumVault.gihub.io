@@ -68,20 +68,25 @@ function labelled(stage,opt){
   function measure(){ents.forEach(e=>{if(e.btn.offsetWidth){const n=e.btn.firstChild;e.w=e.btn.offsetWidth;e.h=e.btn.offsetHeight;e.ry=n.offsetTop+n.offsetHeight;}});layout(bloom);}
   function layout(api){
     if(!api.size())return;                               // the flower is not on screen
-    /* The names do not arrive with the petals. When the flower has been watched opening, its
-       arms are drawn bare a few seconds after the last petal is out, and the names are written
-       on them a moment later; from that moment they can be chosen. A flower found already
-       open shows its arms at once and its names straight after. */
+    /* Read as a console coming to life. Each arm draws itself while its petal is still
+       unfurling and its dust is setting out: first the line its name will stand on, then the
+       slant reaching in toward the flower, so that it meets the petal's tip as the petal
+       arrives, with no name on it yet. When the last of those petals is out the names are
+       written on, one after another, and can be chosen. A flower found already open has its arms at once and its names straight after. */
     const ok=api.opened(),now=performance.now();
-    if(!ok){if(!shutAt)shutAt=now;since=0;}
+    if(!ok&&!shutAt)shutAt=now;
+    let drawn=0,least=1;
+    ents.forEach(e=>{const u=api.unfurled?api.unfurled(e.floret):(ok?1:0);e.r=Math.max(0,Math.min(1,(u-.68)/.32));e.tipOn=Math.max(0,Math.min(1,(u-.92)/.08));if(e.r>0)drawn++;least=Math.min(least,u);});
+    if(least<.999)since=0;
     else if(!since){
       shut=shutAt>0&&now-shutAt>1500;shutAt=0;since=now;          // watched opening only if it stood closed a while, not for a first frame
-      const a=shut?2600:120,b=a+(shut?1100:380);setTimeout(()=>layout(bloom),a+20);setTimeout(()=>layout(bloom),b+20);
+      ents.slice().sort((x,y)=>x.psi-y.psi).forEach((e,k)=>{e.btn.style.transitionDelay=(shut?k*90:0)+'ms';});
+      setTimeout(()=>layout(bloom),320);setTimeout(()=>ents.forEach(e=>{e.btn.style.transitionDelay='';}),2200);
     }
-    const wait=shut?2600:120,arms=ok&&now-since>=wait,names=arms&&now-since>=wait+(shut?1100:380);
-    stage.classList.toggle('unsettled',!arms);
-    stage.classList.toggle('nameless',arms&&!names);
-    if(!ok||!ents.length)return;
+    const names=since>0&&now-since>=(shut?150:300);
+    stage.classList.toggle('unsettled',!drawn);
+    stage.classList.toggle('nameless',!names);
+    if(!drawn||!ents.length)return;
     const c=api.centre(),S=api.size(),n=ents.length,TAU=2*Math.PI;
     let i,it,e,mw=0,mh=0;
     for(i=0;i<n;i++){mw=Math.max(mw,ents[i].w);mh=Math.max(mh,ents[i].h);}
@@ -123,7 +128,11 @@ function labelled(stage,opt){
       e=ents[i];const p=e.p,dx=Math.cos(e.psi),dy=Math.sin(e.psi),ax=c[0]+rx*dx,ay=c[1]+ry*dy,at=seat(e);
       e.btn.style.transform='translate('+f(at[0])+'px,'+f(at[1])+'px)';
       const line=at[1]+e.ry,x1=at[0]-5,x2=at[0]+e.w+5,jx=(x1+x2)/2-Math.tanh(dx*9)*(x2-x1)/2;
-      e.path.setAttribute('d','M'+f(p[0])+','+f(p[1])+' L'+f(jx)+','+f(line)+' M'+f(x1)+','+f(line)+' H'+f(x2));
+      const nearX=Math.abs(jx-x1)<Math.abs(jx-x2)?x1:x2,farX=nearX===x1?x2:x1;
+      e.path.setAttribute('d','M'+f(farX)+','+f(line)+' H'+f(nearX)+' M'+f(jx)+','+f(line)+' L'+f(p[0])+','+f(p[1]));
+      /* the arm is drawn as far as its petal has earned: the line first, then the slant in to the tip; the tip lights as they meet */
+      if(!e.pl){e.path.setAttribute('pathLength','1');e.path.style.strokeDasharray='1';e.pl=1;}
+      e.path.style.strokeDashoffset=f(1-e.r);e.ray.style.opacity=e.dot.style.opacity=e.tipOn<1?f(e.tipOn):'';
       e.dot.setAttribute('cx',f(p[0]));e.dot.setAttribute('cy',f(p[1]));
       e.ray.setAttribute('d','M'+f(p[0]-7)+','+f(p[1])+' H'+f(p[0]+7)+' M'+f(p[0])+','+f(p[1]-7)+' V'+f(p[1]+7));
       e.hit.setAttribute('cx',f(p[0]));e.hit.setAttribute('cy',f(p[1]));
