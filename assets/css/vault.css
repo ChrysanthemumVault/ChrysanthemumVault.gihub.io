@@ -63,6 +63,7 @@ details.fwrap summary:hover,details.fwrap summary:focus-visible{border-color:var
 .stage.zoom{transform:scale(2.6);opacity:0}
 .lead{fill:none;stroke:rgba(232,201,122,.55);stroke-width:1;transition:stroke .25s,opacity .4s}
 .tipdot{fill:#fff3cf;transition:opacity .4s}
+.seedpt{fill:#fff6d8;filter:drop-shadow(0 0 5px rgba(255,226,150,.95));pointer-events:none}
 .tipray{stroke:#fff3cf;stroke-width:1;opacity:.75;transition:opacity .4s}
 .hit{fill:transparent;pointer-events:auto;cursor:pointer}
 .glowpetal{fill:rgba(255,236,176,.30);stroke:#fff3cf;stroke-width:1.4;filter:drop-shadow(0 0 7px rgba(255,226,150,.9));opacity:0;transition:opacity .3s;pointer-events:none}

@@ -52,8 +52,8 @@ function labelled(stage,opt){
     ents=entries.map((d,i)=>{
       const btn=el('button',{type:'button',class:'ent','aria-label':d.say||d.name},[el('span',{class:'en'},d.name),d.sub?el('span',{class:'ec'},d.sub):null]);
       const e={d:d,floret:picks[i],btn:btn,idx:i,w:150,h:60,ry:40,p:[0,0],psi:0,
-        path:svg('path',{class:'lead'}),ray:svg('path',{class:'tipray'}),dot:svg('circle',{class:'tipdot',r:2.2}),hit:svg('circle',{class:'hit',r:22})};
-      [e.path,e.ray,e.dot,e.hit].forEach(x=>overlay.appendChild(x));labels.appendChild(btn);
+        path:svg('path',{class:'lead'}),ray:svg('path',{class:'tipray'}),dot:svg('circle',{class:'tipdot',r:2.2}),seed:svg('circle',{class:'seedpt',r:2.6}),hit:svg('circle',{class:'hit',r:22})};
+      [e.path,e.ray,e.dot,e.seed,e.hit].forEach(x=>overlay.appendChild(x));labels.appendChild(btn);
       btn.addEventListener('pointerenter',()=>setActive(e));btn.addEventListener('pointerleave',release);
       btn.addEventListener('focus',()=>setActive(e));btn.addEventListener('blur',release);
       btn.addEventListener('click',()=>d.choose(e));
@@ -68,19 +68,20 @@ function labelled(stage,opt){
   function measure(){ents.forEach(e=>{if(e.btn.offsetWidth){const n=e.btn.firstChild;e.w=e.btn.offsetWidth;e.h=e.btn.offsetHeight;e.ry=n.offsetTop+n.offsetHeight;}});layout(bloom);}
   function layout(api){
     if(!api.size())return;                               // the flower is not on screen
-    /* Read as a console coming to life. Each arm draws itself while its petal is still
-       unfurling and its dust is setting out: first the line its name will stand on, then the
-       slant reaching in toward the flower, so that it meets the petal's tip as the petal
-       arrives, with no name on it yet. When the last of those petals is out the names are
-       written on, one after another, and can be chosen. A flower found already open has its arms at once and its names straight after. */
+    /* Read as a console coming to life. As a petal begins to open, a point leaves the heart
+       of the flower and travels out to where that petal's name will stand. There it becomes
+       the arm: the line the name will stand on, then the slant reaching in to where the
+       petal's tip will come to rest, so every arm is in place before the petals have settled,
+       with no name on it yet. As the last of those petals comes out the names are written on,
+       one after another, and can be chosen. A flower found already open has its arms at once and its names straight after. */
     const ok=api.opened(),now=performance.now();
     if(!ok&&!shutAt)shutAt=now;
     let drawn=0,least=1;
-    ents.forEach(e=>{const u=api.unfurled?api.unfurled(e.floret):(ok?1:0);e.r=Math.max(0,Math.min(1,(u-.68)/.32));e.tipOn=Math.max(0,Math.min(1,(u-.92)/.08));if(e.r>0)drawn++;least=Math.min(least,u);});
-    if(least<.999)since=0;
+    ents.forEach(e=>{const u=api.unfurled?api.unfurled(e.floret):(ok?1:0);e.g=Math.max(0,Math.min(1,(u-.02)/.3));e.r=Math.max(0,Math.min(1,(u-.32)/.4));e.tipOn=Math.max(0,Math.min(1,(u-.72)/.1));if(e.g>0)drawn++;least=Math.min(least,u);});
+    if(least<.9)since=0;
     else if(!since){
       shut=shutAt>0&&now-shutAt>1500;shutAt=0;since=now;          // watched opening only if it stood closed a while, not for a first frame
-      ents.slice().sort((x,y)=>x.psi-y.psi).forEach((e,k)=>{e.btn.style.transitionDelay=(shut?k*90:0)+'ms';});
+      ents.slice().sort((x,y)=>x.psi-y.psi).forEach((e,k)=>{e.btn.style.transitionDelay=(shut?k*55:0)+'ms';});
       setTimeout(()=>layout(bloom),320);setTimeout(()=>ents.forEach(e=>{e.btn.style.transitionDelay='';}),2200);
     }
     const names=since>0&&now-since>=(shut?150:300);
@@ -133,6 +134,10 @@ function labelled(stage,opt){
       /* the arm is drawn as far as its petal has earned: the line first, then the slant in to the tip; the tip lights as they meet */
       if(!e.pl){e.path.setAttribute('pathLength','1');e.path.style.strokeDasharray='1';e.pl=1;}
       e.path.style.strokeDashoffset=f(1-e.r);e.ray.style.opacity=e.dot.style.opacity=e.tipOn<1?f(e.tipOn):'';
+      /* the point on its way out from the heart; it rests at the elbow while the arm is drawn, then goes out */
+      const k=e.g*e.g*(3-2*e.g);
+      e.seed.setAttribute('cx',f(c[0]+(jx-c[0])*k));e.seed.setAttribute('cy',f(c[1]+(line-c[1])*k));
+      e.seed.style.opacity=e.g<=0?'0':f(1-e.tipOn);
       e.dot.setAttribute('cx',f(p[0]));e.dot.setAttribute('cy',f(p[1]));
       e.ray.setAttribute('d','M'+f(p[0]-7)+','+f(p[1])+' H'+f(p[0]+7)+' M'+f(p[0])+','+f(p[1]-7)+' V'+f(p[1]+7));
       e.hit.setAttribute('cx',f(p[0]));e.hit.setAttribute('cy',f(p[1]));
