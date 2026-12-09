@@ -555,18 +555,19 @@ function dark(){
   if(arm.lit==null)return;
   lit(arm.stars[arm.lit]).forEach(x=>x.classList.remove('on'));arm.lit=null;pos();
 }
-/* choosing a star: the chart rushes toward it and the point flares, as the opening does */
+/* choosing a star: a reticle closes on it and blinks, as a navigator's chart marks a system, and then the chart gives way to that system */
+let going=0;
 function travel(star){
+  if(going)return;
   arm.scrollY=window.scrollY;arm.left=star.w;
   const to='#/star/'+star.w.key+'?arm='+arm.key;
   if(reduce){location.hash=to;return;}
   const host=$('armfield'),r=host.getBoundingClientRect();
-  host.style.transformOrigin=f(star.x)+'px '+f(star.y)+'px';host.classList.add('leaving');
-  const fl=el('div',{class:'flash','aria-hidden':'true'});
-  fl.style.setProperty('--fx',f(r.left+star.x)+'px');fl.style.setProperty('--fy',f(r.top+star.y)+'px');
-  document.body.appendChild(fl);
-  setTimeout(()=>fl.remove(),900);
-  setTimeout(()=>{location.hash=to;},430);
+  const rt=el('div',{class:'reticle','aria-hidden':'true'});
+  rt.style.setProperty('--fx',f(r.left+star.x)+'px');rt.style.setProperty('--fy',f(r.top+star.y)+'px');
+  document.body.appendChild(rt);
+  going=setTimeout(()=>{host.style.transformOrigin=f(star.x)+'px '+f(star.y)+'px';host.classList.add('leaving');},900);
+  setTimeout(()=>{going=0;rt.remove();location.hash=to;},1180);
 }
 function applyFilters(){
   const st=arm.state;arm.order=[];
@@ -607,21 +608,21 @@ function choose(s){
   if(y<90||y>innerHeight-150)window.scrollTo({top:window.scrollY+y-innerHeight*.42,behavior:reduce?'auto':'smooth'});
 }
 
-/* ───────── ONE WORK: THE CATALOGUE ENTRY, AS A SOLAR SYSTEM ─────────
+/* ───────── ONE WORK: THE CATALOGUE ENTRY, AS A SOLAR SYSTEM SEEN FROM THE SIDE ─────────
    The entry's number, title and label line stand at the top left, and below them the work is
-   charted as a small solar system on a gold grid over a faint field of dust and stars. Time
-   runs along the grid from left to right. The first reference picture is the sun, the seed
-   the work grew from; any other references are planets without moons, each on a stalk above
-   or below the line. The work itself is the one large planet at the centre, and the stages of
-   its making are its moons, in the order they were made, travelling round it together so
-   that order never changes. Every picture is wrapped onto its sphere, every sphere carries
-   its name on an elbow line that rides with it, and every sphere opens its picture flat for a
-   close look. On a narrow screen the same bodies stand still in rows. Below, the whole entry
-   is set out in order. */
+   charted as a console would show a planetary system from the side: a gold grid over a faint
+   field of dust and stars, one level line across it, and the entry's number in the margin
+   left of an upright rule. The first reference picture is the sun, the seed, standing on the
+   rule. Any other references are planets on the line, all of one size, their names on elbow
+   lines above and below by turns. The work itself is the one large planet, toward the right,
+   and the stages of its making are its moons, each on a tilted path of its own round it,
+   numbered in the order they were made. Every picture is wrapped onto its sphere and every
+   sphere opens its picture flat for a close look. On a narrow screen the same bodies stand
+   still in rows. Below, the whole entry is set out in order. */
 const TAU=Math.PI*2,MAXP=6,MAXM=8;
 function orrery(stage){
   const canvas=stage.querySelector('canvas'),ctx=canvas.getContext('2d'),overlay=stage.querySelector('svg.leaders'),holder=stage.querySelector('.bodies');
-  let W=0,H=0,dpr=1,bg=null,bodies=[],work=null,stack=false,raf=0,last=0,clock=0,speed=1,held=0,born=0,settled=false,orbitTilt=0,L0=[-.5,-.42,.76];
+  let W=0,H=0,dpr=1,bg=null,bodies=[],work=null,stack=false,raf=0,last=0,clock=0,speed=1,held=0,born=0,settled=false,gut=0,L0=[-.5,-.42,.76];
   const ease=t=>1-Math.pow(1-t,3);
 
   /* a picture made ready for a sphere. A tall picture goes round four times and a wide one
@@ -696,14 +697,15 @@ function orrery(stage){
       H=Math.round(y+4);stage.style.height=H+'px';
     }else{
       stage.style.height='';W=stage.clientWidth;H=stage.clientHeight;
-      const R=Math.min(H*.25,W*.135);
-      main.x=W*.5;main.y=H*.5;main.r=R;
-      if(sun){sun.r=R*.52;sun.x=Math.max(sun.r+16,W*.085);sun.y=main.y;}
-      const slot=[[.225,.2,.34],[.36,.12,.27],[.09,.16,.28],[.075,.86,.3],[.87,.17,.3],[.925,.84,.28]];
-      pl.forEach((b,i)=>{const s=slot[i];b.x=W*s[0];b.y=H*s[1];b.r=R*s[2];});
-      const step=mo.length>1?Math.min(.38,.8/(mo.length-1)):0;
-      orbitTilt=5*Math.PI/180;
-      mo.forEach((b,i)=>{b.a=R*(1.5+i*step);b.e=.28;b.r=R*Math.min(.2,.15+i*.015);b.th0=Math.PI-(i+1)/(mo.length+1)*Math.PI;b.shelf=main.y+R+42+(i%Math.min(mo.length,4))*31;});
+      const R=Math.min(H*.25,W*.125),y0=Math.round(H*.5);
+      gut=Math.max(92,Math.min(132,W*.105));
+      main.x=W*.71;main.y=y0;main.r=R;
+      if(sun){sun.r=R*.55;sun.x=gut+sun.r*.62;sun.y=y0;}
+      const step=mo.length>1?Math.min(.2,.5/(mo.length-1)):0,tilts=[-35,30,-65,60,-48,42,-78,74],ph=[-.45,.4,.1,-.2,.5,-.55,.25,0];
+      mo.forEach((b,i)=>{b.a=R*(1.7+i*step);b.e=.3;b.r=R*.17;b.inc=tilts[i%8]*Math.PI/180;b.th0=(i%2?Math.PI:0)+ph[i%8];b.per=70*Math.pow(b.a/R,1.5);});
+      /* the planets share the stretch of line between the sun and the reach of the outermost moon */
+      const x0=sun?sun.x+sun.r+34:gut+30,x1=main.x-Math.max(R*1.25,...mo.map(b=>b.a*Math.abs(Math.cos(b.inc))+b.a*b.e*Math.abs(Math.sin(b.inc))+b.r))-28,cell=(x1-x0)/Math.max(1,pl.length),rp=Math.max(10,Math.min(R*.3,cell*.36));
+      pl.forEach((b,i)=>{b.r=rp;b.x=x0+cell*(i+.5);b.y=y0;b.up=i%2===0;});
     }
     /* the light falls from the sun; with no sun, from the upper left */
     bodies.forEach(b=>{
@@ -715,21 +717,22 @@ function orrery(stage){
     backdrop(sun,pl,main,mo);
     tags();
   }
-  /* the moons travel together, at one pace, so the order they were made in is the order they pass in */
+  /* each moon keeps to its own tilted path; seen from the side a path is a narrow oval, and a moon passes now before the planet, now behind it */
   function moons(t){
     if(stack)return;
-    const main=bodies.filter(b=>b.kind==='main')[0],ct=Math.cos(orbitTilt),st=Math.sin(orbitTilt);
+    const main=bodies.filter(b=>b.kind==='main')[0];
     bodies.forEach(b=>{
       if(b.kind!=='moon')return;
-      const th=b.th0-t*TAU/200,ex=b.a*Math.cos(th),ey=b.a*b.e*Math.sin(th);
-      b.x=main.x+ex*ct+ey*st;b.y=main.y-ex*st+ey*ct;b.z=Math.sin(th);b.s=1+.08*b.z;
-      b.away=b.z<0&&Math.hypot(b.x-main.x,b.y-main.y)<main.r+b.r*.4;
+      const th=b.th0+t*TAU/b.per,ex=b.a*Math.cos(th),ey=b.a*b.e*Math.sin(th),ct=Math.cos(b.inc),st=Math.sin(b.inc);
+      b.x=main.x+ex*ct-ey*st;b.y=main.y+ex*st+ey*ct;b.z=Math.sin(th);b.s=1+.08*b.z;
+      const d=Math.hypot(b.x-main.x,b.y-main.y);
+      b.away=b.z<0&&d<main.r+b.r*.3;b.mute=d<main.r+b.r*.2;
     });
   }
   function path(c,b,from,to){
-    const ct=Math.cos(orbitTilt),st=Math.sin(orbitTilt),main=bodies.filter(x=>x.kind==='main')[0];
+    const ct=Math.cos(b.inc),st=Math.sin(b.inc),main=bodies.filter(x=>x.kind==='main')[0];
     c.beginPath();
-    for(let i=0;i<=48;i++){const th=from+(to-from)*i/48,ex=b.a*Math.cos(th),ey=b.a*b.e*Math.sin(th),x=main.x+ex*ct+ey*st,y=main.y-ex*st+ey*ct;if(i)c.lineTo(x,y);else c.moveTo(x,y);}
+    for(let i=0;i<=48;i++){const th=from+(to-from)*i/48,ex=b.a*Math.cos(th),ey=b.a*b.e*Math.sin(th),x=main.x+ex*ct-ey*st,y=main.y+ex*st+ey*ct;if(i)c.lineTo(x,y);else c.moveTo(x,y);}
     c.stroke();
   }
   /* what does not move: the dust and stars, the grid, the line of time, the stalks, the sun's light */
@@ -751,22 +754,23 @@ function orrery(stage){
       c.fillRect(x,y,s,s);
     }
     /* the grid: square cells counted out from the work's own centre, every fourth line a little stronger */
-    const g=Math.max(26,Math.round(W/(stack?12:28))),gold='232,201,122';
+    const g=Math.max(26,Math.round(W/(stack?12:28))),gold='232,201,122',gx=stack?main.x:gut;
     c.lineWidth=1;
-    for(let k=Math.ceil(-main.x/g);main.x+k*g<W;k++){const x=Math.round(main.x+k*g)+.5;c.strokeStyle='rgba('+gold+','+(k%4?.07:.16)+')';c.beginPath();c.moveTo(x,0);c.lineTo(x,H);c.stroke();}
+    for(let k=Math.ceil(-gx/g);gx+k*g<W;k++){const x=Math.round(gx+k*g)+.5;c.strokeStyle='rgba('+gold+','+(k%4?.07:.16)+')';c.beginPath();c.moveTo(x,0);c.lineTo(x,H);c.stroke();}
     for(let k=Math.ceil(-main.y/g);main.y+k*g<H;k++){const y=Math.round(main.y+k*g)+.5;c.strokeStyle='rgba('+gold+','+(k%4?.07:.16)+')';c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke();}
     if(!stack){
-      /* the line of time, ticked at every cell, and each planet's stalk down or up to it */
-      const y=Math.round(main.y)+.5;
-      c.strokeStyle='rgba('+gold+',.46)';c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke();
-      c.strokeStyle='rgba('+gold+',.5)';c.beginPath();
-      for(let k=Math.ceil(-main.x/g);main.x+k*g<W;k++){const x=Math.round(main.x+k*g)+.5,h=k%4?3:7;c.moveTo(x,y-h);c.lineTo(x,y+h);}
+      /* the level line, ticked and numbered from the rule; the upright rule; the entry's number and its arm in the margin */
+      const y=Math.round(main.y)+.5,x0=Math.round(gut)+.5;
+      c.strokeStyle='rgba('+gold+',.5)';c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.moveTo(x0,0);c.lineTo(x0,H);c.stroke();
+      c.strokeStyle='rgba('+gold+',.55)';c.beginPath();
+      c.font="12px 'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif";c.textAlign='center';c.fillStyle='rgba('+gold+',.42)';
+      for(let k=1;gut+k*g<W;k++){const x=Math.round(gut+k*g)+.5,h=k%4?3:7;c.moveTo(x,y-h);c.lineTo(x,y+h);if(k%4===0)c.fillText(('00'+k).slice(-3),x,H-10);}
       c.stroke();
-      pl.forEach(b=>{
-        const x=Math.round(b.x)+.5;
-        c.strokeStyle='rgba('+gold+',.4)';c.setLineDash([2,4]);c.beginPath();c.moveTo(x,b.y);c.lineTo(x,y);c.stroke();c.setLineDash([]);
-        c.fillStyle='rgba(255,243,207,.9)';c.beginPath();c.arc(x,y,2.4,0,TAU);c.fill();
-      });
+      const t=T[star.armKey];
+      c.textAlign='left';c.font="15px 'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif";
+      c.fillStyle='rgba(240,232,210,.92)';c.fillText(work.id,12,y-9);
+      c.fillStyle='rgba('+gold+',.7)';c.font="13px 'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif";
+      if(t&&t.num)c.fillText(V.code(t.num),12,y+20);
       c.strokeStyle='rgba('+gold+',.3)';c.setLineDash([1,5]);
       mo.forEach(b=>path(c,b,0,TAU));
       c.setLineDash([]);
@@ -821,20 +825,20 @@ function orrery(stage){
         const r=b.r*(b.s||1);
         b.btn.style.width=b.btn.style.height=f(2*r)+'px';
         b.btn.style.transform='translate('+f(b.x-r)+'px,'+f(b.y-r)+'px)';
-        if(b.away!==b.wasAway){b.wasAway=b.away;b.btn.classList.toggle('away',!!b.away);b.lead.classList.toggle('away',!!b.away);b.dot.classList.toggle('away',!!b.away);}
+        if(b.away!==b.wasAway){b.wasAway=b.away;b.btn.classList.toggle('away',!!b.away);}
         if(stack){b.tag.style.left=f(r-b.tw/2)+'px';b.tag.style.top=f(2*r+8)+'px';return;}
-        if(b.kind==='moon'){
-          /* a moon's line drops straight to a shelf below the planet and turns level under its name, so no name lies across the work */
-          const side=b.x+b.tw>W-6?-1:1,by=b.y+r;
-          b.tag.style.left=f((side>0?b.x:b.x-b.tw)-(b.x-r))+'px';b.tag.style.top=f(b.shelf-b.th-(b.y-r))+'px';
-          b.lead.setAttribute('d','M'+f(b.x)+','+f(by)+' V'+f(b.shelf)+' H'+f(b.x+side*b.tw));
-          b.dot.setAttribute('cx',f(b.x));b.dot.setAttribute('cy',f(by));
-          return;
-        }
         /* the elbow: out from the sphere's edge on a slant, then level under the name */
-        const up=b.kind!=='sun',k=b.kind==='main'?34:24,q=b.kind==='main'?.62:.7071;
-        let side=1;if(b.x+r*q+k+b.tw>W-6)side=-1;
+        /* a planet's name stands above or below the line by turns, the work's to its upper left, a moon's on the side away from its planet */
+        const moon=b.kind==='moon',up=moon?b.y<main.y:b.kind==='planet'?b.up:b.kind!=='sun',k=b.kind==='main'?34:moon?16:24,q=b.kind==='main'?.62:.7071;
+        let side=b.kind==='main'?-1:moon?(b.x<main.x?-1:1):1;
+        if(side>0&&b.x+r*q+k+b.tw>W-6)side=-1;
         const ex=b.x+side*r*q,ey=b.y+(up?-1:1)*r*Math.sqrt(1-q*q),kx=ex+side*k,ky=ey+(up?-k:k),tx=side>0?kx:kx-b.tw;
+        if(b.kind==='main')b.box=[tx-8,ky-b.th-6,tx+b.tw+8,ky+26];
+        else if(moon&&main.box){
+          /* a moon's name gives way while it would lie across the work's own name */
+          const m=main.box,hid=b.mute||(tx<m[2]&&tx+b.tw>m[0]&&ky-b.th<m[3]&&ky+4>m[1])||(b.x+r>m[0]&&b.x-r<m[2]&&b.y+r>m[1]&&b.y-r<m[3]);
+          if(hid!==b.wasMute){b.wasMute=hid;b.tag.classList.toggle('away',hid);b.lead.classList.toggle('away',hid);b.dot.classList.toggle('away',hid);}
+        }
         b.tag.style.left=f(tx-(b.x-r))+'px';b.tag.style.top=f(ky-b.th-(b.y-r))+'px';
         b.lead.setAttribute('d','M'+f(ex)+','+f(ey)+' L'+f(kx)+','+f(ky)+' H'+f(kx+side*b.tw));
         b.dot.setAttribute('cx',f(ex));b.dot.setAttribute('cy',f(ey));
@@ -906,7 +910,7 @@ function showStar(key,q){
   /* a line under the chart that says how to read it, fitted to what this work has */
   const nr=w.refs.length,np=w.process.length,what=w.wip?'the work as it stands':'the finished work';
   $('star-key').textContent=(nr||np)
-    ?'The large planet is '+what+'.'+(nr?' The sun is '+(nr>1?'the first reference it grew from, and the smaller planets are the other references.':'the reference it grew from.'):'')+(np?' Its moon'+(np>1?'s are the stages of its making, in order.':' is a stage of its making.'):'')+' Choose any of them to see its picture flat.'
+    ?'The large planet is '+what+'.'+(nr?' The sun is '+(nr>1?'the first reference it grew from, and the smaller planets are the other references.':'the reference it grew from.'):'')+(np?' Its moon'+(np>1?'s are the stages of its making, numbered in order.':' is a stage of its making.'):'')+' Choose any of them to see its picture flat.'
     :'The planet is '+what+'; choose it to see the picture flat. No reference or in-progress pictures have been added for this work yet.';
   /* the entry in full, in order; nothing is folded away */
   V.sections(w).forEach(s=>{body.appendChild(el('h2',{class:'sec'},s.title));body.appendChild(V.section(w,s.id,k=>'#/arm/'+k));});
