@@ -64,7 +64,7 @@ function labelled(stage,opt){
   function measure(){ents.forEach(e=>{if(e.btn.offsetWidth){e.w=e.btn.offsetWidth;e.h=e.btn.offsetHeight;}});layout(bloom);}
   function layout(api){
     if(!api.size())return;                               // the flower is not on screen
-    const ok=api.settled();
+    const ok=api.opened();   // the names arrive with the petals and ride them as the flower leans over
     stage.classList.toggle('unsettled',!ok);
     if(!ok||!ents.length)return;
     const c=api.centre(),S=api.size(),n=ents.length,TAU=2*Math.PI;
