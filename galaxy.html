@@ -68,34 +68,35 @@
     <span class="pos" id="walk-pos" aria-live="polite"></span>
     <button class="btn" id="walk-next" type="button" aria-label="Next star">Next →</button>
     <a class="btn" id="arm-gallery" href="gallery.html">See this arm in the gallery</a>
+    <button class="btn" id="arm-reset" type="button" hidden>Reset the view</button>
   </div>
   <p class="legend"><span><i class="f"></i>Finished: above the plane</span><span><i class="w"></i>In progress: below the plane</span><span><i class="a"></i>Archive: not for sale, given, sold or lost</span></p>
   <ul class="armlist" id="arm-list" hidden></ul>
 </section>
 
-<!-- ONE WORK: the star opens into a bloom of its own, a named petal for each part and each theme -->
+<!-- ONE WORK: the catalogue entry. The star's own flower turns at the centre; the pictures behind the work stand round it -->
 <section id="v-star" hidden>
   <a class="back" id="star-back" href="#/">← The galaxy</a>
-  <div class="starhead">
-    <div>
-      <p class="w-id" id="star-id"></p>
-      <h1 class="w-title" id="star-title" tabindex="-1"></h1>
-      <p class="w-sub" id="star-sub"></p>
-      <p class="hint">This star has opened into a flower of its own. <span class="only-wide">Each named petal holds a part of the work, or leads to a theme it belongs to.</span><span class="only-narrow">Its petals are named beneath it: each holds a part of the work, or leads to a theme it belongs to.</span></p>
-      <div class="row">
-        <a class="btn" id="star-prev">← Previous star</a>
-        <a class="btn" id="star-next">Next star →</a>
-        <a class="btn" id="star-gallery" href="gallery.html">See it in the gallery</a>
+  <div class="entry unsettled" id="star-stage">
+    <canvas aria-hidden="true"></canvas>
+    <svg class="leaders" aria-hidden="true"></svg>
+    <div class="e-left">
+      <div id="star-text">
+        <p class="w-id" id="star-id"></p>
+        <h1 class="w-title" id="star-title" tabindex="-1"></h1>
+        <p class="w-sub" id="star-sub"></p>
+        <p class="hint" id="star-hint"></p>
+        <div class="row">
+          <a class="btn" id="star-prev">← Previous star</a>
+          <a class="btn" id="star-next">Next star →</a>
+          <a class="btn" id="star-gallery" href="gallery.html">See it in the gallery</a>
+        </div>
       </div>
+      <div class="frames" id="star-left"></div>
     </div>
-    <div class="stage own unsettled" id="star-stage">
-      <canvas aria-hidden="true"></canvas>
-      <svg class="leaders" aria-hidden="true"></svg>
-      <div class="labels"></div>
-    </div>
+    <div class="e-right"><div class="frames" id="star-right"></div></div>
   </div>
-  <div class="ptabs" id="star-tabs"></div>
-  <div class="panel" id="star-panel"></div>
+  <div id="star-body"></div>
 </section>
 </main>
 

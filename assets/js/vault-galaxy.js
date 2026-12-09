@@ -1,9 +1,10 @@
 /* Chrysanthemum Vault: the galaxy.
    The bloom is the way in. Twelve of its long outer florets carry a theme's name on a fine
    gold leader. Choosing one opens that arm: a chart in galactic coordinates, a slanted disc with
-   each work a star on a stalk above or below it, its title and number on an elbow line. Choosing a star flares like
-   the opening and the star unfolds into a chrysanthemum of its own, whose named petals are
-   the parts of that work and the themes it belongs to. */
+   each work a star on a stalk above or below it, its title and number on an elbow line; the chart can be
+   taken hold of and tilted. Choosing a star flares like the opening and the star unfolds into a
+   chrysanthemum of its own at the centre of its catalogue entry, with the pictures behind the
+   work framed round it and a line from its heart to the work itself. */
 (function(){
 'use strict';
 const V=window.Vault,el=V.el,svg=V.svg,jump=V.jump,plural=V.plural,T=V.T;
@@ -22,8 +23,7 @@ function show(name){
 function hash01(str,salt){let h=2166136261^(salt||0);for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619);}return ((h>>>0)%100000)/100000;}
 
 /* ───────── A BLOOM WITH NAMES ON ITS PETALS ─────────
-   Used twice: for the galaxy, where the names are themes, and for each work, where they are
-   its parts and its themes. A name is written over a line and its number under it, and the line
+   Used for the galaxy, where the names are themes. A name is written over a line and its number under it, and the line
    bends down to the petal. The names sit on an oval drawn round the flower, each as near its
    own floret's tip as it can be while leaving its neighbours room, and travel round with the
    flower as it turns. Resting on a name stops the turning and lights its petal. */
@@ -256,51 +256,58 @@ function buildField(){
   }
   const H=lay.H,cx=lay.cx,cy=lay.cy,Rx=lay.Rx,Ry=lay.Ry;
   host.style.height=H+'px';
-  /* a little dust in the plane, thickest at the heart */
-  const k=Math.min(window.devicePixelRatio||1,1.5),cv=el('canvas',{class:'planedust',width:Math.round(W*k),height:Math.round(H*k),'aria-hidden':'true'});
+  /* The chart is a solid thing: the disc, each star's foot on it and its head above or below.
+     It is drawn from wherever it is looked at, so it can be taken hold of and tilted about its
+     centre. At rest it is seen exactly as it was laid out above. M turns the chart's own
+     directions (across the disc, up from it, toward its front) into across the screen, down
+     it, and toward the viewer. */
+  const se=Ry/Rx,ce=Math.sqrt(1-se*se),rest=[1,0,0,0,-ce,se,0,se,ce];
+  let M=rest.slice(),raf=0,going=0;
+  const pr=(X,Y,Z)=>[cx+M[0]*X+M[1]*Y+M[2]*Z,cy+M[3]*X+M[4]*Y+M[5]*Z];
+  const round=(X,Z,R,n)=>{let d='';for(let t=0;t<n;t++){const a=t*6.2832/n,p=pr(X+R*Math.cos(a),0,Z+R*Math.sin(a));d+=(t?'L':'M')+f(p[0])+','+f(p[1]);}return d+'Z';};
+  /* a little dust in the plane, thickest at the heart; laid flat, the disc is taller than the chart at rest */
+  const ext=Math.ceil(Math.max(0,Rx+24-cy,cy+Rx+24-H)),k=Math.min(window.devicePixelRatio||1,1.5);
+  const cv=el('canvas',{class:'planedust',width:Math.round(W*k),height:Math.round((H+2*ext)*k),style:'top:'+(-ext)+'px;height:'+(H+2*ext)+'px','aria-hidden':'true'});
   host.insertBefore(cv,host.firstChild);
-  const c=cv.getContext('2d'),r=rng(key);c.scale(k,k);
+  const c=cv.getContext('2d'),r=rng(key),dust=[];c.scale(k,k);
   for(let i=0,dots=Math.round(Rx*Ry/26);i<dots;i++){
-    const rr=Math.pow(r(),.72),a=r()*6.283,z=.4+r()*.5;
-    c.fillStyle=(r()<.3?'rgba(255,240,200,':'rgba(214,166,70,')+f(.1+.34*r()*(1-.55*rr))+')';
-    c.fillRect(cx+Rx*rr*Math.cos(a)-z,cy+Ry*rr*Math.sin(a)-z,2*z,2*z);
+    const rr=Math.pow(r(),.72),a=r()*6.283;
+    dust.push([Rx*rr*Math.cos(a),Rx*rr*Math.sin(a),.4+r()*.5,(r()<.3?'rgba(255,240,200,':'rgba(214,166,70,')+f(.1+.34*r()*(1-.55*rr))+')']);
   }
   const s=svg('svg',{viewBox:'0 0 '+W+' '+H,'aria-hidden':'true'});
   s.appendChild(svg('defs',{},svg('radialGradient',{id:'pt-halo'},[svg('stop',{offset:0,'stop-color':'#fff3cf','stop-opacity':.55}),svg('stop',{offset:.35,'stop-color':'#e8c97a','stop-opacity':.16}),svg('stop',{offset:1,'stop-color':'#e8c97a','stop-opacity':0})])));
   /* the plane: three rings and eight spokes, as on a chart of the nearest stars */
-  const grid=svg('g',{class:'grid'});
-  grid.appendChild(svg('ellipse',{class:'plane',cx:f(cx),cy:f(cy),rx:f(Rx),ry:f(Ry)}));
-  for(let q=1;q<=3;q++)grid.appendChild(svg('ellipse',{class:'ring'+(q===3?' rim':''),cx:f(cx),cy:f(cy),rx:f(Rx*q/3),ry:f(Ry*q/3)}));
-  for(let q=0;q<4;q++){const a=q*Math.PI/4,dx=Rx*Math.cos(a),dy=Ry*Math.sin(a);
-    grid.appendChild(svg('path',{class:'spoke',d:'M'+f(cx-dx)+','+f(cy-dy)+' L'+f(cx+dx)+','+f(cy+dy)}));}
+  const grid=svg('g',{class:'grid'}),plane=svg('path',{class:'plane'}),rings=[1,2,3].map(q=>svg('path',{class:'ring'+(q===3?' rim':'')})),spokes=[0,1,2,3].map(()=>svg('path',{class:'spoke'}));
+  [plane].concat(rings,spokes).forEach(x=>grid.appendChild(x));
   grid.appendChild(svg('circle',{class:'heart',cx:f(cx),cy:f(cy),r:2.6}));
   s.appendChild(grid);
   if(labs.length)host.insertBefore(s,labs[0]);else host.appendChild(s);
   const gStalk=svg('g'),gStar=svg('g'),gHit=svg('g');
   [gStalk,gStar,gHit].forEach(g=>s.appendChild(g));
   ws.forEach((w,i)=>{
-    const t=lay.st[i],x=t.fx,y=t.hy,d=Math.min(i,26),L=t.lab,a=small?null:labs[i];
-    const stalk=svg('path',{class:'stalk'+(t.up?'':' below'),d:'M'+f(x)+','+f(t.fy)+' V'+f(y+(t.up?4:-4)),style:'--i:'+d});
-    const foot=svg('ellipse',{class:'foot',cx:f(x),cy:f(t.fy),rx:3.6,ry:1.3,style:'--i:'+d});
+    const t=lay.st[i],d=Math.min(i,26),L=t.lab,a=small?null:labs[i];
+    const stalk=svg('path',{class:'stalk'+(t.up?'':' below'),style:'--i:'+d}),foot=svg('path',{class:'foot',style:'--i:'+d});
     const rad=w.stage==='arc'?2.1:2.9,ray=w.stage==='arc'?7:11;
     const g=svg('g',{class:'pt '+w.stage,style:'--i:'+d+';--tw:'+f(hash01(w.key,3)*4)+'s'},[
-      svg('circle',{class:'halo',cx:f(x),cy:f(y),r:w.stage==='arc'?11:17,fill:'url(#pt-halo)'}),
-      svg('path',{class:'ray',d:'M'+f(x-ray)+','+f(y)+' H'+f(x+ray)+' M'+f(x)+','+f(y-ray)+' V'+f(y+ray)}),
-      svg('circle',{class:'core',cx:f(x),cy:f(y),r:rad})]);
-    const hit=svg('circle',{class:'pthit',cx:f(x),cy:f(y),r:small?17:19});
-    let lead=null;
+      svg('circle',{class:'halo',r:w.stage==='arc'?11:17,fill:'url(#pt-halo)'}),
+      svg('path',{class:'ray',d:'M'+(-ray)+',0 H'+ray+' M0,'+(-ray)+' V'+ray}),
+      svg('circle',{class:'core',r:rad})]);
+    const gt=svg('g',{},g),hit=svg('circle',{class:'pthit',r:small?17:19});
+    let lead=null,o=null;
     if(a){
-      /* the elbow: a short slant from the star to the line that is ruled under the title */
+      /* the elbow: a short slant from the star to the line that is ruled under the title.
+         o keeps where the name, and the end of the slant, sit from the star's head */
       const lw=size[i][0],near=L.dir>0?L.x:L.x+lw;
-      lead=svg('path',{class:'lead2',d:'M'+f(x+L.dir*5)+','+f(y+(t.up?-3.5:3.5))+' L'+f(near)+','+f(L.ry),style:'--i:'+d});
-      lead.style.setProperty('--len',f(Math.hypot(near-x,L.ry-y)+2));
+      o=[L.x-t.fx,L.ry-size[i][1]-t.hy,near-t.fx,L.ry-t.hy,L.dir*5,t.up?-3.5:3.5,lw,size[i][1]+size[i][2]];
+      lead=svg('path',{class:'lead2',style:'--i:'+d});
+      lead.style.setProperty('--len',f(Math.hypot(o[2],o[3])+2));
       gStalk.appendChild(lead);
-      a.style.left=f(L.x)+'px';a.style.top=f(L.ry-size[i][1])+'px';a.style.width=f(lw)+'px';a.style.visibility='';
-      a.style.setProperty('--i',d);
+      a.style.width=f(lw)+'px';a.style.visibility='';a.style.setProperty('--i',d);a.setAttribute('draggable','false');
       if(L.dir<0)a.classList.add('left');
     }
-    gStalk.appendChild(stalk);gStalk.appendChild(foot);gStar.appendChild(g);gHit.appendChild(hit);
-    const star={w:w,i:i,a:a,g:g,stalk:stalk,foot:foot,lead:lead,hit:hit,li:null,x:x,y:y,ok:true};
+    gStalk.appendChild(stalk);gStalk.appendChild(foot);gStar.appendChild(gt);gHit.appendChild(hit);
+    /* m is the star in the chart's own space: across the disc, up from it, toward its front */
+    const star={w:w,i:i,a:a,g:g,gt:gt,stalk:stalk,foot:foot,lead:lead,hit:hit,li:null,x:t.fx,y:t.hy,ok:true,o:o,m:[t.fx-cx,(t.fy-t.hy)/ce,(t.fy-cy)/se]};
     /* the pointer only brightens a star; the chosen star is the one walked to or touched */
     const parts=[g,stalk,lead,a].filter(Boolean),hov=yes=>parts.forEach(p=>p.classList.toggle('hov',yes));
     hit.addEventListener('pointerenter',ev=>{if(ev.pointerType!=='touch')hov(true);});hit.addEventListener('pointerleave',()=>hov(false));
@@ -320,9 +327,101 @@ function buildField(){
     }
     arm.stars.push(star);
   });
+  /* everything is drawn from the chart as it is now turned */
+  function render(){
+    plane.setAttribute('d',round(0,0,Rx,72));
+    rings.forEach((x,q)=>x.setAttribute('d',round(0,0,Rx*(q+1)/3,72)));
+    spokes.forEach((x,q)=>{const a=q*Math.PI/4,p=pr(Rx*Math.cos(a),0,Rx*Math.sin(a));x.setAttribute('d','M'+f(2*cx-p[0])+','+f(2*cy-p[1])+' L'+f(p[0])+','+f(p[1]));});
+    c.clearRect(0,0,W,H+2*ext);
+    for(let i=0;i<dust.length;i++){const d=dust[i],p=pr(d[0],0,d[1]);c.fillStyle=d[3];c.fillRect(p[0]-d[2],p[1]+ext-d[2],2*d[2],2*d[2]);}
+    arm.stars.forEach(st=>{
+      const m=st.m,h=pr(m[0],m[1],m[2]),ft=pr(m[0],0,m[2]),dx=ft[0]-h[0],dy=ft[1]-h[1],len=Math.hypot(dx,dy)||1,cut=Math.min(4,len),o=st.o;
+      st.x=h[0];st.y=h[1];
+      st.stalk.setAttribute('d','M'+f(ft[0])+','+f(ft[1])+' L'+f(h[0]+dx/len*cut)+','+f(h[1]+dy/len*cut));
+      st.foot.setAttribute('d',round(m[0],m[2],3.6,10));
+      st.gt.setAttribute('transform','translate('+f(h[0])+','+f(h[1])+')');
+      st.hit.setAttribute('cx',f(h[0]));st.hit.setAttribute('cy',f(h[1]));
+      if(o){
+        st.lead.setAttribute('d','M'+f(h[0]+o[4])+','+f(h[1]+o[5])+' L'+f(h[0]+o[2])+','+f(h[1]+o[3]));
+        st.a.style.transform='translate('+f(h[0]+o[0])+'px,'+f(h[1]+o[1])+'px)';
+      }
+    });
+    /* In a tilted view two names may fall on the same place. The chosen star keeps its name,
+       then the arm's order decides; a name that would lie on one already written steps back
+       until there is room, and shows whenever its star is pointed at. */
+    const kept=[],shy=host.classList.contains('turned');
+    (arm.lit==null?arm.stars:[arm.stars[arm.lit]].concat(arm.stars.filter(x=>x.i!==arm.lit))).forEach(st=>{
+      const o=st.o;if(!o)return;
+      const R=[st.x+o[0]-5,st.y+o[1]-4,st.x+o[0]+o[6]+5,st.y+o[1]+o[7]+4];
+      const hide=shy&&st.ok&&kept.some(q=>R[0]<q[2]&&q[0]<R[2]&&R[1]<q[3]&&q[1]<R[3]);
+      st.a.classList.toggle('shy',hide);st.lead.classList.toggle('shy',hide);
+      if(!hide&&st.ok)kept.push(R);
+    });
+  }
+  const turned=yes=>{host.classList.toggle('turned',yes);$('arm-reset').hidden=!yes;};
+  /* a pull across the chart turns it about the upright of the screen; a pull up or down tips it forward or back */
+  arm.turn=(dx,dy)=>{
+    const a=dx*.008,b=dy*.008,ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b);
+    going++;
+    for(let j=0;j<3;j++){
+      const x=M[j],y=M[3+j],z=M[6+j],z2=ca*z-sa*x;
+      M[j]=ca*x+sa*z;M[3+j]=cb*y+sb*z2;M[6+j]=cb*z2-sb*y;
+    }
+    turned(true);
+    if(!raf)raf=requestAnimationFrame(()=>{raf=0;render();});
+  };
+  /* back to the view the chart was laid out for, where no name lies on another */
+  arm.reset=()=>{
+    const from=M.slice(),t0=performance.now(),mine=++going;
+    (function go(now){
+      if(mine!==going)return;                              // the chart was taken hold of again
+      const u=reduce?1:Math.min(1,(now-t0)/520),e=u*u*(3-2*u);
+      for(let j=0;j<9;j++)M[j]=from[j]+(rest[j]-from[j])*e;
+      /* keep the three directions square to one another on the way */
+      let n0=Math.hypot(M[0],M[1],M[2])||1;for(let j=0;j<3;j++)M[j]/=n0;
+      const dot=M[3]*M[0]+M[4]*M[1]+M[5]*M[2];for(let j=0;j<3;j++)M[3+j]-=dot*M[j];
+      n0=Math.hypot(M[3],M[4],M[5])||1;for(let j=0;j<3;j++)M[3+j]/=n0;
+      M[6]=M[4]*M[2]-M[5]*M[1];M[7]=M[5]*M[0]-M[3]*M[2];M[8]=M[3]*M[1]-M[4]*M[0];
+      if(u>=1){M=rest.slice();turned(false);}
+      render();
+      if(u<1)requestAnimationFrame(go);
+    })(t0);
+  };
+  turned(false);
+  render();
   /* once the stars have arrived they stay: coming back to the arm does not replay their entrance */
   setTimeout(()=>{if(arm&&arm.key===key)host.classList.add('still');},Math.min(n,26)*42+1500);
 }
+/* Taking hold of the chart. With a mouse, press and pull. Under a finger a quick stroke still
+   scrolls the page; resting the finger on the chart for a moment takes hold of it instead. */
+(function(){
+  const host=$('armfield');let drag=null,timer=0,let_go=0;
+  host.addEventListener('pointerdown',ev=>{
+    if(ev.button||!arm||!arm.turn)return;
+    const touch=ev.pointerType==='touch';
+    drag={id:ev.pointerId,x:ev.clientX,y:ev.clientY,on:false,held:!touch};
+    clearTimeout(timer);
+    if(touch)timer=setTimeout(()=>{if(drag){drag.held=true;host.classList.add('held');}},300);
+  });
+  host.addEventListener('pointermove',ev=>{
+    if(!drag||ev.pointerId!==drag.id)return;
+    const dx=ev.clientX-drag.x,dy=ev.clientY-drag.y;
+    if(!drag.on){
+      if(!drag.held){if(Math.hypot(dx,dy)>9){clearTimeout(timer);drag=null;}return;}      // a stroke: the page scrolls
+      if(Math.hypot(dx,dy)<4)return;
+      drag.on=true;host.classList.add('tilting');
+      try{host.setPointerCapture(ev.pointerId);}catch(e){}
+    }
+    drag.x=ev.clientX;drag.y=ev.clientY;arm.turn(dx,dy);
+  });
+  const end=()=>{clearTimeout(timer);if(drag&&drag.on)let_go=Date.now();drag=null;host.classList.remove('tilting','held');};
+  host.addEventListener('pointerup',end);host.addEventListener('pointercancel',end);
+  host.addEventListener('touchmove',ev=>{if(drag&&drag.held&&ev.cancelable)ev.preventDefault();},{passive:false});
+  host.addEventListener('contextmenu',ev=>{if(drag&&drag.held)ev.preventDefault();});
+  /* letting go after a tilt is not a choice of the star under the pointer */
+  host.addEventListener('click',ev=>{if(Date.now()-let_go<350){ev.preventDefault();ev.stopPropagation();}},true);
+  $('arm-reset').addEventListener('click',()=>{if(arm&&arm.reset)arm.reset();});
+})();
 /* Where everything goes. The feet are fixed by the spiral. Each head is then tried at every
    height its side of the plane allows, with its name to the left and to the right, and takes
    the place where the name lies over no other name, no star and not the disc, and over as few
@@ -443,7 +542,7 @@ function applyFilters(){
   });
   if(arm.lit!=null&&!arm.stars[arm.lit].ok)dark();
   const n=arm.ws.length,m=arm.order.length;
-  $('arm-count').textContent=m===n?plural(n,'work')+' on this arm. Finished works stand above the plane; works in progress hang below it.':'Showing '+m+' of '+plural(n,'work')+'. The others are dimmed.';
+  $('arm-count').textContent=m===n?plural(n,'work')+' on this arm. Finished works stand above the plane; works in progress hang below it. '+(matchMedia('(pointer:coarse)').matches?'Rest a finger on the chart, then drag, to tilt it.':'Press on the chart and drag to tilt it.'):'Showing '+m+' of '+plural(n,'work')+'. The others are dimmed.';
   $('walk-prev').disabled=$('walk-next').disabled=!m;
   pos();
 }
@@ -472,19 +571,78 @@ function choose(s){
   if(y<90||y>innerHeight-150)window.scrollTo({top:window.scrollY+y-innerHeight*.42,behavior:reduce?'auto':'smooth'});
 }
 
-/* ───────── ONE WORK: THE STAR'S OWN BLOOM ───────── */
+/* ───────── ONE WORK: THE CATALOGUE ENTRY ─────────
+   The star opens into a flower of its own, turning at the centre of the page, and nothing on
+   it is a button to somewhere else. The pictures behind the work (its references, its stages
+   in progress) stand in frames either side, each on an elbow line that follows a petal, and a
+   seventh line runs from the flower's heart to the work itself. Every frame opens its picture
+   for a close look. Below, the whole entry is set out in order: the work, its making, its
+   references, its label, and the themes it belongs to. */
+function framed(stage){
+  const overlay=stage.querySelector('svg.leaders'),canvas=stage.querySelector('canvas');
+  const bloom=ChrysanthemumBloom.mount(canvas,{startAt:29,scale:narrow()?.92:.7});
+  const cand=[];let ents=[];
+  for(let i=bloom.count-40;i<bloom.count;i++){const fl=bloom.floret(i);if(fl.outer&&!fl.stray)cand.push(i);}
+  /* entries: {fig, heart}. fig is the framed picture; heart marks the work itself */
+  function set(list){
+    overlay.textContent='';
+    ents=list.map(d=>{
+      const e={d:d,p:null,at:null,path:svg('path',{class:'lead'+(d.heart?' heart':'')}),dot:svg('circle',{class:'tipdot',r:d.heart?3.2:2.2})};
+      overlay.appendChild(e.path);overlay.appendChild(e.dot);return e;
+    });
+    measure();
+  }
+  /* where each line leaves its frame: the middle of the edge that faces the flower */
+  let off=0;
+  function measure(){
+    off=narrow()?0:Math.max(0,Math.min(110,(stage.offsetHeight-canvas.offsetHeight)/2));
+    canvas.style.top=narrow()?'':off+'px';
+    const g=stage.getBoundingClientRect(),mid=g.width/2;
+    ents.forEach(e=>{
+      const r=e.d.fig.firstChild.getBoundingClientRect(),left=r.left+r.width/2-g.left<mid;
+      e.at=r.width?[(left?r.right:r.left)-g.left,r.top+r.height/2-g.top,left?1:-1]:null;
+    });
+    layout(bloom);
+  }
+  function layout(api){
+    if(!api.size())return;                               // the flower is not on screen
+    const ok=api.opened();
+    stage.classList.toggle('unsettled',!ok);
+    if(!ok||!ents.length||narrow())return;
+    const c0=api.centre(),c=[c0[0],c0[1]+off],tips=cand.map(i=>{const p=api.tip(i);return [p[0],p[1]+off];}),taken={},low={};
+    /* each side is taken from the top down, and each line goes to the nearest petal below the
+       one before it, so the lines never cross; as the flower turns a line passes from petal to petal */
+    ents.slice().sort((a,b)=>(a.at?a.at[1]:0)-(b.at?b.at[1]:0)).forEach(e=>{
+      if(!e.at)return;
+      const ax=e.at[0],ay=e.at[1],side=e.at[2],kx=ax+side*34;
+      let t=c;
+      if(!e.d.heart){
+        let bd=1e9,bi=-1;const floor=low[side]==null?-1e9:low[side]+5;
+        tips.forEach((p,i)=>{if(taken[i]||(p[0]-c[0])*side>0||p[1]<floor)return;const d=Math.hypot(p[0]-kx,(p[1]-ay)*1.2);if(d<bd){bd=d;bi=i;}});
+        if(bi<0)tips.forEach((p,i)=>{if(taken[i])return;const d=Math.hypot(p[0]-kx,p[1]-ay);if(d<bd){bd=d;bi=i;}});
+        if(bi>=0){taken[bi]=1;t=tips[bi];low[side]=t[1];}
+      }
+      if(!e.p)e.p=[t[0],t[1]];else{e.p[0]+=(t[0]-e.p[0])*.14;e.p[1]+=(t[1]-e.p[1])*.14;}
+      e.path.setAttribute('d','M'+f(ax)+','+f(ay)+' H'+f(kx)+' L'+f(e.p[0])+','+f(e.p[1]));
+      e.dot.setAttribute('cx',f(e.p[0]));e.dot.setAttribute('cy',f(e.p[1]));
+    });
+  }
+  bloom.onFrame(layout);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(measure);
+  addEventListener('resize',measure);
+  return {bloom:bloom,set:set,measure:measure};
+}
 let star=null,own=null;
+const ROMAN=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
 function showStar(key,q){
   const w=V.byKey[key];
   if(!w){location.hash='';return;}
   show('star');
   let armKey=q.get('arm');
   if(!armKey||w.arms.indexOf(armKey)<0)armKey=(arm&&w.arms.indexOf(arm.key)>=0)?arm.key:w.arms[0];
-  const secs=V.sections(w).filter(s=>s.id!=='worlds');   // here the themes are petals of their own
-  let sel=q.get('p');if(!secs.some(s=>s.id===sel))sel='work';
   document.title=w.title+' · Chrysanthemum Vault';
   const same=star&&star.w===w;
-  star={w:w,armKey:armKey,secs:secs,sel:sel};
+  star={w:w,armKey:armKey};
   $('star-back').textContent='← The '+T[armKey].name.replace(' ',' ')+' arm';$('star-back').href='#/arm/'+armKey;
   $('star-id').textContent=w.id;$('star-title').textContent=w.title;
   $('star-sub').textContent=[w.date||(w.wip?'':'Undated'),V.CLS[w.cls],w.status].filter(Boolean).join(' · ');
@@ -493,41 +651,38 @@ function showStar(key,q){
   const list=(arm&&arm.key===armKey&&arm.order.length)?arm.order.map(i=>arm.stars[i].w):V.inArm(armKey);
   const at=list.indexOf(w);
   setNav($('star-prev'),at>0?list[at-1]:null,armKey);setNav($('star-next'),at>=0&&at<list.length-1?list[at+1]:null,armKey);
-  /* small screens have no room for names round the flower: the same choices as plain buttons */
-  const tabs=$('star-tabs');tabs.textContent='';
-  secs.forEach(s=>{const b=el('button',{type:'button',class:'chip','aria-pressed':String(s.id===sel)},s.name);b.addEventListener('click',()=>pick(s.id,true));tabs.appendChild(b);});
-  w.arms.forEach(a=>tabs.appendChild(el('a',{class:'chip',href:'#/arm/'+a},T[a].name+' arm →')));
-  renderPanel();
+  if(same)return;
+  /* the frames: the work itself, then the pictures behind it, references first and then the making */
+  const left=$('star-left'),right=$('star-right'),body=$('star-body'),stage=$('star-stage');
+  left.textContent='';right.textContent='';body.textContent='';
+  const frame=(p,name,sub,main)=>{
+    const b=el('button',{type:'button',class:'frame'+(main?' main':''),'aria-label':name+': look closer',style:main?'--w:'+w.w+';--h:'+w.h:null},el('img',{src:main?w.full:(p.thumb||p.src),alt:p.alt||'',loading:main?null:'lazy'}));
+    b.addEventListener('click',()=>V.zoom(main?w.full:p.src,p.alt));
+    return el('figure',{class:'fr'+(main?' main':'')},[b,el('figcaption',{},[el('span',{class:'fn'},name),sub?el('span',{class:'fs'},sub):null])]);
+  };
+  const main=frame(w,w.wip?'As it stands':'The finished work',w.id,true),ents=[{fig:main,heart:true}];
+  right.appendChild(main);
+  const pics=w.refs.map((p,i)=>[p,'Reference'+(w.refs.length>1?' '+ROMAN[i]:'')]).concat(w.process.map((p,i)=>[p,'In progress'+(w.process.length>1?' '+ROMAN[i]:'')]));
+  $('star-hint').textContent='This star has opened into a flower of its own. '+(pics.length
+    ?'Lines from its petals lead to the pictures behind the work, and a line from its heart to the work itself. Choose any picture to look closer.'
+    :'A line from its heart leads to the work itself. Choose the picture to look closer.');
+  /* each picture goes to whichever side is the shorter so far */
+  let hl=$('star-text').offsetHeight+30,hr=Math.min(430,300*w.h/w.w)+86;
+  pics.forEach(x=>{const fig=frame(x[0],x[1],null,false);if(hl<=hr){left.appendChild(fig);hl+=190;}else{right.appendChild(fig);hr+=190;}ents.push({fig:fig});});
+  /* the entry in full, in order; nothing is folded away */
+  V.sections(w).forEach(s=>{body.appendChild(el('h2',{class:'sec'},s.title));body.appendChild(V.section(w,s.id,k=>'#/arm/'+k));});
   if(window.ChrysanthemumBloom){
-    if(!own){own=labelled($('star-stage'),{mount:{startAt:29,scale:narrow()?.92:.66},sideRoom:150,endRoom:70});window.vaultStarBloom=own.bloom;}
-    const count={making:plural(w.process.length,'stage'),refs:plural(w.refs.length,'source'),label:w.id,work:w.wip?'In progress':(w.date||'Finished')};
-    own.set(secs.map(s=>({id:s.id,name:s.name.replace(/ /g,'\u00a0'),sub:count[s.id],say:s.title+'. Unfold this part.',choose:()=>pick(s.id,true)}))
-      .concat(w.arms.map(a=>({id:'arm-'+a,name:T[a].name,sub:(T[a].num?V.code(T[a].num)+' · ':'')+'to this arm',say:'The '+T[a].name+' arm. Travel to it.',choose:()=>{location.hash='#/arm/'+a;}}))));
-    own.mark(sel);
-    if(!same){
-      own.bloom.turn(hash01(w.key,11)*6.283);
-      /* the star's own opening, hurried: the last starlight falls in, the spark, the sphere, and the florets fly open */
-      if(reduce)own.bloom.seek(own.bloom.length+2,true);else own.bloom.play(1.7,16,3);
-    }
-  }else $('star-stage').hidden=true;
-  if(!same)jump(0);
+    if(!own){own=framed(stage);window.vaultStarBloom=own.bloom;}
+    own.set(ents);
+    own.bloom.turn(hash01(w.key,11)*6.283);
+    /* the star's own opening, hurried: the last starlight falls in, the spark, the sphere, and the florets fly open */
+    if(reduce)own.bloom.seek(own.bloom.length+2,true);else own.bloom.play(1.7,16,3);
+  }else stage.classList.add('plain');
+  jump(0);
 }
 function setNav(a,w,armKey){
   if(w){a.href='#/star/'+w.key+'?arm='+armKey;a.removeAttribute('aria-disabled');a.classList.remove('off');}
   else{a.removeAttribute('href');a.setAttribute('aria-disabled','true');a.classList.add('off');}
-}
-function renderPanel(){
-  const sec=star.secs.filter(s=>s.id===star.sel)[0],p=$('star-panel');p.textContent='';
-  p.appendChild(el('h2',{},sec.title));
-  p.appendChild(V.section(star.w,sec.id,k=>'#/arm/'+k));
-}
-function pick(id,scroll){
-  star.sel=id;
-  if(own)own.mark(id);
-  $('star-tabs').querySelectorAll('button.chip').forEach((b,i)=>b.setAttribute('aria-pressed',String(star.secs[i].id===id)));
-  history.replaceState(null,'','#/star/'+star.w.key+'?arm='+star.armKey+(id!=='work'?'&p='+id:''));
-  renderPanel();
-  if(scroll){const r=$('star-panel').getBoundingClientRect();if(r.top>innerHeight*.72)$('star-panel').scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'});}
 }
 
 /* ───────── ROUTES ───────── */
