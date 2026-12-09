@@ -163,6 +163,11 @@ details.fwrap.arrow[open] summary::after{content:'  ↓'}
 .armlist i.arc{background:#b89a55;box-shadow:none;width:8px;height:8px}
 .armlist .stt{font-size:20px;line-height:1.2}
 .armlist .sid{grid-column:2;font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:13px;letter-spacing:.2em;color:#bf9d50}
+/* the reticle: a ring with four ticks that closes on the chosen star and blinks */
+.reticle{position:fixed;left:var(--fx);top:var(--fy);width:56px;height:56px;margin:-28px 0 0 -28px;border:1.5px solid #fff3cf;border-radius:50%;pointer-events:none;z-index:60;box-shadow:0 0 14px rgba(255,243,207,.35);animation:ret-in .42s cubic-bezier(.2,.8,.2,1) both,ret-blink .48s steps(1) .44s both}
+.reticle::before{content:'';position:absolute;inset:-16px;background:linear-gradient(#fff3cf,#fff3cf) left center/12px 1.5px no-repeat,linear-gradient(#fff3cf,#fff3cf) right center/12px 1.5px no-repeat,linear-gradient(#fff3cf,#fff3cf) center top/1.5px 12px no-repeat,linear-gradient(#fff3cf,#fff3cf) center bottom/1.5px 12px no-repeat}
+@keyframes ret-in{from{transform:scale(3.6);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes ret-blink{0%,34%,67%,100%{opacity:1}17%,50%,84%{opacity:.12}}
 /* the flare is a disc centred on the star, so it has no edge of its own at any size */
 .flash{position:fixed;left:var(--fx);top:var(--fy);width:130vmax;height:130vmax;margin:-65vmax 0 0 -65vmax;border-radius:50%;z-index:60;pointer-events:none;
   background:radial-gradient(circle closest-side,rgba(255,250,232,1) 0,rgba(246,222,150,.9) 6%,rgba(201,161,51,.42) 24%,rgba(201,161,51,.13) 52%,rgba(201,161,51,0) 100%);
@@ -175,35 +180,27 @@ details.fwrap.arrow[open] summary::after{content:'  ↓'}
 .legend .w{background:var(--bg);border:1.5px solid #fff3cf;box-shadow:none}
 .legend .a{background:#b89a55;box-shadow:none;width:9px;height:9px}
 
-/* ───────── ONE WORK: the catalogue entry, laid out as a plate ───────── */
+/* ───────── ONE WORK: the catalogue entry, charted as a solar system ───────── */
 .crumbs{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:14px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-dim);margin:4px 0 22px}
 .crumbs a{color:var(--gold-bright);text-decoration:none}
 .crumbs a:hover,.crumbs a:focus-visible{text-decoration:underline;text-underline-offset:4px;outline:none}
 .crumbs #star-crumb{color:var(--ivory)}
 #star-text .w-sub{margin-bottom:0}
-.entry{position:relative;display:grid;grid-template-columns:minmax(180px,250px) 1fr minmax(180px,250px);align-items:start;gap:0 24px;margin:14px 0 22px}
-.entry svg.leaders{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-.entry .lead{stroke:rgba(232,201,122,.62)}
-.entry .lead.heart{stroke:#fff3cf;stroke-width:1.3}
-.entry.unsettled .lead,.entry.unsettled .tipdot{opacity:0}
-.entry.plain .bloombox,.entry.plain svg.leaders{display:none}
-.frames{display:flex;flex-direction:column;gap:28px;position:relative;z-index:1;padding-top:10px}
-.e-right{align-items:flex-end}
-.e-mid{display:flex;flex-direction:column;align-items:center;min-width:0}
-#star-main{position:relative;z-index:1}
-.bloombox{position:relative;width:100%;height:300px;margin-top:22px}
-.bloombox canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.fr{margin:0;width:100%;max-width:240px}
-.fr.main{width:auto;max-width:none}
-.frame{all:unset;display:block;box-sizing:border-box;cursor:zoom-in;width:100%;aspect-ratio:3/2;border:1px solid var(--gold-dim);background:#0b0a08;padding:5px;line-height:0;transition:border-color .2s}
-.frame:hover,.frame:focus-visible{border-color:#fff3cf}
-.frame img{display:block;width:100%;height:100%;object-fit:cover}
-.frame.main{width:min(360px,calc(380px*var(--w)/var(--h)));aspect-ratio:var(--w)/var(--h);padding:7px;border-color:var(--gold)}
-.frame.main img{object-fit:contain}
-.fr figcaption{margin-top:9px;font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;text-transform:uppercase;line-height:1.2}
-.fr .fn{display:block;font-size:13.5px;letter-spacing:.24em;color:var(--gold-bright)}
-.fr .fs{display:block;font-size:12.5px;letter-spacing:.2em;color:var(--ink-dim);border-top:1px solid var(--line);margin-top:6px;padding-top:6px}
-.fr.main figcaption{text-align:center}
+.system{position:relative;height:clamp(520px,56vw,700px);margin:14px 0 14px;border:1px solid var(--line-soft);background:radial-gradient(ellipse at 50% 55%,#10131a 0%,#07080b 78%);overflow:hidden}
+.system canvas,.system svg.leaders{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.system .lead{stroke:rgba(232,201,122,.72)}
+.system .lead,.system .tipdot,.system .tag{transition:opacity .45s}
+.system.unsettled .lead,.system.unsettled .tipdot,.system.unsettled .tag,.system .away,.body.away .tag{opacity:0}
+.body{all:unset;display:block;position:absolute;left:0;top:0;border-radius:50%;cursor:zoom-in;-webkit-tap-highlight-color:transparent}
+.body.away{pointer-events:none}
+.body:hover,.body:focus-visible{box-shadow:0 0 0 1px #fff3cf,0 0 22px rgba(255,243,207,.28)}
+.body:focus-visible{outline:2px solid #fff3cf;outline-offset:5px}
+.tag{position:absolute;white-space:nowrap;font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;text-transform:uppercase;line-height:1.15;text-shadow:0 0 5px #07080b,0 0 5px #07080b,0 0 2px #07080b}
+.tag .tn{display:block;font-size:16px;letter-spacing:.2em;color:var(--gold-bright);padding:0 3px 5px}
+.tag .ts{display:block;font-size:14px;letter-spacing:.2em;color:var(--ink-dim);padding:5px 3px 0}
+.body.main .tn{font-size:18px;color:var(--ivory)}
+.body:hover .tn,.body:focus-visible .tn{color:#fff3cf}
+#star-key{margin:0 0 20px}
 .entry-foot{margin:0 0 6px}
 .backlink{margin-left:auto;font-style:italic;color:var(--gold-bright);text-decoration:none;padding:10px 0}
 .backlink:hover,.backlink:focus-visible{text-decoration:underline;text-underline-offset:4px;outline:none}
@@ -270,18 +267,16 @@ footer{border-top:1px solid var(--line-soft);padding:26px clamp(16px,4vw,48px);c
   .lead{display:none}
   .caption{display:flex}
   .stage{height:min(56vh,94vw)}
-  /* the entry in one column: the work, its flower, then the pictures behind it */
-  .entry{display:flex;flex-direction:column;gap:0}
-  .entry svg.leaders{display:none}
-  .e-mid{order:1}
-  .e-left{order:2}
-  .e-right{order:3}
-  .bloombox{height:min(40vh,70vw);margin-top:6px}
-  .frames{flex-direction:row;flex-wrap:wrap;gap:18px;padding-top:18px}
-  .e-right{align-items:flex-start}
-  .fr{width:min(240px,42vw)}
-  .fr.main{width:100%}
-  .frame.main{width:min(100%,calc(60vh*var(--w)/var(--h)));margin:0 auto}
+  /* the solar system stands still in rows, each name under its sphere */
+  .system .tipdot{display:none}
+  .system .tag{white-space:normal;text-align:center;width:116px}
+  .system .tag .tn{font-size:14px;letter-spacing:.12em;padding:0}
+  .system .tag .ts{font-size:13px;letter-spacing:.12em;padding:2px 0 0}
+  .body.main .tag{width:240px}
+  .body.moon .tag{width:116px}
+  .system.tight .body.moon .tag{width:84px}
+  .body.moon .tn{font-size:13px;letter-spacing:.06em}
+  .body.main .tn{font-size:15px}
   .backlink{margin-left:0;width:100%}
 }
 @media(max-width:760px){

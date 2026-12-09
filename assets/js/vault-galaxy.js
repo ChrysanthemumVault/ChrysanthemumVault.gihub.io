@@ -2,9 +2,9 @@
    The bloom is the way in. Twelve of its long outer florets carry a theme's name on a fine
    gold leader. Choosing one opens that arm: a chart in galactic coordinates, a slanted disc with
    each work a star on a stalk above or below it, its title and number on an elbow line; the chart can be
-   taken hold of and tilted. Choosing a star flares like the opening and the star unfolds into a
-   chrysanthemum of its own at the centre of its catalogue entry, with the pictures behind the
-   work framed round it and a line from its heart to the work itself. */
+   taken hold of and tilted. Choosing a star opens its catalogue entry, where the work is
+   charted as a solar system: its first reference the sun, the work the large planet, the
+   stages of its making its moons. */
 (function(){
 'use strict';
 const V=window.Vault,el=V.el,svg=V.svg,jump=V.jump,plural=V.plural,T=V.T;
@@ -555,18 +555,19 @@ function dark(){
   if(arm.lit==null)return;
   lit(arm.stars[arm.lit]).forEach(x=>x.classList.remove('on'));arm.lit=null;pos();
 }
-/* choosing a star: the chart rushes toward it and the point flares, as the opening does */
+/* choosing a star: a reticle closes on it and blinks, as a navigator's chart marks a system, and then the chart gives way to that system */
+let going=0;
 function travel(star){
+  if(going)return;
   arm.scrollY=window.scrollY;arm.left=star.w;
   const to='#/star/'+star.w.key+'?arm='+arm.key;
   if(reduce){location.hash=to;return;}
   const host=$('armfield'),r=host.getBoundingClientRect();
-  host.style.transformOrigin=f(star.x)+'px '+f(star.y)+'px';host.classList.add('leaving');
-  const fl=el('div',{class:'flash','aria-hidden':'true'});
-  fl.style.setProperty('--fx',f(r.left+star.x)+'px');fl.style.setProperty('--fy',f(r.top+star.y)+'px');
-  document.body.appendChild(fl);
-  setTimeout(()=>fl.remove(),900);
-  setTimeout(()=>{location.hash=to;},430);
+  const rt=el('div',{class:'reticle','aria-hidden':'true'});
+  rt.style.setProperty('--fx',f(r.left+star.x)+'px');rt.style.setProperty('--fy',f(r.top+star.y)+'px');
+  document.body.appendChild(rt);
+  going=setTimeout(()=>{host.style.transformOrigin=f(star.x)+'px '+f(star.y)+'px';host.classList.add('leaving');},900);
+  setTimeout(()=>{going=0;rt.remove();location.hash=to;},1180);
 }
 function applyFilters(){
   const st=arm.state;arm.order=[];
@@ -607,68 +608,279 @@ function choose(s){
   if(y<90||y>innerHeight-150)window.scrollTo({top:window.scrollY+y-innerHeight*.42,behavior:reduce?'auto':'smooth'});
 }
 
-/* ───────── ONE WORK: THE CATALOGUE ENTRY ─────────
-   Laid out as a plate in a catalogue. The entry's number, title and label line stand at the
-   top left. The work itself hangs at the centre, and beneath it the star's own flower turns,
-   small. The pictures behind the work (its references, its stages in progress) stand in
-   frames down either side, each on an elbow arm that follows a petal as the flower turns, and
-   a seventh line runs from the flower's heart up to the work. Nothing on the flower is a
-   button to somewhere else: every frame opens its picture for a close look. Below, the whole
-   entry is set out in order. */
-function framed(stage){
-  const overlay=stage.querySelector('svg.leaders'),canvas=stage.querySelector('canvas');
-  const bloom=ChrysanthemumBloom.mount(canvas,{startAt:29,scale:.96});
-  const cand=[];let ents=[],ox=0,oy=0;
-  for(let i=bloom.count-40;i<bloom.count;i++){const fl=bloom.floret(i);if(fl.outer&&!fl.stray)cand.push(i);}
-  /* entries: {fig, heart}. fig is the framed picture; heart marks the work itself */
-  function set(list){
-    overlay.textContent='';
-    ents=list.map(d=>{
-      const e={d:d,p:null,at:null,path:svg('path',{class:'lead'+(d.heart?' heart':'')}),dot:svg('circle',{class:'tipdot',r:d.heart?3.2:2.2})};
-      overlay.appendChild(e.path);overlay.appendChild(e.dot);return e;
-    });
-    measure();
+/* ───────── ONE WORK: THE CATALOGUE ENTRY, AS A SOLAR SYSTEM SEEN FROM THE SIDE ─────────
+   The entry's number, title and label line stand at the top left, and below them the work is
+   charted as a console would show a planetary system from the side: a gold grid over a faint
+   field of dust and stars, one level line across it, and the entry's number in the margin
+   left of an upright rule. The first reference picture is the sun, the seed, standing on the
+   rule. Any other references are planets on the line, all of one size, their names on elbow
+   lines above and below by turns. The work itself is the one large planet, toward the right,
+   and the stages of its making are its moons, each on a tilted path of its own round it,
+   numbered in the order they were made. Every picture is wrapped onto its sphere and every
+   sphere opens its picture flat for a close look. On a narrow screen the same bodies stand
+   still in rows. Below, the whole entry is set out in order. */
+const TAU=Math.PI*2,MAXP=6,MAXM=8;
+function orrery(stage){
+  const canvas=stage.querySelector('canvas'),ctx=canvas.getContext('2d'),overlay=stage.querySelector('svg.leaders'),holder=stage.querySelector('.bodies');
+  let W=0,H=0,dpr=1,bg=null,bodies=[],work=null,stack=false,raf=0,last=0,clock=0,speed=1,held=0,born=0,settled=false,gut=0,L0=[-.5,-.42,.76];
+  const ease=t=>1-Math.pow(1-t,3);
+
+  /* a picture made ready for a sphere. A tall picture goes round four times and a wide one
+     twice, each copy the mirror of the one before so there is no seam; seen face on, the
+     picture then keeps close to its own proportions. */
+  function texture(b){
+    const im=b.img,a=im.naturalWidth/im.naturalHeight,th=Math.min(im.naturalHeight,512),tw=Math.max(8,Math.round(th*a));
+    try{
+      const c=document.createElement('canvas');c.width=tw;c.height=th;
+      const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,tw,th);
+      b.tex={d:x.getImageData(0,0,tw,th).data,w:tw,h:th};
+      b.count=a<.85?4:2;
+      b.k=a/Math.sin(Math.PI/b.count);          // how much of the sphere's height one picture's height covers: past 1 it is mirrored toward the poles
+    }catch(e){b.tex=null;b.flat=true;}
+    b.table=null;
   }
-  /* where each line leaves its frame: the middle of the edge that faces the flower, and for the work the foot of its frame */
-  function measure(){
-    const g=stage.getBoundingClientRect(),cr=canvas.getBoundingClientRect(),mid=g.width/2;
-    ox=cr.left-g.left;oy=cr.top-g.top;
-    ents.forEach(e=>{
-      const r=e.d.fig.firstChild.getBoundingClientRect(),left=r.left+r.width/2-g.left<mid;
-      if(!r.width)e.at=null;
-      else if(e.d.heart)e.at=[r.left+r.width/2-g.left,e.d.fig.getBoundingClientRect().bottom+8-g.top,0];   // below its caption, so the line crosses no words
-      else e.at=[(left?r.right:r.left)-g.left,r.top+r.height/2-g.top,left?1:-1];
-      e.p=null;
-    });
-    layout(bloom);
+  /* for every point of a sphere's disc: where round the sphere it looks, which row of the picture, how lit it is */
+  function table(b){
+    const rr=b.r*dpr,D=Math.ceil(rr*2)+2,c=D/2,n=D*D,t=b.tex;
+    const U=new Float32Array(n),Y=new Int32Array(n),S=new Uint16Array(n),A=new Uint8Array(n);
+    const ca=Math.cos(b.tilt),sa=Math.sin(b.tilt),l=b.light,sun=b.kind==='sun';
+    for(let j=0,p=0;j<D;j++)for(let i=0;i<D;i++,p++){
+      let x=(i+.5-c)/rr,y=(j+.5-c)/rr;const d=Math.hypot(x,y),al=Math.max(0,Math.min(1,(1-d)*rr+.5));
+      if(!al)continue;
+      if(d>.999){x*=.999/d;y*=.999/d;}
+      const z=Math.sqrt(Math.max(0,1-x*x-y*y)),xt=x*ca+y*sa,yt=-x*sa+y*ca;
+      U[p]=Math.atan2(xt,z)/TAU*b.count;
+      let v=.5+yt*b.k/2;v-=2*Math.floor(v/2);if(v>1)v=2-v;
+      Y[p]=Math.min(t.h-1,v*t.h|0)*t.w*4;
+      S[p]=sun?(270*(.8+.2*z))|0:(256*((.4+.72*Math.pow(Math.max(0,x*l[0]+y*l[1]+z*l[2]),.85))*(.8+.2*z)))|0;
+      A[p]=al*255|0;
+    }
+    const sp=document.createElement('canvas');sp.width=sp.height=D;
+    const sx=sp.getContext('2d');
+    b.table={U:U,Y:Y,S:S,A:A,D:D,sp:sp,sx:sx,im:sx.createImageData(D,D),rot:null};
   }
-  function layout(api){
-    if(!api.size())return;                               // the flower is not on screen
-    const ok=api.opened();
-    stage.classList.toggle('unsettled',!ok);
-    if(!ok||!ents.length||narrow())return;
-    const c0=api.centre(),c=[c0[0]+ox,c0[1]+oy],tips=cand.map(i=>{const p=api.tip(i);return [p[0]+ox,p[1]+oy];}),taken={},low={};
-    /* each side is taken from the top down, and each arm goes to the nearest petal below the
-       one before it, so the arms never cross; as the flower turns an arm passes from petal to petal */
-    ents.slice().sort((a,b)=>(a.at?a.at[1]:0)-(b.at?b.at[1]:0)).forEach(e=>{
-      if(!e.at)return;
-      const ax=e.at[0],ay=e.at[1],side=e.at[2],kx=ax+side*34;
-      let t=c;
-      if(side){
-        let bd=1e9,bi=-1;const floor=low[side]==null?-1e9:low[side]+5;
-        tips.forEach((p,i)=>{if(taken[i]||(p[0]-c[0])*side>0||p[1]<floor)return;const d=Math.hypot(p[0]-kx,(p[1]-ay)*1.2);if(d<bd){bd=d;bi=i;}});
-        if(bi<0)tips.forEach((p,i)=>{if(taken[i])return;const d=Math.hypot(p[0]-kx,p[1]-ay);if(d<bd){bd=d;bi=i;}});
-        if(bi>=0){taken[bi]=1;t=tips[bi];low[side]=t[1];}
+  function paint(b){
+    const T=b.table,t=b.tex,o=T.im.data,U=T.U,Y=T.Y,S=T.S,A=T.A,n=T.D*T.D,ru=b.rot/TAU*b.count,tw1=t.w-1,td=t.d;
+    for(let p=0,q=0;p<n;p++,q+=4){
+      const a=A[p];if(!a)continue;
+      let u=U[p]+ru+.5;u-=2*Math.floor(u/2);if(u>1)u=2-u;
+      const i=Y[p]+((u*tw1)|0)*4,s=S[p];
+      o[q]=td[i]*s>>8;o[q+1]=td[i+1]*s>>8;o[q+2]=td[i+2]*s>>8;o[q+3]=a;
+    }
+    T.sx.putImageData(T.im,0,0);T.rot=b.rot;
+  }
+
+  function rng(seed){let s=0;for(let i=0;i<seed.length;i++)s=(s*31+seed.charCodeAt(i))>>>0;s=s||7;return ()=>{s^=s<<13;s>>>=0;s^=s>>>17;s^=s<<5;s>>>=0;return s/4294967296;};}
+
+  /* where everything stands. Wide: the sun at the left end of the line of time, the planets on
+     stalks, the work at the centre with its moons' paths round it. Narrow: rows, top to bottom. */
+  function place(){
+    const sun=bodies.filter(b=>b.kind==='sun')[0],pl=bodies.filter(b=>b.kind==='planet'),main=bodies.filter(b=>b.kind==='main')[0],mo=bodies.filter(b=>b.kind==='moon');
+    if(!main)return;
+    stack=narrow();stage.classList.toggle('stack',stack);stage.classList.toggle('tight',mo.length>3);
+    if(stack){
+      stage.style.height='';W=stage.clientWidth;
+      const pad=14,cap=58;let y=pad;
+      if(sun||pl.length){
+        const rs=sun?W*.13:0,rp=Math.min(W*.085,(W-2*pad-(sun?2*rs+18:0))/Math.max(1,pl.length)/2-9),cy=y+Math.max(rs,rp);
+        let x=pad;
+        if(sun){sun.x=x+rs+10;sun.y=cy;sun.r=rs;x=sun.x+rs+18;}
+        const cell=(W-pad-x)/Math.max(1,pl.length);
+        pl.forEach((b,i)=>{b.r=rp;b.x=x+cell*(i+.5);b.y=cy;});
+        y=cy+Math.max(rs,rp)+cap;
       }
-      if(!e.p)e.p=[t[0],t[1]];else{e.p[0]+=(t[0]-e.p[0])*.14;e.p[1]+=(t[1]-e.p[1])*.14;}
-      e.path.setAttribute('d','M'+f(ax)+','+f(ay)+(side?' H'+f(kx):'')+' L'+f(e.p[0])+','+f(e.p[1]));
-      e.dot.setAttribute('cx',f(e.p[0]));e.dot.setAttribute('cy',f(e.p[1]));
+      main.r=Math.min(W*.3,170);main.x=W/2;main.y=y+main.r+6;y=main.y+main.r+cap+8;
+      const per=Math.min(4,mo.length),rm=Math.min(W*.085,36);
+      mo.forEach((b,i)=>{const row=Math.floor(i/4),inRow=Math.min(4,mo.length-row*4),cell=(W-2*pad)/Math.max(per,inRow);
+        b.r=rm;b.x=pad+(W-2*pad-cell*inRow)/2+cell*(i%4+.5);b.y=y+rm+row*(2*rm+cap+6);b.z=1;b.s=1;});
+      if(mo.length)y+=Math.ceil(mo.length/4)*(2*rm+cap+6);
+      H=Math.round(y+4);stage.style.height=H+'px';
+    }else{
+      stage.style.height='';W=stage.clientWidth;H=stage.clientHeight;
+      const R=Math.min(H*.25,W*.125),y0=Math.round(H*.5);
+      gut=Math.max(92,Math.min(132,W*.105));
+      main.x=W*.71;main.y=y0;main.r=R;
+      if(sun){sun.r=R*.55;sun.x=gut+sun.r*.62;sun.y=y0;}
+      const step=mo.length>1?Math.min(.2,.5/(mo.length-1)):0,tilts=[-35,30,-65,60,-48,42,-78,74],ph=[-.45,.4,.1,-.2,.5,-.55,.25,0];
+      mo.forEach((b,i)=>{b.a=R*(1.7+i*step);b.e=.3;b.r=R*.17;b.inc=tilts[i%8]*Math.PI/180;b.th0=(i%2?Math.PI:0)+ph[i%8];b.per=70*Math.pow(b.a/R,1.5);});
+      /* the planets share the stretch of line between the sun and the reach of the outermost moon */
+      const x0=sun?sun.x+sun.r+34:gut+30,x1=main.x-Math.max(R*1.25,...mo.map(b=>b.a*Math.abs(Math.cos(b.inc))+b.a*b.e*Math.abs(Math.sin(b.inc))+b.r))-28,cell=(x1-x0)/Math.max(1,pl.length),rp=Math.max(10,Math.min(R*.3,cell*.36));
+      pl.forEach((b,i)=>{b.r=rp;b.x=x0+cell*(i+.5);b.y=y0;b.up=i%2===0;});
+    }
+    /* the light falls from the sun; with no sun, from the upper left */
+    bodies.forEach(b=>{
+      let l=L0;
+      if(sun&&b!==sun){const o=b.kind==='moon'?main:b,dx=sun.x-o.x,dy=sun.y-o.y,d=Math.hypot(dx,dy)||1,m=Math.hypot(d,d*.85);l=[dx/m,dy/m,d*.85/m];}
+      b.light=l;b.table=null;
+    });
+    moons(0);
+    backdrop(sun,pl,main,mo);
+    tags();
+  }
+  /* each moon keeps to its own tilted path; seen from the side a path is a narrow oval, and a moon passes now before the planet, now behind it */
+  function moons(t){
+    if(stack)return;
+    const main=bodies.filter(b=>b.kind==='main')[0];
+    bodies.forEach(b=>{
+      if(b.kind!=='moon')return;
+      const th=b.th0+t*TAU/b.per,ex=b.a*Math.cos(th),ey=b.a*b.e*Math.sin(th),ct=Math.cos(b.inc),st=Math.sin(b.inc);
+      b.x=main.x+ex*ct-ey*st;b.y=main.y+ex*st+ey*ct;b.z=Math.sin(th);b.s=1+.08*b.z;
+      const d=Math.hypot(b.x-main.x,b.y-main.y);
+      b.away=b.z<0&&d<main.r+b.r*.3;b.mute=d<main.r+b.r*.2;
     });
   }
-  bloom.onFrame(layout);
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(measure);
-  addEventListener('resize',measure);
-  return {bloom:bloom,set:set,measure:measure};
+  function path(c,b,from,to){
+    const ct=Math.cos(b.inc),st=Math.sin(b.inc),main=bodies.filter(x=>x.kind==='main')[0];
+    c.beginPath();
+    for(let i=0;i<=48;i++){const th=from+(to-from)*i/48,ex=b.a*Math.cos(th),ey=b.a*b.e*Math.sin(th),x=main.x+ex*ct-ey*st,y=main.y+ex*st+ey*ct;if(i)c.lineTo(x,y);else c.moveTo(x,y);}
+    c.stroke();
+  }
+  /* what does not move: the dust and stars, the grid, the line of time, the stalks, the sun's light */
+  function backdrop(sun,pl,main,mo){
+    dpr=Math.min(2,window.devicePixelRatio||1);
+    canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);
+    bg=document.createElement('canvas');bg.width=canvas.width;bg.height=canvas.height;
+    const c=bg.getContext('2d'),r=rng(work.key+'dust');
+    c.scale(dpr,dpr);
+    for(let i=0;i<7;i++){
+      const x=r()*W,y=r()*H,rad=(.12+r()*.2)*Math.max(W,H),g=c.createRadialGradient(x,y,0,x,y,rad),warm=r()<.7;
+      g.addColorStop(0,warm?'rgba(201,161,51,.05)':'rgba(120,140,205,.04)');g.addColorStop(1,'rgba(0,0,0,0)');
+      c.fillStyle=g;c.fillRect(x-rad,y-rad,rad*2,rad*2);
+    }
+    const n=Math.round(W*H/820);
+    for(let i=0;i<n;i++){
+      const x=r()*W,y=r()*H,u=r(),s=.35+r()*r()*1.1,k=r();
+      c.fillStyle=(k<.6?'rgba(240,232,210,':k<.85?'rgba(232,201,122,':'rgba(170,190,235,')+(.06+.5*u*u*u).toFixed(3)+')';
+      c.fillRect(x,y,s,s);
+    }
+    /* the grid: square cells counted out from the work's own centre, every fourth line a little stronger */
+    const g=Math.max(26,Math.round(W/(stack?12:28))),gold='232,201,122',gx=stack?main.x:gut;
+    c.lineWidth=1;
+    for(let k=Math.ceil(-gx/g);gx+k*g<W;k++){const x=Math.round(gx+k*g)+.5;c.strokeStyle='rgba('+gold+','+(k%4?.07:.16)+')';c.beginPath();c.moveTo(x,0);c.lineTo(x,H);c.stroke();}
+    for(let k=Math.ceil(-main.y/g);main.y+k*g<H;k++){const y=Math.round(main.y+k*g)+.5;c.strokeStyle='rgba('+gold+','+(k%4?.07:.16)+')';c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke();}
+    if(!stack){
+      /* the level line, ticked and numbered from the rule; the upright rule; the entry's number and its arm in the margin */
+      const y=Math.round(main.y)+.5,x0=Math.round(gut)+.5;
+      c.strokeStyle='rgba('+gold+',.5)';c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.moveTo(x0,0);c.lineTo(x0,H);c.stroke();
+      c.strokeStyle='rgba('+gold+',.55)';c.beginPath();
+      c.font="12px 'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif";c.textAlign='center';c.fillStyle='rgba('+gold+',.42)';
+      for(let k=1;gut+k*g<W;k++){const x=Math.round(gut+k*g)+.5,h=k%4?3:7;c.moveTo(x,y-h);c.lineTo(x,y+h);if(k%4===0)c.fillText(('00'+k).slice(-3),x,H-10);}
+      c.stroke();
+      const t=T[star.armKey];
+      c.textAlign='left';c.font="15px 'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif";
+      c.fillStyle='rgba(240,232,210,.92)';c.fillText(work.id,12,y-9);
+      c.fillStyle='rgba('+gold+',.7)';c.font="13px 'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif";
+      if(t&&t.num)c.fillText(V.code(t.num),12,y+20);
+      c.strokeStyle='rgba('+gold+',.3)';c.setLineDash([1,5]);
+      mo.forEach(b=>path(c,b,0,TAU));
+      c.setLineDash([]);
+    }
+    if(sun){
+      const g2=c.createRadialGradient(sun.x,sun.y,sun.r*.8,sun.x,sun.y,sun.r*3.1);
+      g2.addColorStop(0,'rgba(255,220,140,.36)');g2.addColorStop(.25,'rgba(232,190,100,.13)');g2.addColorStop(1,'rgba(201,161,51,0)');
+      c.globalCompositeOperation='lighter';c.fillStyle=g2;c.beginPath();c.arc(sun.x,sun.y,sun.r*3.1,0,TAU);c.fill();c.globalCompositeOperation='source-over';
+    }
+  }
+  /* each name is written over a line; measure them once they are set in their own type */
+  function tags(){
+    bodies.forEach(b=>{b.tw=b.tag.offsetWidth;b.th=b.tag.firstChild.offsetHeight;});
+    frame(performance.now(),true);
+  }
+  function sphere(b,grow){
+    const r=b.r*(b.s||1)*grow;
+    if(r<.5)return;
+    if(b.tex&&!b.table)table(b);
+    if(b.table){
+      if(b.table.rot==null||Math.abs(b.rot-b.table.rot)*b.r*dpr>.6)paint(b);
+      ctx.drawImage(b.table.sp,b.x-r-1/dpr*grow,b.y-r-1/dpr*grow,b.table.D/dpr*(b.s||1)*grow,b.table.D/dpr*(b.s||1)*grow);
+    }else{
+      /* until its picture has come, or if the picture cannot be read: a plain globe, or the picture cut round */
+      ctx.save();ctx.beginPath();ctx.arc(b.x,b.y,r,0,TAU);ctx.clip();
+      if(b.flat&&b.img){const im=b.img,s=Math.max(2*r/im.naturalWidth,2*r/im.naturalHeight);ctx.drawImage(im,b.x-im.naturalWidth*s/2,b.y-im.naturalHeight*s/2,im.naturalWidth*s,im.naturalHeight*s);}
+      else{ctx.fillStyle='#14120e';ctx.fillRect(b.x-r,b.y-r,2*r,2*r);}
+      ctx.restore();
+    }
+    ctx.strokeStyle=b.kind==='sun'?'rgba(255,240,200,.6)':'rgba(232,201,122,.38)';ctx.lineWidth=1;ctx.beginPath();ctx.arc(b.x,b.y,r+.5,0,TAU);ctx.stroke();
+  }
+  function frame(now,once){
+    if(!once)raf=0;
+    if(!bodies.length||!W||views.star.hidden)return;
+    const dt=Math.min(.1,(now-last)/1000)||0;last=now;
+    const box=stage.getBoundingClientRect(),seen=box.bottom>0&&box.top<innerHeight;
+    speed+=((held?0:1)-speed)*Math.min(1,dt*5);
+    if(!reduce&&!stack&&seen){clock+=dt*speed;bodies.forEach(b=>{b.rot=clock*b.spin;});moons(clock);}
+    if(seen||once){
+      const age=reduce?9:(now-born)/1000,main=bodies.filter(b=>b.kind==='main')[0];
+      ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+      if(bg)ctx.drawImage(bg,0,0,W,H);
+      const grow=b=>ease(Math.max(0,Math.min(1,(age-b.n*.09)/.7)));
+      const order=bodies.filter(b=>b.kind==='moon'&&b.z<0).concat(bodies.filter(b=>b.kind!=='moon')).concat(bodies.filter(b=>b.kind==='moon'&&b.z>=0).sort((a,b)=>a.z-b.z));
+      order.forEach(b=>{
+        sphere(b,grow(b));
+        if(b===main&&!stack){ctx.strokeStyle='rgba(232,201,122,.3)';ctx.setLineDash([1,5]);bodies.forEach(m=>{if(m.kind==='moon')path(ctx,m,0,Math.PI);});ctx.setLineDash([]);}
+      });
+      if(!settled&&age>bodies.length*.09+.75){settled=true;stage.classList.remove('unsettled');}
+      /* the buttons and the names ride with the bodies */
+      bodies.forEach(b=>{
+        const r=b.r*(b.s||1);
+        b.btn.style.width=b.btn.style.height=f(2*r)+'px';
+        b.btn.style.transform='translate('+f(b.x-r)+'px,'+f(b.y-r)+'px)';
+        if(b.away!==b.wasAway){b.wasAway=b.away;b.btn.classList.toggle('away',!!b.away);}
+        if(stack){b.tag.style.left=f(r-b.tw/2)+'px';b.tag.style.top=f(2*r+8)+'px';return;}
+        /* the elbow: out from the sphere's edge on a slant, then level under the name */
+        /* a planet's name stands above or below the line by turns, the work's to its upper left, a moon's on the side away from its planet */
+        const moon=b.kind==='moon',up=moon?b.y<main.y:b.kind==='planet'?b.up:b.kind!=='sun',k=b.kind==='main'?34:moon?16:24,q=b.kind==='main'?.62:.7071;
+        let side=b.kind==='main'?-1:moon?(b.x<main.x?-1:1):1;
+        if(side>0&&b.x+r*q+k+b.tw>W-6)side=-1;
+        const ex=b.x+side*r*q,ey=b.y+(up?-1:1)*r*Math.sqrt(1-q*q),kx=ex+side*k,ky=ey+(up?-k:k),tx=side>0?kx:kx-b.tw;
+        if(b.kind==='main')b.box=[tx-8,ky-b.th-6,tx+b.tw+8,ky+26];
+        else if(moon&&main.box){
+          /* a moon's name gives way while it would lie across the work's own name */
+          const m=main.box,hid=b.mute||(tx<m[2]&&tx+b.tw>m[0]&&ky-b.th<m[3]&&ky+4>m[1])||(b.x+r>m[0]&&b.x-r<m[2]&&b.y+r>m[1]&&b.y-r<m[3]);
+          if(hid!==b.wasMute){b.wasMute=hid;b.tag.classList.toggle('away',hid);b.lead.classList.toggle('away',hid);b.dot.classList.toggle('away',hid);}
+        }
+        b.tag.style.left=f(tx-(b.x-r))+'px';b.tag.style.top=f(ky-b.th-(b.y-r))+'px';
+        b.lead.setAttribute('d','M'+f(ex)+','+f(ey)+' L'+f(kx)+','+f(ky)+' H'+f(kx+side*b.tw));
+        b.dot.setAttribute('cx',f(ex));b.dot.setAttribute('cy',f(ey));
+      });
+    }
+    if(!once&&!reduce)raf=requestAnimationFrame(frame);
+  }
+  function wake(){if(!raf&&!reduce){last=performance.now();raf=requestAnimationFrame(frame);}else if(reduce)frame(performance.now(),true);}
+
+  /* w is the work; its first reference is the sun, the rest planets, its stages moons */
+  function set(w){
+    work=w;bodies=[];holder.textContent='';overlay.textContent='';clock=0;settled=false;born=performance.now();
+    stage.classList.toggle('unsettled',!reduce);
+    const refs=w.refs.slice(0,1+MAXP),made=w.process.slice(0,MAXM);
+    const add=(kind,p,name,sub,spin,tilt)=>{
+      const tag=el('span',{class:'tag'},[el('span',{class:'tn'},name),sub?el('span',{class:'ts'},sub):null]);
+      const btn=el('button',{type:'button',class:'body '+kind,'aria-label':name+'. '+(p.cap?p.cap+' ':'')+'Look closer.'},tag);
+      const b={kind:kind,p:p,n:bodies.length,name:name,btn:btn,tag:tag,x:0,y:0,r:10,rot:0,spin:TAU/spin,tilt:tilt,z:0,s:1,tex:null,table:null,
+        lead:svg('path',{class:'lead'}),dot:svg('circle',{class:'tipdot',r:kind==='main'?3:2.2})};
+      btn.addEventListener('click',()=>V.zoom(kind==='main'?w.full:p.src,p.alt));
+      holder.appendChild(btn);overlay.appendChild(b.lead);overlay.appendChild(b.dot);
+      const im=new Image();im.decoding='async';
+      im.onload=()=>{b.img=im;texture(b);if(reduce||stack)frame(performance.now(),true);};
+      im.src=kind==='main'?w.thumb:(p.thumb||p.src);
+      bodies.push(b);return b;
+    };
+    const many=refs.length>1||w.refs.length>1;
+    refs.forEach((p,i)=>add(i?'planet':'sun',p,'Reference'+(many?' '+ROMAN[i]:''),i?null:'The seed',i?230:320,(i?.14:-.06)*(i%2?1:-1)));
+    add('main',w,w.wip?'As it stands':'The finished work',w.id,260,.1);
+    made.forEach((p,i)=>add('moon',p,'In progress'+(w.process.length>1?' '+ROMAN[i]:''),null,170,-.18+.09*i));
+    place();wake();
+  }
+  /* resting on any body holds the whole system still, so nothing has to be chased */
+  holder.addEventListener('pointerover',ev=>{if(ev.target.closest('.body'))held|=1;});
+  holder.addEventListener('pointerout',ev=>{if(!ev.relatedTarget||!holder.contains(ev.relatedTarget))held&=~1;});
+  holder.addEventListener('focusin',()=>{held|=2;});
+  holder.addEventListener('focusout',()=>{held&=~2;});
+  let rs=0,lw=0;
+  const fit=()=>{if(views.star.hidden||!work)return;const w=stage.clientWidth;if(w===lw&&!(!stack&&stage.clientHeight!==H))return;lw=w;place();};
+  addEventListener('resize',()=>{clearTimeout(rs);rs=setTimeout(fit,120);});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(work&&!views.star.hidden)tags();});
+  return {set:set,wake:()=>{fit();wake();},count:()=>bodies.length};
 }
 let star=null,own=null;
 const ROMAN=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
@@ -679,7 +891,7 @@ function showStar(key,q){
   let armKey=q.get('arm');
   if(!armKey||w.arms.indexOf(armKey)<0)armKey=(arm&&w.arms.indexOf(arm.key)>=0)?arm.key:w.arms[0];
   document.title=w.title+' · Chrysanthemum Vault';
-  const same=star&&star.w===w,armName=T[armKey].name.replace(' ',' ');
+  const same=star&&star.w===w,armName=T[armKey].name.replace(' ',' ');
   star={w:w,armKey:armKey};
   /* the way back: The Galaxy / the arm / this work */
   $('star-back').textContent=armName;$('star-back').href='#/arm/'+armKey;$('star-crumb').textContent=w.title;
@@ -691,33 +903,18 @@ function showStar(key,q){
   const list=(arm&&arm.key===armKey&&arm.order.length)?arm.order.map(i=>arm.stars[i].w):V.inArm(armKey);
   const at=list.indexOf(w);
   setNav($('star-prev'),at>0?list[at-1]:null,armKey);setNav($('star-next'),at>=0&&at<list.length-1?list[at+1]:null,armKey);
-  if(same)return;
-  const left=$('star-left'),right=$('star-right'),mid=$('star-main'),body=$('star-body'),stage=$('star-stage');
-  left.textContent='';right.textContent='';mid.textContent='';body.textContent='';
-  const frame=(p,name,sub,main)=>{
-    const b=el('button',{type:'button',class:'frame'+(main?' main':''),'aria-label':name+': look closer',style:main?'--w:'+w.w+';--h:'+w.h:null},el('img',{src:main?w.full:(p.thumb||p.src),alt:p.alt||'',loading:main?null:'lazy'}));
-    b.addEventListener('click',()=>V.zoom(main?w.full:p.src,p.alt));
-    return el('figure',{class:'fr'+(main?' main':'')},[b,el('figcaption',{},[el('span',{class:'fn'},name),sub?el('span',{class:'fs'},sub):null])]);
-  };
-  /* the work at the centre; then the pictures behind it, references first and then the making,
-     down the left side and then down the right, three to a side when there are six */
-  const main=frame(w,w.wip?'As it stands':'The finished work',w.id,true),ents=[{fig:main,heart:true}];
-  mid.appendChild(main);
-  /* six frames stand round the flower at most, three to a side: references and stages share
-     them evenly, and every picture is in the sections below */
-  const nr=Math.min(w.refs.length,Math.max(3,6-w.process.length)),np=Math.min(w.process.length,6-nr);
-  const pics=w.refs.slice(0,nr).map((p,i)=>[p,'Reference'+(w.refs.length>1?' '+ROMAN[i]:'')]).concat(w.process.slice(0,np).map((p,i)=>[p,'In progress'+(w.process.length>1?' '+ROMAN[i]:'')]));
-  const half=Math.ceil(pics.length/2);
-  pics.forEach((x,i)=>{const fig=frame(x[0],x[1],null,false);(i<half?left:right).appendChild(fig);ents.push({fig:fig});});
+  if(!own)own=orrery($('star-stage'));
+  if(same){own.wake();return;}
+  const body=$('star-body');
+  body.textContent='';
+  /* a line under the chart that says how to read it, fitted to what this work has */
+  const nr=w.refs.length,np=w.process.length,what=w.wip?'the work as it stands':'the finished work';
+  $('star-key').textContent=(nr||np)
+    ?'The large planet is '+what+'.'+(nr?' The sun is '+(nr>1?'the first reference it grew from, and the smaller planets are the other references.':'the reference it grew from.'):'')+(np?' Its moon'+(np>1?'s are the stages of its making, numbered in order.':' is a stage of its making.'):'')+' Choose any of them to see its picture flat.'
+    :'The planet is '+what+'; choose it to see the picture flat. No reference or in-progress pictures have been added for this work yet.';
   /* the entry in full, in order; nothing is folded away */
   V.sections(w).forEach(s=>{body.appendChild(el('h2',{class:'sec'},s.title));body.appendChild(V.section(w,s.id,k=>'#/arm/'+k));});
-  if(window.ChrysanthemumBloom){
-    if(!own){own=framed(stage);window.vaultStarBloom=own.bloom;}
-    own.set(ents);
-    own.bloom.turn(hash01(w.key,11)*6.283);
-    /* the star's own opening, hurried: the last starlight falls in, the spark, the sphere, and the florets fly open */
-    if(reduce)own.bloom.seek(own.bloom.length+2,true);else own.bloom.play(1.7,16,3);
-  }else stage.classList.add('plain');
+  own.set(w);
   jump(0);
 }
 function setNav(a,w,armKey){
