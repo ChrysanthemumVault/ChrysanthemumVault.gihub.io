@@ -5,11 +5,20 @@
 (function(root){
 'use strict';
 
-/* theme code, its number in the 1000 series, its name */
+/* theme code, its number in the 1000 series, its name, and a line that says what the arm holds */
 const THEME_LIST=[
-  ['WEST',1000,'Western'],['PROP',2000,'Propaganda'],['MYTH',3000,'Myth &\u00a0Religion'],['HIST',4000,'History'],
-  ['FAN',5000,'Fantasy'],['SCI',6000,'Science Fiction'],['POP',7000,'Pop Culture'],['LIT',8000,'Literature'],
-  ['LIFE',9000,'Contemporary Life'],['NAT',10000,'Nature'],['SYM',11000,'Symbol &\u00a0Allegory'],['OTHER',0,'Other']];
+  ['WEST',1000,'Western','Cowboys, horses and the open country of the West.'],
+  ['PROP',2000,'Propaganda','The language of posters and advertising, turned to other ends.'],
+  ['MYTH',3000,'Myth &\u00a0Religion','Gods, saints, temples and sacred signs from many traditions.'],
+  ['HIST',4000,'History','People and things out of the past, the court of Alexander among them.'],
+  ['FAN',5000,'Fantasy','Invented worlds: their cities, creatures, maps and towers.'],
+  ['SCI',6000,'Science Fiction','Robots, space stations and cities of the future.'],
+  ['POP',7000,'Pop Culture','Characters from cartoons, comics, games and advertisements, in settings of their own.'],
+  ['LIT',8000,'Literature','Works that begin in a book.'],
+  ['LIFE',9000,'Contemporary Life','Life as it is lived now: work, sport and the home.'],
+  ['NAT',10000,'Nature','Trees, landscapes, flowers and animals.'],
+  ['SYM',11000,'Symbol &\u00a0Allegory','Signs that stand for something else: keys, stars, tarot and vanitas.'],
+  ['OTHER',0,'Other','Portraits and pieces that belong to no single theme.']];
 const SUB={'PROP.SOV':'Soviet','PROP.US':'American','MYTH.CLAS':'Classical','MYTH.EGY':'Egyptian','MYTH.SACRED':'Saints, devils and rites',
   'HIST.ANT':'Antiquity','POP.TOON':'Cartoons and strips','POP.COMIC':'Superhero comics','POP.GAME':'Games','POP.FILM':'Film and television',
   'POP.AD':'Advertising characters','LIFE.WORK':'Work','LIFE.SPORT':'Sport','LIFE.MIL':'Military','LIFE.HOME':'Home',
@@ -17,7 +26,9 @@ const SUB={'PROP.SOV':'Soviet','PROP.US':'American','MYTH.CLAS':'Classical','MYT
 const CLS={PTG:'Painting',WOP:'Work on paper',BOX:'Box',CUR:'Curiosity',ORN:'Ornament',DIO:'Diorama',SCU:'Sculpture',JWL:'Jewelry',MSS:'Manuscript'};
 const GEN={FIG:'Figure',POR:'Portrait',LAN:'Landscape',STL:'Still life',ANI:'Animal',ABS:'Abstraction',DES:'Design'};
 const STAGE={fin:'Finished',wip:'In progress',arc:'Archive'};
-const T={};THEME_LIST.forEach(t=>{T[t[0]]={key:t[0],num:t[1],name:t[2]};});
+const T={};THEME_LIST.forEach(t=>{T[t[0]]={key:t[0],num:t[1],name:t[2],about:t[3]};});
+/* a theme's number as it is written: 7000, 10,000 */
+const code=n=>n>=10000?n.toLocaleString('en-US'):String(n);
 
 const works=(root.VAULT_WORKS||[]).map((w,i)=>{
   w.n=i;
@@ -134,5 +145,5 @@ function section(w,id,themeHref){
   return el('div');
 }
 
-root.Vault={works,byKey,themes,T,SUB,CLS,GEN,STAGE,inArm,order,el,svg,jump,plural,dateShort,themeNames,subName,sections,section,zoom,plate,thumbs,tomb,filed};
+root.Vault={works,byKey,themes,T,code,SUB,CLS,GEN,STAGE,inArm,order,el,svg,jump,plural,dateShort,themeNames,subName,sections,section,zoom,plate,thumbs,tomb,filed};
 })(window);
