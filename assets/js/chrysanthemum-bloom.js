@@ -37,9 +37,9 @@ var T = {
   dur:11,               // time one outer floret takes to grow out, hinge down and uncurl
   core:.72,             // the very centre florets, short and only half opening, take this share of that time
   gate:.12,             // share of florets that must be fully open before any stippling starts
-  fillDur:2.8,          // time the dust takes to travel up one floret once it has opened
-  tilt:[17.1,26.6],     // the lean into a three-quarter view begins as the core is finishing, while its dust is still travelling
-  end:27.6
+  fillDur:2.8,          // time the dust takes to travel up one floret; it sets out when the floret is four fifths unfurled, behind the part already settled
+  tilt:[17.1,23.1],     // the lean into a three-quarter view begins as the core is finishing, while its dust is still travelling
+  end:24.1
 };
 /* Each stage runs at its own pace; what the numbers above control is the wait between stages.
    The outer ring is fully open at unfold + dur, the core follows within about three seconds (OPEN,
@@ -327,8 +327,8 @@ function durOf(i){return i<INNER?T.dur*lerp(T.core,1,i/(INNER-1)):T.dur}   // th
 var OPEN=0,OUTER_OPEN=0;(function(){for(var i=0;i<N;i++){var e=petalStart(i)+durOf(i);OPEN=Math.max(OPEN,e);if(i>=INNER)OUTER_OPEN=Math.max(OUTER_OPEN,e);}})();   // the moment the last floret is open
 /* Stippling follows the bloom: a floret is dusted once it has finished opening, but nothing
    starts until the first share of florets is open, and those first ones begin together. */
-var GATE=T.unfold+T.dur+T.gate*T.stagger+.3, FILL_END=OPEN+.3+T.fillDur;
-function fillStart(i){return Math.max(petalStart(i)+durOf(i)+.3,GATE)}
+var GATE=T.unfold+.8*T.dur+T.gate*T.stagger, FILL_END=OPEN+1.3;   // a floret's foot has settled when it is four fifths out; the dust follows the settling up to the tip
+function fillStart(i){return Math.max(petalStart(i)+.8*durOf(i),GATE)}
 
 /* ---------- one frame ---------- */
 function draw(t){
@@ -440,7 +440,7 @@ function draw(t){
     if(raw>=1){if(!C)C=cache[i]={P:petal3(i,1,Rs,Rmax)};P=C.P;}
     else P=petal3(i,raw,Rs,Rmax);
     V=view(P);
-    var fs=fillStart(i), sf=raw>=1?smooth(seg(t,fs,fs+T.fillDur)):0;   // how far the stipple has travelled up this floret
+    var fs=fillStart(i), sf=raw>=.8?smooth(seg(t,fs,fs+T.fillDur)):0;   // how far the stipple has travelled up this floret
     var wireA=vis*(.5+.4*P.lift+.12*(1-raw));        // florets standing nearer the eye read brighter
 
     outline(V);
@@ -577,6 +577,7 @@ var api={
   hold:function(on){holdTo=on?0:1},
   time:function(){return tDrawn},
   settled:function(){return tDrawn>=T.tilt[1]},
+  unfurled:function(i){return Math.max(0,Math.min(1,(tDrawn-petalStart(i))/durOf(i)))},   // how far floret i has grown out, 0 to 1
   opened:function(){return tDrawn>=OUTER_OPEN},            // the outer florets are fully out, though the flower may still be leaning over
 
   centre:function(){return [cx,cy]},
