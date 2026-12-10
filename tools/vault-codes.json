@@ -19,6 +19,11 @@
   "genre": "FIG.SOLO",
   "theme": "FAN + NAT.FLORA"
  },
+ "CV-0005": {
+  "class": "PTG",
+  "genre": "FIG.PAIR",
+  "theme": "POP.TOON"
+ },
  "CV-0007": {
   "class": "PTG",
   "genre": "ANI",
@@ -38,6 +43,16 @@
   "class": "PTG",
   "genre": "POR.SELF",
   "theme": ""
+ },
+ "CV-0015": {
+  "class": "PTG",
+  "genre": "LAN.IMAG",
+  "theme": "SYM + SYM.VAN"
+ },
+ "CV-0017": {
+  "class": "PTG",
+  "genre": "POR.CHAR",
+  "theme": "POP.TOON"
  },
  "CV-0018": {
   "class": "PTG",
@@ -93,6 +108,11 @@
   "class": "PTG",
   "genre": "FIG.PAIR",
   "theme": "POP.TOON + LIFE.SPORT"
+ },
+ "CV-0046": {
+  "class": "PTG",
+  "genre": "FIG.SOLO",
+  "theme": "FAN"
  },
  "CV-0047": {
   "class": "PTG",
