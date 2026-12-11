@@ -130,6 +130,13 @@
     "tag": "Early stage",
     "cap": "An early stage: trunk and branches laid in over the greens.",
     "alt": "The painting at an early stage, the trunk and branches in brown outline over green"
+   },
+   {
+    "src": "assets/images/process/cv-0003/making-02.jpg",
+    "thumb": "assets/images/process/cv-0003/making-02-thumb.jpg",
+    "tag": "Before the white",
+    "cap": "An earlier state, before the white was worked into the bark.",
+    "alt": "The sycamore painting at an earlier state, brown swirling bark against bright green"
    }
   ],
   "refs": [
@@ -610,6 +617,13 @@
     "tag": "On the easel",
     "cap": "On the easel.",
     "alt": "The painting of white lilacs in a glass vase on a pink table, photographed on an easel"
+   },
+   {
+    "src": "assets/images/process/cv-0071/making-02.jpg",
+    "thumb": "assets/images/process/cv-0071/making-02-thumb.jpg",
+    "tag": "In the studio",
+    "cap": "The painting on the easel in the studio.",
+    "alt": "A painting of white lilacs in a glass vase on an easel, above another canvas"
    }
   ],
   "refs": []
@@ -940,6 +954,13 @@
     "tag": "With the artist",
     "cap": "The artist with the painting.",
     "alt": "A man in a green shirt and patterned scarf standing in profile beside the painting on a wall"
+   },
+   {
+    "src": "assets/images/process/cv-0114/making-05.jpg",
+    "thumb": "assets/images/process/cv-0114/making-05-thumb.jpg",
+    "tag": "Before the glitter",
+    "cap": "The painting before the glitter was laid in.",
+    "alt": "A serene face in a white disc ringed in blue, within a pattern of pale blue arcs"
    }
   ],
   "refs": []
@@ -973,9 +994,25 @@
     "tag": "Panels together",
     "cap": "The two panels together.",
     "alt": "The two panels side by side: a golden temple at left, towers, a swan and waterfalls at right"
+   },
+   {
+    "src": "assets/images/process/cv-0115/making-05.jpg",
+    "thumb": "assets/images/process/cv-0115/making-05-thumb.jpg",
+    "tag": "Before the gold",
+    "cap": "An earlier state, the great building still white.",
+    "alt": "A white stepped building with a gold dome before clouds, a moon and arcades"
    }
   ],
-  "refs": []
+  "refs": [],
+  "detail": [
+   {
+    "src": "assets/images/process/cv-0115/detail-01.jpg",
+    "thumb": "assets/images/process/cv-0115/detail-01-thumb.jpg",
+    "tag": "Both panels",
+    "cap": "The two panels side by side.",
+    "alt": "The two panels joined as one skyline: the golden building at the left, the palaces, sun disc and swan at the right"
+   }
+  ]
  },
  "CV-0116": {
   "wip": [
@@ -992,9 +1029,25 @@
     "tag": "Panels together",
     "cap": "The two panels together.",
     "alt": "The two panels side by side: a golden temple at left, towers, a swan and waterfalls at right"
+   },
+   {
+    "src": "assets/images/process/cv-0116/making-03.jpg",
+    "thumb": "assets/images/process/cv-0116/making-03-thumb.jpg",
+    "tag": "Earlier state",
+    "cap": "An earlier state, the palaces still unpainted.",
+    "alt": "Red and white domed palaces above a dark wall of blue waterfalls, with a swan at the lower right"
    }
   ],
-  "refs": []
+  "refs": [],
+  "detail": [
+   {
+    "src": "assets/images/process/cv-0116/detail-01.jpg",
+    "thumb": "assets/images/process/cv-0116/detail-01-thumb.jpg",
+    "tag": "Both panels",
+    "cap": "The two panels side by side.",
+    "alt": "The two panels joined as one skyline: the golden building at the left, the palaces, sun disc and swan at the right"
+   }
+  ]
  },
  "CV-0011": {
   "wip": [
@@ -1215,6 +1268,509 @@
     "tag": "Line study",
     "cap": "A line study for the card.",
     "alt": "An Art Nouveau tarot design in line of a bearded man enthroned in robes, lettered The High Priestess"
+   }
+  ]
+ },
+ "CV-0058": {
+  "wip": [
+   {
+    "src": "assets/images/process/cv-0058/making-01.jpg",
+    "thumb": "assets/images/process/cv-0058/making-01-thumb.jpg",
+    "tag": "Begun",
+    "cap": "The figure begun in pale blue against the towers.",
+    "alt": "A faceless figure in a pale blue gown raising one hand among grey towers"
+   }
+  ],
+  "refs": [
+   {
+    "src": "assets/images/process/cv-0058/reference-01.jpg",
+    "thumb": "assets/images/process/cv-0058/reference-01-thumb.jpg",
+    "tag": "Generated study",
+    "cap": "A study made with an image generator from the artist's prompt.",
+    "alt": "A woman in a green gown raising one hand and holding a small galaxy, before a city of towers"
+   },
+   {
+    "src": "assets/images/process/cv-0058/reference-02.jpg",
+    "thumb": "assets/images/process/cv-0058/reference-02-thumb.jpg",
+    "tag": "Line version",
+    "cap": "The study in line.",
+    "alt": "A pencil-line version of the woman in the gown holding a galaxy"
+   },
+   {
+    "src": "assets/images/process/cv-0058/reference-03.jpg",
+    "thumb": "assets/images/process/cv-0058/reference-03-thumb.jpg",
+    "tag": "Black and white",
+    "cap": "The study reversed to white on black.",
+    "alt": "The figure in the gown drawn in white on a black ground"
+   }
+  ]
+ },
+ "CV-0001": {
+  "wip": [
+   {
+    "src": "assets/images/process/cv-0001/making-01.jpg",
+    "thumb": "assets/images/process/cv-0001/making-01-thumb.jpg",
+    "tag": "Before framing",
+    "cap": "The panel taped to the board, before it was framed.",
+    "alt": "The red tree painting taped to a green cutting mat"
+   }
+  ],
+  "detail": [
+   {
+    "src": "assets/images/process/cv-0001/detail-01.jpg",
+    "thumb": "assets/images/process/cv-0001/detail-01-thumb.jpg",
+    "tag": "Framed",
+    "cap": "The painting in its frame.",
+    "alt": "The red tree painting in a dark gilt frame"
+   }
+  ]
+ },
+ "CV-0004": {
+  "wip": [
+   {
+    "src": "assets/images/process/cv-0004/making-01.jpg",
+    "thumb": "assets/images/process/cv-0004/making-01-thumb.jpg",
+    "tag": "Earlier state",
+    "cap": "An earlier state of the painting, photographed on the wall.",
+    "alt": "The tall painting at an earlier state hanging on a cream wall"
+   },
+   {
+    "src": "assets/images/process/cv-0004/making-02.jpg",
+    "thumb": "assets/images/process/cv-0004/making-02-thumb.jpg",
+    "tag": "On the easel",
+    "cap": "The painting on the easel in the studio.",
+    "alt": "The tall painting standing on an easel with plants behind it"
+   }
+  ]
+ },
+ "CV-0005": {
+  "wip": [
+   {
+    "src": "assets/images/process/cv-0005/making-01.jpg",
+    "thumb": "assets/images/process/cv-0005/making-01-thumb.jpg",
+    "tag": "Landscape first",
+    "cap": "The autumn landscape and the tree, before the two figures.",
+    "alt": "The painting with the gold-leafed tree and autumn field and no figures yet"
+   }
+  ]
+ },
+ "CV-0008": {
+  "wip": [
+   {
+    "src": "assets/images/process/cv-0008/making-01.jpg",
+    "thumb": "assets/images/process/cv-0008/making-01-thumb.jpg",
+    "tag": "First sketch",
+    "cap": "The first sketch, in blue.",
+    "alt": "A loose blue sketch of three figures on canvas"
+   },
+   {
+    "src": "assets/images/process/cv-0008/making-02.jpg",
+    "thumb": "assets/images/process/cv-0008/making-02-thumb.jpg",
+    "tag": "Robes blocked in",
+    "cap": "The three robes blocked in: red, yellow and blue.",
+    "alt": "Three robed robot figures in red, yellow and blue, loosely painted"
+   },
+   {
+    "src": "assets/images/process/cv-0008/making-03.jpg",
+    "thumb": "assets/images/process/cv-0008/making-03-thumb.jpg",
+    "tag": "Stripes added",
+    "cap": "A later stage, with the yellow bands across the ground.",
+    "alt": "The three robed figures with yellow diagonal bands painted across the dark ground"
+   }
+  ]
+ },
+ "CV-0015": {
+  "wip": [
+   {
+    "src": "assets/images/process/cv-0015/making-01.jpg",
+    "thumb": "assets/images/process/cv-0015/making-01-thumb.jpg",
+    "tag": "Earlier state",
+    "cap": "An earlier state: the pillar of light over the desert city.",
+    "alt": "A tall white beam rising from a small city in a desert under a blue sky with clouds"
+   }
+  ]
+ },
+ "CV-0017": {
+  "refs": [
+   {
+    "src": "assets/images/process/cv-0017/reference-01.jpg",
+    "thumb": "assets/images/process/cv-0017/reference-01-thumb.jpg",
+    "tag": "Cartoon still",
+    "cap": "A still of Snagglepuss among purple trees, found online.",
+    "alt": "A pink cartoon mountain lion walking among purple trees"
+   },
+   {
+    "src": "assets/images/process/cv-0017/reference-02.jpg",
+    "thumb": "assets/images/process/cv-0017/reference-02-thumb.jpg",
+    "tag": "Colour page",
+    "cap": "A colour model page of the character, found online.",
+    "alt": "A pink cartoon mountain lion in collar and cuffs, striking a pose"
+   }
+  ],
+  "wip": [
+   {
+    "src": "assets/images/process/cv-0017/making-01.jpg",
+    "thumb": "assets/images/process/cv-0017/making-01-thumb.jpg",
+    "tag": "Underpainting",
+    "cap": "The underpainting: trees and figure in thin pink over yellow.",
+    "alt": "Faint pink trees and a small pink figure over a pale yellow ground"
+   },
+   {
+    "src": "assets/images/process/cv-0017/making-02.jpg",
+    "thumb": "assets/images/process/cv-0017/making-02-thumb.jpg",
+    "tag": "Greens added",
+    "cap": "The grass and bushes added.",
+    "alt": "The pale painting with green grass and bushes added along the bottom"
+   },
+   {
+    "src": "assets/images/process/cv-0017/making-03.jpg",
+    "thumb": "assets/images/process/cv-0017/making-03-thumb.jpg",
+    "tag": "Third stage",
+    "cap": "The third stage: leaves in blue, the figure in pink.",
+    "alt": "Pink trees with blue leaves and a pink cartoon lion on a yellow ground"
+   },
+   {
+    "src": "assets/images/process/cv-0017/making-04.jpg",
+    "thumb": "assets/images/process/cv-0017/making-04-thumb.jpg",
+    "tag": "Before touch-up",
+    "cap": "The painting before it was touched up with acrylic pens.",
+    "alt": "The finished composition with magenta trees, blue flowers and the pink lion on a yellow ground"
+   }
+  ]
+ },
+ "CV-0024": {
+  "wip": [
+   {
+    "src": "assets/images/process/cv-0024/making-01.jpg",
+    "thumb": "assets/images/process/cv-0024/making-01-thumb.jpg",
+    "tag": "House drawn",
+    "cap": "The mushroom house drawn in, the garden begun.",
+    "alt": "A pale outline of a mushroom house among green grass and a brown tree"
+   },
+   {
+    "src": "assets/images/process/cv-0024/making-02.jpg",
+    "thumb": "assets/images/process/cv-0024/making-02-thumb.jpg",
+    "tag": "Garden laid in",
+    "cap": "The garden and path laid in around the unpainted house.",
+    "alt": "The mushroom house still pale, with grass, path and trees painted round it"
+   },
+   {
+    "src": "assets/images/process/cv-0024/making-03.jpg",
+    "thumb": "assets/images/process/cv-0024/making-03-thumb.jpg",
+    "tag": "Roofs in blue",
+    "cap": "The mushroom roofs painted blue.",
+    "alt": "The mushroom house with blue caps, in a green garden"
+   },
+   {
+    "src": "assets/images/process/cv-0024/making-04.jpg",
+    "thumb": "assets/images/process/cv-0024/making-04-thumb.jpg",
+    "tag": "House finished",
+    "cap": "The house finished, the two Smurfs in place.",
+    "alt": "The blue-capped mushroom house with two small blue figures on the path"
+   }
+  ],
+  "detail": [
+   {
+    "src": "assets/images/process/cv-0024/detail-01.jpg",
+    "thumb": "assets/images/process/cv-0024/detail-01-thumb.jpg",
+    "tag": "The two Smurfs",
+    "cap": "Close view of the two figures holding hands.",
+    "alt": "Close view of two Smurfs holding hands on stepping stones"
+   }
+  ]
+ },
+ "CV-0027": {
+  "refs": [
+   {
+    "src": "assets/images/process/cv-0027/reference-01.jpg",
+    "thumb": "assets/images/process/cv-0027/reference-01-thumb.jpg",
+    "tag": "Found drawing",
+    "cap": "An ink drawing of Marvin the Martian in armour, found online.",
+    "alt": "A detailed black ink drawing of an armoured cartoon Martian"
+   }
+  ]
+ },
+ "CV-0029": {
+  "refs": [
+   {
+    "src": "assets/images/process/cv-0029/reference-01.jpg",
+    "thumb": "assets/images/process/cv-0029/reference-01-thumb.jpg",
+    "tag": "Comic panel",
+    "cap": "A comic illustration of the kiss, found online.",
+    "alt": "A comic illustration of two caped heroes kissing"
+   }
+  ]
+ },
+ "CV-0031": {
+  "refs": [
+   {
+    "src": "assets/images/process/cv-0031/reference-01.jpg",
+    "thumb": "assets/images/process/cv-0031/reference-01-thumb.jpg",
+    "tag": "Pose reference",
+    "cap": "An illustration found online, used for the pose.",
+    "alt": "An illustration of a shirtless cowboy pulling off a boot beside a card table"
+   }
+  ]
+ },
+ "CV-0036": {
+  "refs": [
+   {
+    "src": "assets/images/process/cv-0036/reference-01.jpg",
+    "thumb": "assets/images/process/cv-0036/reference-01-thumb.jpg",
+    "tag": "Found drawing",
+    "cap": "An ink drawing of a robed chief above a canyon, found online.",
+    "alt": "A black ink drawing of a figure in a feathered headdress standing on a rock ledge"
+   }
+  ]
+ },
+ "CV-0041": {
+  "refs": [
+   {
+    "src": "assets/images/process/cv-0041/reference-01.jpg",
+    "thumb": "assets/images/process/cv-0041/reference-01-thumb.jpg",
+    "tag": "Source cover",
+    "cap": "The magazine cover the painting follows, after J. C. Leyendecker, relettered for 2075.",
+    "alt": "An Art Nouveau magazine cover of three robed wise men with haloes"
+   }
+  ]
+ },
+ "CV-0044": {
+  "refs": [
+   {
+    "src": "assets/images/process/cv-0044/reference-01.jpg",
+    "thumb": "assets/images/process/cv-0044/reference-01-thumb.jpg",
+    "tag": "Photograph",
+    "cap": "Reference photograph of a red spider chrysanthemum.",
+    "alt": "A photograph of a red spider chrysanthemum with curling yellow-tipped petals"
+   }
+  ]
+ },
+ "CV-0046": {
+  "refs": [
+   {
+    "src": "assets/images/process/cv-0046/reference-01.jpg",
+    "thumb": "assets/images/process/cv-0046/reference-01-thumb.jpg",
+    "tag": "Pose reference",
+    "cap": "A drawing by another artist, found online, used for the pose.",
+    "alt": "A drawing of a bound, kneeling half-orc seen from the side"
+   }
+  ]
+ },
+ "CV-0077": {
+  "refs": [
+   {
+    "src": "assets/images/process/cv-0077/reference-01.jpg",
+    "thumb": "assets/images/process/cv-0077/reference-01-thumb.jpg",
+    "tag": "Generated study",
+    "cap": "A study made with an image generator from the artist's prompt.",
+    "alt": "A muscular cartoon camel in a white harness and shorts, smoking"
+   }
+  ]
+ },
+ "CV-0088": {
+  "wip": [
+   {
+    "src": "assets/images/process/cv-0088/making-01.jpg",
+    "thumb": "assets/images/process/cv-0088/making-01-thumb.jpg",
+    "tag": "Before the leaf",
+    "cap": "An earlier state, before the gold and copper leaf.",
+    "alt": "A boy and a tiger crossing a stream on a log under orange autumn leaves"
+   }
+  ]
+ },
+ "CV-0108": {
+  "refs": [
+   {
+    "src": "assets/images/process/cv-0108/reference-01.jpg",
+    "thumb": "assets/images/process/cv-0108/reference-01-thumb.jpg",
+    "tag": "Study image",
+    "cap": "The study image the painting follows.",
+    "alt": "An Art Nouveau tarot card of a hooded skeletal emperor with crossed arms, titled Death"
+   },
+   {
+    "src": "assets/images/process/cv-0108/reference-02.jpg",
+    "thumb": "assets/images/process/cv-0108/reference-02-thumb.jpg",
+    "tag": "Generated study",
+    "cap": "A study made with an image generator from the artist's prompt.",
+    "alt": "A dark tarot-card image of a bare-chested man with a scythe, titled Death"
+   },
+   {
+    "src": "assets/images/process/cv-0108/reference-03.jpg",
+    "thumb": "assets/images/process/cv-0108/reference-03-thumb.jpg",
+    "tag": "Line version",
+    "cap": "A study in line.",
+    "alt": "A line drawing of a skull-faced figure in an ornate tarot border, titled Death"
+   }
+  ]
+ },
+ "CV-0112": {
+  "refs": [
+   {
+    "src": "assets/images/process/cv-0112/reference-01.jpg",
+    "thumb": "assets/images/process/cv-0112/reference-01-thumb.jpg",
+    "tag": "Photograph",
+    "cap": "A photograph of three monkeys carved above a pub door, found online.",
+    "alt": "A black-and-white photograph of three stone monkeys, see, hear and speak no evil, above a sign reading PUB"
+   }
+  ],
+  "wip": [
+   {
+    "src": "assets/images/process/cv-0112/making-01.jpg",
+    "thumb": "assets/images/process/cv-0112/making-01-thumb.jpg",
+    "tag": "April 2008",
+    "cap": "The painting as it stood in April 2008.",
+    "alt": "The painting of the three monkeys above the pub sign at an earlier state"
+   }
+  ]
+ },
+ "CV-0133": {
+  "refs": [
+   {
+    "src": "assets/images/process/cv-0133/reference-01.jpg",
+    "thumb": "assets/images/process/cv-0133/reference-01-thumb.jpg",
+    "tag": "Advertisement",
+    "cap": "A Camel Lights advertisement, found online.",
+    "alt": "A cigarette advertisement of a cartoon camel in sunglasses leaning over a pool table"
+   },
+   {
+    "src": "assets/images/process/cv-0133/reference-02.jpg",
+    "thumb": "assets/images/process/cv-0133/reference-02-thumb.jpg",
+    "tag": "Line version",
+    "cap": "The advertisement in line.",
+    "alt": "A black line version of the cartoon camel at the pool table"
+   }
+  ]
+ },
+ "CV-0134": {
+  "refs": [
+   {
+    "src": "assets/images/process/cv-0134/reference-01.jpg",
+    "thumb": "assets/images/process/cv-0134/reference-01-thumb.jpg",
+    "tag": "Generated study",
+    "cap": "A study made with an image generator from the artist's prompt.",
+    "alt": "A muscular figure in football gear crouching and pouring milk over his face"
+   }
+  ]
+ },
+ "CV-0165": {
+  "refs": [
+   {
+    "src": "assets/images/process/cv-0165/reference-01.jpg",
+    "thumb": "assets/images/process/cv-0165/reference-01-thumb.jpg",
+    "tag": "Study image",
+    "cap": "A study image for the first board: a satyr with a flute.",
+    "alt": "A tall narrow image of a satyr holding a flute before a yellow sun"
+   },
+   {
+    "src": "assets/images/process/cv-0165/reference-02.jpg",
+    "thumb": "assets/images/process/cv-0165/reference-02-thumb.jpg",
+    "tag": "Second study",
+    "cap": "A study image for the second board: a satyr with a cup.",
+    "alt": "A tall narrow image of a satyr raising a cup before a red sun"
+   }
+  ]
+ },
+ "CV-0167": {
+  "wip": [
+   {
+    "src": "assets/images/process/cv-0167/making-01.jpg",
+    "thumb": "assets/images/process/cv-0167/making-01-thumb.jpg",
+    "tag": "Pencil stage",
+    "cap": "The drawing and the lettering in pencil.",
+    "alt": "A canvas with a figure and poster lettering drawn faintly in pencil"
+   }
+  ]
+ },
+ "CV-0168": {
+  "refs": [
+   {
+    "src": "assets/images/process/cv-0168/reference-01.jpg",
+    "thumb": "assets/images/process/cv-0168/reference-01-thumb.jpg",
+    "tag": "Woodblock print",
+    "cap": "An iris print after Ohara Koson, the source of the composition.",
+    "alt": "A Japanese woodblock print of blue irises with long green leaves"
+   }
+  ]
+ },
+ "CV-0186": {
+  "refs": [
+   {
+    "src": "assets/images/process/cv-0186/reference-01.jpg",
+    "thumb": "assets/images/process/cv-0186/reference-01-thumb.jpg",
+    "tag": "Woodblock print",
+    "cap": "Kawase Hasui's print of Zojoji Temple in snow, the source of the composition.",
+    "alt": "A Japanese woodblock print of a red temple gate under heavy snow with a figure carrying an umbrella"
+   }
+  ]
+ },
+ "CV-0188": {
+  "refs": [
+   {
+    "src": "assets/images/process/cv-0188/reference-01.jpg",
+    "thumb": "assets/images/process/cv-0188/reference-01-thumb.jpg",
+    "tag": "Woodblock print",
+    "cap": "Tsuchiya Koitsu's print of Nezu Shrine in snow, the source of the composition.",
+    "alt": "A Japanese woodblock print of a shrine at night in snow, with a stone lantern and a figure under a yellow umbrella"
+   }
+  ]
+ },
+ "CV-0189": {
+  "refs": [
+   {
+    "src": "assets/images/process/cv-0189/reference-01.jpg",
+    "thumb": "assets/images/process/cv-0189/reference-01-thumb.jpg",
+    "tag": "Photograph",
+    "cap": "The artist's photograph of a sycamore, its colours pushed to blue and violet.",
+    "alt": "A photograph looking up into a sycamore, recoloured in blue, green and violet"
+   }
+  ]
+ },
+ "CV-0203": {
+  "wip": [
+   {
+    "src": "assets/images/process/cv-0203/making-01.jpg",
+    "thumb": "assets/images/process/cv-0203/making-01-thumb.jpg",
+    "tag": "Star chart",
+    "cap": "The star positions plotted on graph paper, with notes.",
+    "alt": "A sheet of graph paper with stars plotted and labelled in red and black ink"
+   }
+  ]
+ },
+ "CV-0206": {
+  "wip": [
+   {
+    "src": "assets/images/process/cv-0206/making-01.jpg",
+    "thumb": "assets/images/process/cv-0206/making-01-thumb.jpg",
+    "tag": "Lines drawn",
+    "cap": "The top of the skull with the calendar stone drawn in white line.",
+    "alt": "A teal skull seen from above with a round carved-stone design drawn in white, on a sheet of handwritten notes"
+   }
+  ]
+ },
+ "CV-0207": {
+  "refs": [
+   {
+    "src": "assets/images/process/cv-0207/reference-01.jpg",
+    "thumb": "assets/images/process/cv-0207/reference-01-thumb.jpg",
+    "tag": "Generated study",
+    "cap": "A study for the container made with an image generator.",
+    "alt": "A tall white cylinder painted with a blue pine and pavilion in the manner of Ming porcelain"
+   },
+   {
+    "src": "assets/images/process/cv-0207/reference-02.jpg",
+    "thumb": "assets/images/process/cv-0207/reference-02-thumb.jpg",
+    "tag": "Second study",
+    "cap": "A study for the lid, a figure under a blue sun.",
+    "alt": "A blue-and-white roundel of a robed figure with a staff beneath a radiant sun"
+   }
+  ],
+  "wip": [
+   {
+    "src": "assets/images/process/cv-0207/making-01.jpg",
+    "thumb": "assets/images/process/cv-0207/making-01-thumb.jpg",
+    "tag": "The lid",
+    "cap": "The lid painted, on the worktable.",
+    "alt": "A round white lid painted with a blue landscape, lying on a desk"
    }
   ]
  }

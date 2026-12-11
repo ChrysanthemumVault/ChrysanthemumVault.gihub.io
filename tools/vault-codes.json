@@ -529,6 +529,11 @@
   "genre": "LAN.CITY",
   "theme": "NAT"
  },
+ "CV-0189": {
+  "class": "PTG",
+  "genre": "LAN.IMAG",
+  "theme": "FAN + NAT.FLORA"
+ },
  "CV-0201": {
   "class": "BOX",
   "genre": "LAN.NAT",
