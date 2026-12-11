@@ -24,10 +24,20 @@
   "genre": "FIG.PAIR",
   "theme": "POP.TOON"
  },
+ "CV-0006": {
+  "class": "PTG",
+  "genre": "LAN.IMAG",
+  "theme": "FAN"
+ },
  "CV-0007": {
   "class": "PTG",
   "genre": "ANI",
   "theme": "NAT.FAUNA + NAT.FLORA"
+ },
+ "CV-0008": {
+  "class": "PTG",
+  "genre": "STL.VAN",
+  "theme": "SYM.VAN"
  },
  "CV-0009": {
   "class": "PTG",
@@ -59,6 +69,11 @@
   "genre": "LAN.IMAG",
   "theme": "FAN + NAT.FLORA"
  },
+ "CV-0019": {
+  "class": "PTG",
+  "genre": "LAN.NAT",
+  "theme": "NAT + NAT.FLORA"
+ },
  "CV-0021": {
   "class": "PTG",
   "genre": "POR.CHAR",
@@ -68,6 +83,11 @@
   "class": "PTG",
   "genre": "LAN.IMAG",
   "theme": "FAN"
+ },
+ "CV-0024": {
+  "class": "PTG",
+  "genre": "FIG.PAIR",
+  "theme": "POP.TOON"
  },
  "CV-0025": {
   "class": "PTG",
@@ -84,6 +104,31 @@
   "genre": "LAN.IMAG",
   "theme": "POP.TOON"
  },
+ "CV-0028": {
+  "class": "PTG",
+  "genre": "FIG.SOLO",
+  "theme": "WEST"
+ },
+ "CV-0029": {
+  "class": "PTG",
+  "genre": "FIG.PAIR",
+  "theme": "POP.COMIC"
+ },
+ "CV-0031": {
+  "class": "PTG",
+  "genre": "FIG.SOLO",
+  "theme": "WEST + POP.GAME"
+ },
+ "CV-0034": {
+  "class": "PTG",
+  "genre": "FIG.PAIR",
+  "theme": "LIFE.SPORT"
+ },
+ "CV-0036": {
+  "class": "PTG",
+  "genre": "LAN.IMAG",
+  "theme": "HIST + WEST"
+ },
  "CV-0038": {
   "class": "PTG",
   "genre": "POR.SELF",
@@ -94,6 +139,11 @@
   "genre": "LAN.NAT",
   "theme": "NAT + MYTH"
  },
+ "CV-0041": {
+  "class": "PTG",
+  "genre": "FIG.GROUP",
+  "theme": "MYTH + MYTH.SACRED"
+ },
  "CV-0042": {
   "class": "PTG",
   "genre": "FIG.PAIR",
@@ -103,6 +153,11 @@
   "class": "PTG",
   "genre": "POR.CHAR",
   "theme": "HIST.ANT"
+ },
+ "CV-0044": {
+  "class": "PTG",
+  "genre": "STL.FLOR",
+  "theme": "NAT.FLORA"
  },
  "CV-0045": {
   "class": "PTG",
@@ -164,6 +219,21 @@
   "genre": "LAN.IMAG",
   "theme": "FAN + NAT"
  },
+ "CV-0058": {
+  "class": "PTG",
+  "genre": "POR.CHAR",
+  "theme": "SCI + LIT"
+ },
+ "CV-0068": {
+  "class": "PTG",
+  "genre": "FIG.SOLO",
+  "theme": "POP.TOON + POP.COMIC"
+ },
+ "CV-0070": {
+  "class": "PTG",
+  "genre": "FIG.SOLO",
+  "theme": "POP.TOON + POP.COMIC"
+ },
  "CV-0071": {
   "class": "PTG",
   "genre": "STL.FLOR",
@@ -174,10 +244,30 @@
   "genre": "LAN.NAT",
   "theme": "NAT"
  },
+ "CV-0073": {
+  "class": "PTG",
+  "genre": "FIG.SOLO",
+  "theme": "WEST + HIST"
+ },
+ "CV-0075": {
+  "class": "PTG",
+  "genre": "FIG.PAIR",
+  "theme": "LIFE + LIFE.SPORT"
+ },
+ "CV-0076": {
+  "class": "PTG",
+  "genre": "FIG.PAIR",
+  "theme": "LIFE.SPORT"
+ },
  "CV-0077": {
   "class": "PTG",
   "genre": "FIG.SOLO",
   "theme": "POP.AD + PROP"
+ },
+ "CV-0079": {
+  "class": "PTG",
+  "genre": "FIG.SOLO",
+  "theme": "POP.AD + WEST"
  },
  "CV-0080": {
   "class": "PTG",
@@ -188,6 +278,11 @@
   "class": "PTG",
   "genre": "FIG.SOLO",
   "theme": "POP.AD"
+ },
+ "CV-0082": {
+  "class": "PTG",
+  "genre": "FIG.SOLO",
+  "theme": "POP + LIFE"
  },
  "CV-0086": {
   "class": "PTG",
@@ -259,10 +354,20 @@
   "genre": "LAN.NAT",
   "theme": "NAT + NAT.FLORA"
  },
+ "CV-0108": {
+  "class": "PTG",
+  "genre": "FIG.SOLO",
+  "theme": "SYM.TAROT"
+ },
  "CV-0109": {
   "class": "PTG",
   "genre": "LAN.CITY",
   "theme": "POP.TOON"
+ },
+ "CV-0112": {
+  "class": "PTG",
+  "genre": "STL.OBJ",
+  "theme": "SYM + LIFE"
  },
  "CV-0114": {
   "class": "PTG",
@@ -294,10 +399,20 @@
   "genre": "POR.SELF",
   "theme": "MYTH.CLAS"
  },
+ "CV-0125": {
+  "class": "PTG",
+  "genre": "FIG.SOLO",
+  "theme": "LIFE.HOME"
+ },
  "CV-0133": {
   "class": "PTG",
   "genre": "FIG.SOLO",
   "theme": "POP.AD + PROP"
+ },
+ "CV-0134": {
+  "class": "PTG",
+  "genre": "FIG.SOLO",
+  "theme": "LIFE.SPORT + FAN"
  },
  "CV-0138": {
   "class": "PTG",
@@ -354,15 +469,65 @@
   "genre": "LAN.NAT",
   "theme": "NAT.FLORA"
  },
+ "CV-0165": {
+  "class": "PTG",
+  "genre": "DES",
+  "theme": "MYTH.CLAS"
+ },
+ "CV-0167": {
+  "class": "PTG",
+  "genre": "FIG.SOLO",
+  "theme": "PROP.SOV + POP.COMIC"
+ },
+ "CV-0168": {
+  "class": "PTG",
+  "genre": "STL.FLOR",
+  "theme": "NAT.FLORA"
+ },
  "CV-0169": {
   "class": "PTG",
   "genre": "POR.CHAR",
   "theme": "POP.TOON"
  },
+ "CV-0172": {
+  "class": "PTG",
+  "genre": "FIG.PAIR",
+  "theme": "POP.GAME + PROP"
+ },
+ "CV-0173": {
+  "class": "PTG",
+  "genre": "FIG.PAIR",
+  "theme": "PROP.SOV"
+ },
+ "CV-0174": {
+  "class": "PTG",
+  "genre": "FIG.SOLO",
+  "theme": "POP.COMIC + LIT"
+ },
  "CV-0178": {
   "class": "PTG",
   "genre": "POR.SELF",
   "theme": "SYM + SYM.TAROT"
+ },
+ "CV-0182": {
+  "class": "PTG",
+  "genre": "FIG.PAIR",
+  "theme": "PROP.SOV + LIFE.MIL"
+ },
+ "CV-0186": {
+  "class": "PTG",
+  "genre": "LAN.CITY",
+  "theme": "NAT"
+ },
+ "CV-0187": {
+  "class": "PTG",
+  "genre": "POR.CHAR",
+  "theme": "POP.COMIC"
+ },
+ "CV-0188": {
+  "class": "PTG",
+  "genre": "LAN.CITY",
+  "theme": "NAT"
  },
  "CV-0201": {
   "class": "BOX",

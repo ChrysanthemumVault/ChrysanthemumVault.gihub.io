@@ -50,7 +50,7 @@ function labelled(stage,opt){
     overlay.textContent='';labels.textContent='';overlay.appendChild(open);overlay.appendChild(glow);glow.classList.remove('on');open.classList.remove('on');
     const picks=pick(entries.length);
     ents=entries.map((d,i)=>{
-      const btn=el('button',{type:'button',class:'ent','aria-label':d.say||d.name},[el('span',{class:'en'},d.name),d.sub?el('span',{class:'ec'},d.sub):null]);
+      const btn=el('button',{type:'button',class:'ent'+(d.cls?' '+d.cls:''),'aria-label':d.say||d.name},[el('span',{class:'en'},d.name),d.sub?el('span',{class:'ec'},d.sub):null]);
       const e={d:d,floret:picks[i],btn:btn,idx:i,w:150,h:60,ry:40,p:[0,0],psi:0,
         path:svg('path',{class:'lead'}),ray:svg('path',{class:'tipray'}),dot:svg('circle',{class:'tipdot',r:2.2}),seed:svg('circle',{class:'seedpt',r:2.6}),hit:svg('circle',{class:'hit',r:22})};
       [e.path,e.ray,e.dot,e.seed,e.hit].forEach(x=>overlay.appendChild(x));labels.appendChild(btn);
@@ -179,9 +179,11 @@ const stage=$('stage');
 let home=null;
 function buildHome(){
   const ul=$('armlist');
+  const nClassified=window.VAULT_CLASSIFIED||0;
   V.themes.forEach(t=>{
     ul.appendChild(el('li',{},el('a',{href:'#/arm/'+t.key},[el('span',{class:'n'},t.num?V.code(t.num):'·'),el('span',{class:'t'},t.name),el('span',{class:'c'},plural(V.inArm(t.key).length,'work'))])));
   });
+  if(nClassified)ul.appendChild(el('li',{},el('a',{href:'eighteen-plus.html',class:'classified'},[el('span',{class:'n'},V.code(12000)),el('span',{class:'t'},'Classified'),el('span',{class:'c'},plural(nClassified,'work')+' \u00b7 adults only')])));
   if(!window.ChrysanthemumBloom){stage.hidden=true;$('caption').hidden=true;return;}
   /* Where the page asks for it (the home page), the opening plays in full the first time the
      galaxy is seen in a visit; after that, and on a page that opens on an arm or a work, the
@@ -196,9 +198,12 @@ function buildHome(){
     $('cap-enter').hidden=!e;
   }});
   window.vaultBloom=home.bloom;
-  home.set(V.themes.map(t=>{const n=V.inArm(t.key).length;
-    return {id:t.key,name:t.name+'\u00a0['+n+']',sub:t.num?V.code(t.num):'',count:t.num?V.code(t.num):'An arm of its own',say:t.name+', '+plural(n,'work')+'. Travel down this arm.',choose:enter};}));
-  $('cap-enter').addEventListener('click',()=>{if(home.active())enter(home.active());});
+  const petals=V.themes.map(t=>{const n=V.inArm(t.key).length;
+    return {id:t.key,name:t.name+'\u00a0['+n+']',sub:t.num?V.code(t.num):'',count:t.num?V.code(t.num):'An arm of its own',say:t.name+', '+plural(n,'work')+'. Travel down this arm.',choose:enter};});
+  /* Classified, 12,000: the one petal that is not an arm. It leads to the room behind the door, which asks a visitor's age before it shows anything. */
+  if(nClassified)petals.push({id:'CLASSIFIED',cls:'classified',name:'Classified\u00a0['+nClassified+']',sub:V.code(12000),count:V.code(12000)+' \u00b7 Adults only, 18+',say:'Classified, '+plural(nClassified,'work')+'. Adults only, 18 and over. Opens the room behind the door.',choose:classified});
+  home.set(petals);
+  $('cap-enter').addEventListener('click',()=>{const a=home.active();if(a)a.d.choose(a);});
 }
 /* a deliberate choice zooms into that petal, then the arm opens */
 function enter(e){
@@ -207,6 +212,13 @@ function enter(e){
   stage.style.transformOrigin=f(p[0])+'px '+f(p[1])+'px';
   stage.classList.add('zoom');
   setTimeout(()=>{location.hash='#/arm/'+e.d.id;},540);
+}
+function classified(e){
+  if(reduce||!e||e.floret==null){location.href='eighteen-plus.html';return;}
+  const p=home.bloom.tip(e.floret);
+  stage.style.transformOrigin=f(p[0])+'px '+f(p[1])+'px';
+  stage.classList.add('zoom');
+  setTimeout(()=>{location.href='eighteen-plus.html';},540);
 }
 function showHome(){
   show('home');document.title=homeTitle;

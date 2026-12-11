@@ -77,6 +77,11 @@ details.fwrap summary:hover,details.fwrap summary:focus-visible{border-color:var
 .ent .en{padding-bottom:5px}
 .ent .ec{display:block;font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:12.5px;letter-spacing:.2em;color:var(--ink-dim);padding-top:6px;white-space:nowrap}
 .ent:focus-visible{outline:1px solid var(--gold-bright);outline-offset:3px}
+/* Classified, 12,000: the petal that leads behind the door */
+.ent.classified .en{color:#ef8f78;letter-spacing:.2em}
+.ent.classified .ec{color:#c0685a}
+.ent.classified.on .en,.ent.classified:hover .en{color:#ffd9cf;text-shadow:0 0 14px rgba(255,140,110,.8)}
+.arms a.classified .t,.arms a.classified .n{color:#ef8f78}
 .ent.on .en,.ent:hover .en{color:#fff6d8;text-shadow:0 0 14px rgba(255,226,150,.75)}
 .stage.dimmed .ent:not(.on),.stage.dimmed .lead:not(.on),.stage.dimmed .tipray:not(.on){opacity:.42}
 .lead.on{stroke:#fff3cf;stroke-width:1.3}

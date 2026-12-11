@@ -76,5 +76,7 @@ with open(path('assets', 'data', 'vault-works.js'), 'w', encoding='utf-8') as f:
     f.write("/* Chrysanthemum Vault: the works shown in the galaxy and the gallery.\n"
             "   Made by tools/build_vault_data.py from the home page's cards and the public part of the\n"
             "   catalogue codes (class, genre, theme). Owner names, notes, descriptors, flags and sources are not here. */\n"
-            "window.VAULT_WORKS=" + js + ";\n")
+            "window.VAULT_WORKS=" + js + ";\n"
+            "/* how many works stand behind the door (Classified, 12,000): a count only, nothing of the works themselves */\n"
+            "window.VAULT_CLASSIFIED=%d;\n" % len(re.findall(r'<figure class="art-card"', open(path('eighteen-plus.html'), encoding='utf-8').read())))
 print('%d works written to assets/data/vault-works.js' % len(works))
